@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 import { useApp } from "@/stores/use-app";
 import { useT } from "@/components/site/use-t";
 import { Reveal } from "@/components/site/reveal";
@@ -13,7 +14,6 @@ import { type Lang } from "@/lib/content";
 
 export function AgencyPage() {
   const t = useT();
-  const navigate = useApp((s) => s.navigate);
   const lang = useApp((s) => s.lang) as Lang;
 
   const coverRef = useRef<HTMLDivElement>(null);
@@ -123,14 +123,10 @@ export function AgencyPage() {
                 <p className="mt-4 max-w-md text-bone-muted">{t("cta.subtitle")}</p>
               </div>
               <Magnetic strength={0.2}>
-                <button
-                  type="button"
-                  onClick={() => navigate("contact")}
-                  className="btn-crimson"
-                >
+                <Link href="/contact" className="btn-crimson">
                   {t("cta.button")}
                   <ArrowUpRight className="h-3.5 w-3.5" />
-                </button>
+                </Link>
               </Magnetic>
             </div>
           </Reveal>

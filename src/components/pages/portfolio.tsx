@@ -3,6 +3,8 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion, LayoutGroup } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useApp } from "@/stores/use-app";
 import { useT } from "@/components/site/use-t";
 import { Reveal } from "@/components/site/reveal";
@@ -14,16 +16,31 @@ import {
   type Lang,
 } from "@/lib/content";
 
-export function PortfolioPage() {
+export function PortfolioPage({
+  initialCategory = "all",
+}: {
+  initialCategory?: string;
+}) {
   const t = useT();
-  const navigate = useApp((s) => s.navigate);
   const lang = useApp((s) => s.lang) as Lang;
-  const [active, setActive] = useState<string>("all");
+  const router = useRouter();
+  const validCategory = categories.some((c) => c.id === initialCategory)
+    ? initialCategory
+    : "all";
+  const [active, setActive] = useState<string>(validCategory);
 
   const filtered = useMemo(() => {
     if (active === "all") return projects;
     return projects.filter((p) => p.category === active);
   }, [active]);
+
+  function chooseCategory(id: string) {
+    setActive(id);
+    router.replace(
+      id === "all" ? "/travaux" : `/travaux?category=${encodeURIComponent(id)}`,
+      { scroll: false }
+    );
+  }
 
   return (
     <>
@@ -49,7 +66,7 @@ export function PortfolioPage() {
                 <button
                   key={c.id}
                   type="button"
-                  onClick={() => setActive(c.id)}
+                  onClick={() => chooseCategory(c.id)}
                   className={`relative whitespace-nowrap font-mono text-[0.7rem] uppercase tracking-[0.18em] transition-colors ${
                     isActive ? "text-bone" : "text-bone-muted hover:text-bone"
                   }`}
@@ -88,12 +105,10 @@ export function PortfolioPage() {
                 {filtered.map((p, i) => {
                   const cat = categories.find((c) => c.id === p.category)?.label[lang] ?? p.category;
                   return (
-                    <motion.button
+                    <motion.div
                       key={p.slug}
                       layout
-                      type="button"
-                      onClick={() => navigate("project", p.slug)}
-                      className="group block w-full text-left [perspective:1200px]"
+                      className="w-full"
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
@@ -103,6 +118,10 @@ export function PortfolioPage() {
                         ease: [0.22, 1, 0.36, 1],
                       }}
                     >
+                      <Link
+                        href={`/travaux/${p.slug}`}
+                        className="group block w-full text-left [perspective:1200px]"
+                      >
                       <Tilt3D maxRotate={6} scale={1.03} className="relative aspect-[4/5] w-full overflow-hidden border border-line bg-elevated">
                         <img
                           src={p.cover}
@@ -137,7 +156,8 @@ export function PortfolioPage() {
                           </div>
                         </div>
                       </Tilt3D>
-                    </motion.button>
+                      </Link>
+                    </motion.div>
                   );
                 })}
               </AnimatePresence>

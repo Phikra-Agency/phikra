@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useMemo } from "react";
+import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, ArrowLeft, Check } from "lucide-react";
+import Link from "next/link";
 import { useApp } from "@/stores/use-app";
 import { useT } from "@/components/site/use-t";
 import { Reveal } from "@/components/site/reveal";
@@ -16,13 +17,11 @@ import {
   type Lang,
 } from "@/lib/content";
 
-export function ProjectDetailPage() {
+export function ProjectDetailPage({ slug }: { slug: string }) {
   const t = useT();
-  const navigate = useApp((s) => s.navigate);
   const lang = useApp((s) => s.lang) as Lang;
-  const param = useApp((s) => s.param);
 
-  const project = useMemo(() => (param ? getProject(param) : undefined), [param]);
+  const project = getProject(slug);
 
   const coverRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -31,28 +30,7 @@ export function ProjectDetailPage() {
   });
   const coverY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
 
-  // Scroll to top on slug change
-  useEffect(() => {
-    window.scrollTo({ top: 0 });
-  }, [param]);
-
-  if (!project) {
-    return (
-      <section className="section pt-32">
-        <div className="container-px">
-          <SectionLabel label="404" />
-          <h1 className="display mt-6 text-3xl md:text-5xl">Projet introuvable.</h1>
-          <button
-            type="button"
-            onClick={() => navigate("portfolio")}
-            className="btn-ghost mt-8"
-          >
-            {t("project.back")}
-          </button>
-        </div>
-      </section>
-    );
-  }
+  if (!project) return null;
 
   const cat = categories.find((c) => c.id === project.category)?.label[lang] ?? project.category;
   const usedServices = project.services
@@ -91,14 +69,13 @@ export function ProjectDetailPage() {
 
         <div className="container-px relative z-10 w-full pb-16 pt-32">
           <Reveal immediate>
-            <button
-              type="button"
-              onClick={() => navigate("portfolio")}
+            <Link
+              href="/travaux"
               className="inline-flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-bone-muted hover:text-crimson"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               {t("project.back")}
-            </button>
+            </Link>
           </Reveal>
 
           {project.isDemo && (
@@ -241,14 +218,10 @@ export function ProjectDetailPage() {
                 </h2>
               </div>
               <Magnetic strength={0.2}>
-                <button
-                  type="button"
-                  onClick={() => navigate("contact")}
-                  className="btn-crimson"
-                >
+                <Link href="/contact" className="btn-crimson">
                   {t("cta.button")}
                   <ArrowUpRight className="h-3.5 w-3.5" />
-                </button>
+                </Link>
               </Magnetic>
             </div>
           </Reveal>
@@ -263,9 +236,8 @@ export function ProjectDetailPage() {
             <div className="mt-10 grid gap-x-6 gap-y-10 md:grid-cols-2">
               {similarList.map((p) => (
                 <Reveal key={p.slug} y={20}>
-                  <button
-                    type="button"
-                    onClick={() => navigate("project", p.slug)}
+                  <Link
+                    href={`/travaux/${p.slug}`}
                     className="group block w-full text-left"
                   >
                     <div className="relative aspect-[4/5] w-full overflow-hidden border border-line bg-elevated">
@@ -287,7 +259,7 @@ export function ProjectDetailPage() {
                         </span>
                       </div>
                     </div>
-                  </button>
+                  </Link>
                 </Reveal>
               ))}
             </div>

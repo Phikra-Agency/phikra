@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { ArrowLeft, Check, Loader2, Send, AlertCircle, Clock } from "lucide-react";
-import { useApp } from "@/stores/use-app";
+import Link from "next/link";
 import { useT } from "@/components/site/use-t";
 import { useLang } from "@/components/site/use-t";
 import { Reveal } from "@/components/site/reveal";
@@ -27,14 +27,18 @@ const schema = z.object({
 
 type FormValues = z.input<typeof schema>;
 
-export function ContactPage() {
+export function ContactPage({
+  requestedService = "",
+}: {
+  requestedService?: string;
+}) {
   const t = useT();
-  const navigate = useApp((s) => s.navigate);
-  const param = useApp((s) => s.param);
   const lang = useLang() as Lang;
 
   // "Demander ce service" passes the service id so the form opens pre-filled.
-  const requestedService = services.some((s) => s.id === param) ? param! : "";
+  const service = services.some((s) => s.id === requestedService)
+    ? requestedService
+    : "";
 
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
   const [serverErrors, setServerErrors] = useState<Record<string, string>>({});
@@ -47,12 +51,8 @@ export function ContactPage() {
     formState: { errors, touchedFields },
   } = useForm<FormValues>({
     resolver: zodResolver(schema as unknown as Parameters<typeof zodResolver>[0]),
-    defaultValues: { serviceType: requestedService, consent: false as unknown as true, website: "" },
+    defaultValues: { serviceType: service, consent: false as unknown as true, website: "" },
   });
-
-  useEffect(() => {
-    window.scrollTo({ top: 0 });
-  }, []);
 
   const errText = (key: string) => {
     const node = (ui.form.errors as Record<string, Record<Lang, string>>)[key];
@@ -337,14 +337,13 @@ export function ContactPage() {
       {/* Back hint */}
       <section className="section pt-0">
         <div className="container-px">
-          <button
-            type="button"
-            onClick={() => navigate("home")}
+          <Link
+            href="/"
             className="inline-flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-bone-muted hover:text-crimson"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             {t("common.back")}
-          </button>
+          </Link>
         </div>
       </section>
 

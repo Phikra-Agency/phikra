@@ -2,6 +2,7 @@
 
 Stack: Next.js 16 (App Router), React 19, Tailwind CSS 4, shadcn/ui, framer-motion, three.js
 Platforms: web (desktop and mobile browsers)
+Routes: `/`, `/agence`, `/expertise`, `/travaux`, `/travaux/[slug]`, `/notes`, `/notes/[slug]`, `/contact`, `/mentions-legales`, `/confidentialite`
 Visits: on
 
 ## Top tasks
@@ -24,6 +25,5 @@ They decide in seconds whether the studio is credible, then look for the work an
 - Demo projects, demo contact details and legal placeholders: the site is explicitly labelled "Site de démonstration" until real content arrives.
 
 ## Off limits
-- Navigation architecture (hash views vs. file routes): owner decision; do not change without asking.
 - Contact submission backend, Prisma schema and rate limiting: business logic.
 - Any real client name, quote, logo or number: must come from the owner.

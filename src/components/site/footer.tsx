@@ -1,11 +1,13 @@
 "use client";
 
 import { ArrowUpRight, Instagram, Linkedin, Youtube, Facebook } from "lucide-react";
+import Link from "next/link";
 import { useApp } from "@/stores/use-app";
 import { useT } from "@/components/site/use-t";
 import { Logo } from "@/components/site/logo";
 import { Reveal } from "@/components/site/reveal";
 import { navItems, services, siteConfig } from "@/lib/content";
+import { pathFor } from "@/lib/routes";
 
 /** Behance mark — lucide has no Behance icon, so draw the two-B mark inline. */
 function BehanceIcon({ className }: { className?: string }) {
@@ -25,7 +27,6 @@ function BehanceIcon({ className }: { className?: string }) {
 
 export function Footer() {
   const t = useT();
-  const navigate = useApp((s) => s.navigate);
   const lang = useApp((s) => s.lang);
 
   const socials = [
@@ -50,14 +51,10 @@ export function Footer() {
               </h2>
             </div>
             <div className="flex flex-col items-start gap-6 md:flex-row md:items-end md:justify-end">
-              <button
-                type="button"
-                onClick={() => navigate("contact")}
-                className="btn-crimson"
-              >
+              <Link href="/contact" className="btn-crimson">
                 {t("footer.cta")}
                 <ArrowUpRight className="h-3.5 w-3.5" />
-              </button>
+              </Link>
             </div>
           </div>
         </Reveal>
@@ -77,13 +74,12 @@ export function Footer() {
           <ul className="space-y-3">
             {navItems.map((item) => (
               <li key={item.key}>
-                <button
-                  type="button"
-                  onClick={() => navigate(item.view)}
+                <Link
+                  href={pathFor(item.view)}
                   className="link-underline inline-block min-h-[44px] py-1 text-sm leading-7 text-bone-muted hover:text-bone"
                 >
                   {item.label[lang]}
-                </button>
+                </Link>
               </li>
             ))}
           </ul>
@@ -95,13 +91,12 @@ export function Footer() {
           <ul className="space-y-3">
             {services.map((s) => (
               <li key={s.id}>
-                <button
-                  type="button"
-                  onClick={() => navigate("services")}
+                <Link
+                  href="/expertise"
                   className="link-underline inline-block min-h-[44px] py-1 text-sm leading-7 text-bone-muted hover:text-bone"
                 >
                   {s.number} — {s.title[lang]}
-                </button>
+                </Link>
               </li>
             ))}
           </ul>
@@ -178,20 +173,18 @@ export function Footer() {
           © {new Date().getFullYear()} {siteConfig.name}. {t("footer.rights")}
         </p>
         <div className="flex items-center gap-5">
-          <button
-            type="button"
-            onClick={() => navigate("legal")}
+          <Link
+            href="/mentions-legales"
             className="link-underline inline-block min-h-[44px] py-1 leading-7 hover:text-bone"
           >
             {t("footer.legal")}
-          </button>
-          <button
-            type="button"
-            onClick={() => navigate("privacy")}
+          </Link>
+          <Link
+            href="/confidentialite"
             className="link-underline inline-block min-h-[44px] py-1 leading-7 hover:text-bone"
           >
             {t("footer.privacy")}
-          </button>
+          </Link>
         </div>
         <p className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-bone-dim">
           {t("footer.configNote")}

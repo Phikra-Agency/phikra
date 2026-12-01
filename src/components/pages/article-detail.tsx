@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
 import { ArrowUpRight, ArrowLeft } from "lucide-react";
-import { useApp } from "@/stores/use-app";
+import Link from "next/link";
 import { useT } from "@/components/site/use-t";
 import { useLang } from "@/components/site/use-t";
 import { Reveal } from "@/components/site/reveal";
@@ -44,35 +43,13 @@ function renderContent(md: string) {
   });
 }
 
-export function ArticleDetailPage() {
+export function ArticleDetailPage({ slug }: { slug: string }) {
   const t = useT();
-  const navigate = useApp((s) => s.navigate);
   const lang = useLang() as Lang;
-  const param = useApp((s) => s.param);
 
-  const article = useMemo(() => (param ? getArticle(param) : undefined), [param]);
+  const article = getArticle(slug);
 
-  useEffect(() => {
-    window.scrollTo({ top: 0 });
-  }, [param]);
-
-  if (!article) {
-    return (
-      <section className="section pt-32">
-        <div className="container-px">
-          <SectionLabel label="404" />
-          <h1 className="display mt-6 text-3xl md:text-5xl">Note introuvable.</h1>
-          <button
-            type="button"
-            onClick={() => navigate("news")}
-            className="btn-ghost mt-8"
-          >
-            {t("article.back")}
-          </button>
-        </div>
-      </section>
-    );
-  }
+  if (!article) return null;
 
   const others = articles.filter((a) => a.slug !== article.slug).slice(0, 2);
 
@@ -82,14 +59,13 @@ export function ArticleDetailPage() {
       <section className="section pt-32">
         <div className="container-px">
           <Reveal immediate>
-            <button
-              type="button"
-              onClick={() => navigate("news")}
+            <Link
+              href="/notes"
               className="inline-flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-bone-muted hover:text-crimson"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               {t("article.back")}
-            </button>
+            </Link>
           </Reveal>
 
           <Reveal immediate delay={0.05} className="mt-8">
@@ -160,9 +136,8 @@ export function ArticleDetailPage() {
             <div className="mt-10 grid gap-x-6 gap-y-10 md:grid-cols-2">
               {others.map((a) => (
                 <Reveal key={a.slug} y={20}>
-                  <button
-                    type="button"
-                    onClick={() => navigate("article", a.slug)}
+                  <Link
+                    href={`/notes/${a.slug}`}
                     className="group block w-full text-left"
                   >
                     <div className="relative aspect-[4/5] overflow-hidden border border-line bg-elevated">
@@ -179,7 +154,7 @@ export function ArticleDetailPage() {
                         <p className="display mt-2 text-xl md:text-2xl">{a.title[lang]}</p>
                       </div>
                     </div>
-                  </button>
+                  </Link>
                 </Reveal>
               ))}
             </div>

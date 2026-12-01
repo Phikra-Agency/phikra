@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowUpRight, Check } from "lucide-react";
+import Link from "next/link";
 import { useApp } from "@/stores/use-app";
 import { useT } from "@/components/site/use-t";
 import { Reveal } from "@/components/site/reveal";
@@ -10,7 +11,6 @@ import { services, type Lang } from "@/lib/content";
 
 export function ServicesPage() {
   const t = useT();
-  const navigate = useApp((s) => s.navigate);
   const lang = useApp((s) => s.lang) as Lang;
 
   return (
@@ -90,14 +90,13 @@ export function ServicesPage() {
                   <Reveal delay={0.24} y={20}>
                     <div className="mt-10">
                       <Magnetic strength={0.2}>
-                        <button
-                          type="button"
-                          onClick={() => navigate("contact", s.id)}
+                        <Link
+                          href={`/contact?service=${encodeURIComponent(s.id)}`}
                           className="btn-ghost"
                         >
                           {t("services.contact")}
                           <ArrowUpRight className="h-3.5 w-3.5" />
-                        </button>
+                        </Link>
                       </Magnetic>
                     </div>
                   </Reveal>
@@ -120,14 +119,10 @@ export function ServicesPage() {
                 <p className="mt-4 max-w-md text-bone-muted">{t("cta.subtitle")}</p>
               </div>
               <Magnetic strength={0.2}>
-                <button
-                  type="button"
-                  onClick={() => navigate("contact")}
-                  className="btn-crimson"
-                >
+                <Link href="/contact" className="btn-crimson">
                   {t("cta.button")}
                   <ArrowUpRight className="h-3.5 w-3.5" />
-                </button>
+                </Link>
               </Magnetic>
             </div>
           </Reveal>

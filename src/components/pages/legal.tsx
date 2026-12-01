@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
 import { ArrowLeft } from "lucide-react";
-import { useApp } from "@/stores/use-app";
+import Link from "next/link";
 import { useT } from "@/components/site/use-t";
 import { useLang } from "@/components/site/use-t";
 import { Reveal } from "@/components/site/reveal";
@@ -15,12 +14,7 @@ interface LegalPageProps {
 
 export function LegalPage({ type }: LegalPageProps) {
   const t = useT();
-  const navigate = useApp((s) => s.navigate);
   const lang = useLang() as Lang;
-
-  useEffect(() => {
-    window.scrollTo({ top: 0 });
-  }, [type]);
 
   const title =
     type === "privacy" ? t("legal.privacyTitle") : t("legal.title");
@@ -49,14 +43,13 @@ export function LegalPage({ type }: LegalPageProps) {
       <section className="section pt-32">
         <div className="container-px">
           <Reveal immediate>
-            <button
-              type="button"
-              onClick={() => navigate("home")}
+            <Link
+              href="/"
               className="inline-flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-bone-muted hover:text-crimson"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               {t("common.back")}
-            </button>
+            </Link>
           </Reveal>
 
           <Reveal immediate delay={0.05} className="mt-8">

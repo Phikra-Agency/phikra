@@ -3,17 +3,21 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
-import { useApp } from "@/stores/use-app";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useT } from "@/components/site/use-t";
+import { useLang } from "@/components/site/use-t";
 import { Logo } from "@/components/site/logo";
 import { LanguageSwitcher } from "@/components/site/language-switcher";
 import { Magnetic } from "@/components/site/magnetic";
 import { navItems } from "@/lib/content";
+import { activeView, pathFor } from "@/lib/routes";
 
 export function Header() {
   const t = useT();
-  const navigate = useApp((s) => s.navigate);
-  const view = useApp((s) => s.view);
+  const lang = useLang();
+  const pathname = usePathname();
+  const view = activeView(pathname);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -46,11 +50,6 @@ export function Header() {
     };
   }, [menuOpen]);
 
-  function go(view: Parameters<typeof navigate>[0]) {
-    navigate(view);
-    setMenuOpen(false);
-  }
-
   return (
     <>
       <header
@@ -64,42 +63,37 @@ export function Header() {
           <Logo size="md" />
 
           {/* Center nav (desktop) */}
-          <nav className="hidden items-center gap-8 lg:flex" aria-label="Navigation principale">
+          <nav className="hidden items-center gap-6 xl:flex" aria-label="Navigation principale">
             {navItems.map((item) => {
               const active = view === item.view;
               return (
-                <button
+                <Link
                   key={item.key}
-                  type="button"
-                  onClick={() => go(item.view)}
+                  href={pathFor(item.view)}
                   aria-current={active ? "page" : undefined}
                   className={`group relative inline-flex min-h-[44px] items-center font-mono text-[0.72rem] uppercase tracking-[0.18em] transition-colors ${
                     active ? "text-bone" : "text-bone-muted hover:text-bone"
                   }`}
                 >
-                  {item.label[useApp.getState().lang]}
+                  {item.label[lang]}
                   {active && (
                     <span className="absolute -bottom-1.5 left-0 right-0 h-px bg-crimson" />
                   )}
-                </button>
+                </Link>
               );
             })}
           </nav>
 
           {/* Right cluster — aligned vertically */}
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-4">
             <div className="hidden md:flex md:items-center">
               <LanguageSwitcher />
             </div>
             <Magnetic strength={0.25} className="hidden md:inline-block">
-              <button
-                type="button"
-                onClick={() => go("contact")}
-                className="btn-crimson"
-              >
+              <Link href="/contact" className="btn-crimson whitespace-nowrap">
                 {t("nav.cta")}
                 <ArrowUpRight className="h-3.5 w-3.5" />
-              </button>
+              </Link>
             </Magnetic>
 
             {/* Mobile hamburger */}
@@ -107,7 +101,7 @@ export function Header() {
               ref={menuButtonRef}
               type="button"
               onClick={() => setMenuOpen(true)}
-              className="inline-flex h-11 w-11 items-center justify-center text-bone lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center text-bone xl:hidden"
               aria-label={t("common.menu")}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
@@ -130,7 +124,7 @@ export function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-[70] flex flex-col bg-ink lg:hidden"
+            className="fixed inset-0 z-[70] flex flex-col bg-ink xl:hidden"
           >
             <div className="container-px flex h-16 items-center justify-between md:h-20">
               <Logo size="md" onClick={() => setMenuOpen(false)} />
@@ -149,11 +143,8 @@ export function Header() {
               {navItems.map((item, i) => {
                 const active = view === item.view;
                 return (
-                  <motion.button
+                  <motion.div
                     key={item.key}
-                    type="button"
-                    onClick={() => go(item.view)}
-                    aria-current={active ? "page" : undefined}
                     initial={{ opacity: 0, y: 18 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{
@@ -161,33 +152,39 @@ export function Header() {
                       delay: 0.06 * i + 0.1,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="group flex items-baseline gap-4 border-b border-line py-5 text-left"
                   >
-                    <span className="font-mono text-[0.7rem] text-crimson">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span
-                      className={`display text-3xl transition-colors md:text-5xl ${
-                        active ? "text-crimson" : "text-bone group-hover:text-crimson"
-                      }`}
+                    <Link
+                      href={pathFor(item.view)}
+                      onClick={() => setMenuOpen(false)}
+                      aria-current={active ? "page" : undefined}
+                      className="group flex items-baseline gap-4 border-b border-line py-5 text-left"
                     >
-                      {item.label[useApp.getState().lang]}
-                    </span>
-                  </motion.button>
+                      <span className="font-mono text-[0.7rem] text-crimson">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span
+                        className={`display text-3xl transition-colors md:text-5xl ${
+                          active ? "text-crimson" : "text-bone group-hover:text-crimson"
+                        }`}
+                      >
+                        {item.label[lang]}
+                      </span>
+                    </Link>
+                  </motion.div>
                 );
               })}
             </nav>
 
             <div className="container-px flex items-center justify-between border-t border-line py-6">
               <LanguageSwitcher />
-              <button
-                type="button"
-                onClick={() => go("contact")}
+              <Link
+                href="/contact"
+                onClick={() => setMenuOpen(false)}
                 className="btn-crimson"
               >
                 {t("nav.cta")}
                 <ArrowUpRight className="h-3.5 w-3.5" />
-              </button>
+              </Link>
             </div>
           </motion.div>
         )}

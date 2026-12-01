@@ -2,6 +2,7 @@
 
 import { ArrowUpRight, ArrowDown } from "lucide-react";
 import { motion, useScroll, useTransform } from "framer-motion";
+import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useRef, useState, useEffect } from "react";
 import { useApp } from "@/stores/use-app";
@@ -31,7 +32,6 @@ const DissolvePoints = dynamic(
 
 export function HomePage() {
   const t = useT();
-  const navigate = useApp((s) => s.navigate);
   const lang = useApp((s) => s.lang) as Lang;
 
   const heroRef = useRef<HTMLDivElement>(null);
@@ -110,23 +110,15 @@ export function HomePage() {
               className="flex flex-wrap items-center gap-3"
             >
               <Magnetic strength={0.2}>
-                <button
-                  type="button"
-                  onClick={() => navigate("contact")}
-                  className="btn-crimson"
-                >
+                <Link href="/contact" className="btn-crimson">
                   {t("hero.cta1")}
                   <ArrowUpRight className="h-3.5 w-3.5" />
-                </button>
+                </Link>
               </Magnetic>
               <Magnetic strength={0.2}>
-                <button
-                  type="button"
-                  onClick={() => navigate("portfolio")}
-                  className="btn-ghost"
-                >
+                <Link href="/travaux" className="btn-ghost">
                   {t("hero.cta2")}
-                </button>
+                </Link>
               </Magnetic>
             </motion.div>
           </div>
@@ -191,9 +183,8 @@ export function HomePage() {
           <ul className="mt-12 border-t border-line">
             {services.map((s, i) => (
               <Reveal key={s.id} as="li" y={12} delay={i * 0.04}>
-                <button
-                  type="button"
-                  onClick={() => navigate("services")}
+                <Link
+                  href="/expertise"
                   className="group relative grid w-full min-h-[44px] grid-cols-12 items-center gap-4 overflow-hidden border-b border-line py-6 text-left transition-colors hover:bg-elevated/40"
                 >
                   {/* Numéro géant en arrière-plan */}
@@ -215,7 +206,7 @@ export function HomePage() {
                   <span className="relative col-span-3 flex items-center justify-end gap-2 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-bone-muted group-hover:text-crimson md:col-span-1">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
-                </button>
+                </Link>
               </Reveal>
             ))}
           </ul>
@@ -242,9 +233,8 @@ export function HomePage() {
           <div className="mt-12 grid gap-x-6 gap-y-12 md:grid-cols-2">
             {featured.map((p, i) => (
               <Reveal key={p.slug} delay={i * 0.05} y={28}>
-                <button
-                  type="button"
-                  onClick={() => navigate("project", p.slug)}
+                <Link
+                  href={`/travaux/${p.slug}`}
                   className="group block w-full text-left"
                 >
                   <div className="relative aspect-[4/5] w-full overflow-hidden border border-line bg-elevated">
@@ -268,20 +258,16 @@ export function HomePage() {
                       </span>
                     </div>
                   </div>
-                </button>
+                </Link>
               </Reveal>
             ))}
           </div>
 
           <Reveal className="mt-12 flex justify-center" delay={0.1}>
-            <button
-              type="button"
-              onClick={() => navigate("portfolio")}
-              className="btn-ghost"
-            >
+            <Link href="/travaux" className="btn-ghost">
               {t("work.all")}
               <ArrowUpRight className="h-3.5 w-3.5" />
-            </button>
+            </Link>
           </Reveal>
         </div>
       </section>
@@ -374,14 +360,10 @@ export function HomePage() {
                 </p>
                 <div className="mt-10 flex justify-center">
                   <Magnetic strength={0.2}>
-                    <button
-                      type="button"
-                      onClick={() => navigate("contact")}
-                      className="btn-crimson"
-                    >
+                    <Link href="/contact" className="btn-crimson">
                       {t("cta.button")}
                       <ArrowUpRight className="h-3.5 w-3.5" />
-                    </button>
+                    </Link>
                   </Magnetic>
                 </div>
               </div>

@@ -47,11 +47,7 @@ export const metadata: Metadata = {
   authors: [{ name: "PHIKRA" }],
   creator: "PHIKRA",
   metadataBase: new URL(siteConfig.url),
-  alternates: {
-    // `?lang=en` is not a real alternate document yet; it only sets a client
-    // preference, so it must not be advertised to crawlers.
-    canonical: "/",
-  },
+  // Canonicals live on each route; the root must not claim "/" for every page.
   openGraph: {
     type: "website",
     locale: "fr_FR",

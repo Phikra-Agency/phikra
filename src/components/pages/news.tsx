@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
 import { ArrowUpRight, ArrowLeft } from "lucide-react";
-import { useApp } from "@/stores/use-app";
+import Link from "next/link";
 import { useT } from "@/components/site/use-t";
 import { useLang } from "@/components/site/use-t";
 import { Reveal } from "@/components/site/reveal";
@@ -24,12 +23,7 @@ function formatDate(iso: string, lang: Lang): string {
 
 export function NewsPage() {
   const t = useT();
-  const navigate = useApp((s) => s.navigate);
   const lang = useLang() as Lang;
-
-  useEffect(() => {
-    window.scrollTo({ top: 0 });
-  }, []);
 
   const [featured, ...rest] = articles;
 
@@ -55,9 +49,8 @@ export function NewsPage() {
         <section className="section pt-0">
           <div className="container-px">
             <Reveal y={24}>
-              <button
-                type="button"
-                onClick={() => navigate("article", featured.slug)}
+              <Link
+                href={`/notes/${featured.slug}`}
                 className="group grid w-full text-left md:grid-cols-12"
               >
                 <div className="relative aspect-[4/3] overflow-hidden border border-line bg-elevated md:col-span-7 md:aspect-[16/10]">
@@ -81,7 +74,7 @@ export function NewsPage() {
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </div>
                 </div>
-              </button>
+              </Link>
             </Reveal>
           </div>
         </section>
@@ -94,9 +87,8 @@ export function NewsPage() {
           <ul className="border-t border-line">
             {rest.map((a, i) => (
               <Reveal key={a.slug} as="li" y={12} delay={i * 0.04}>
-                <button
-                  type="button"
-                  onClick={() => navigate("article", a.slug)}
+                <Link
+                  href={`/notes/${a.slug}`}
                   className="group grid w-full grid-cols-12 items-center gap-4 border-b border-line py-6 text-left"
                 >
                   <span className="col-span-12 md:col-span-3">
@@ -112,7 +104,7 @@ export function NewsPage() {
                     {t("news.read")}
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </span>
-                </button>
+                </Link>
               </Reveal>
             ))}
           </ul>
@@ -122,14 +114,13 @@ export function NewsPage() {
       {/* Back hint */}
       <section className="section pt-0">
         <div className="container-px">
-          <button
-            type="button"
-            onClick={() => navigate("home")}
+          <Link
+            href="/"
             className="inline-flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-bone-muted hover:text-crimson"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             {t("common.back")}
-          </button>
+          </Link>
         </div>
       </section>
     </>
