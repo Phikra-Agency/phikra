@@ -24,9 +24,6 @@ export function ServicesPage() {
               {t("services.title")}
             </h1>
           </Reveal>
-          <Reveal delay={0.1} className="mt-6">
-            <p className="max-w-md text-bone-muted">{t("services.subtitle")}</p>
-          </Reveal>
         </div>
       </section>
 
@@ -69,19 +66,10 @@ export function ServicesPage() {
                 {/* Text */}
                 <div className="lg:col-span-7">
                   <Reveal y={20}>
-                    <span className="font-mono text-[0.7rem] uppercase tracking-[0.22em] text-bone-muted">
-                      {s.number} / {t("services.label")}
-                    </span>
-                    <h2 className="display mt-4 text-3xl md:text-5xl">
+                    <h2 className="display text-3xl md:text-5xl">
                       {s.title[lang]}
                     </h2>
                     <p className="mt-3 text-lg text-bone-muted">{s.tagline[lang]}</p>
-                  </Reveal>
-
-                  <Reveal delay={0.08} y={20}>
-                    <p className="mt-6 max-w-prose text-bone-muted">
-                      {s.description[lang]}
-                    </p>
                   </Reveal>
 
                   <Reveal delay={0.16} y={20}>
@@ -126,7 +114,6 @@ export function ServicesPage() {
           <Reveal>
             <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
               <div>
-                <p className="label-mono mb-4">— PHIKRA</p>
                 <h2 className="display max-w-[14ch] text-3xl md:text-5xl">
                   {t("cta.title")}
                 </h2>

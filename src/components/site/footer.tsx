@@ -49,10 +49,7 @@ export function Footer() {
                 <span className="text-crimson">{t("footer.signature2")}</span>
               </h2>
             </div>
-            <div className="flex flex-col items-start gap-6 md:flex-row md:items-end md:justify-between">
-              <p className="max-w-md text-bone-muted">
-                {t("footer.signatureSub")}
-              </p>
+            <div className="flex flex-col items-start gap-6 md:flex-row md:items-end md:justify-end">
               <button
                 type="button"
                 onClick={() => navigate("contact")}

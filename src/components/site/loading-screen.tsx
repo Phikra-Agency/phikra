@@ -192,15 +192,6 @@ export function LoadingScreen() {
             </motion.p>
           </div>
 
-          {/* Marque de bas de page */}
-          <motion.div
-            className="absolute bottom-8 left-8 font-mono text-[0.7rem] uppercase tracking-[0.2em] text-bone-dim"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 1.4 }}
-          >
-            PHIKRA — MMXXIV
-          </motion.div>
     </motion.div>
   );
 }

@@ -2,7 +2,7 @@
  * PHIKRA — Content & i18n dictionary
  *
  * FR (default) / EN.
- * All UI strings, nav, services, projects, articles, method steps, pillars.
+ * All UI strings, nav, services, projects, articles and method steps.
  */
 
 import { siteConfig } from "@/lib/site-config";
@@ -36,7 +36,6 @@ export interface Service {
   number: string;
   title: Localized;
   tagline: Localized;
-  description: Localized;
   items: Localized[];
   image: string;
 }
@@ -56,7 +55,6 @@ export interface Project {
   gallery: string[];
   excerpt: Localized;
   context: Localized;
-  objectives: Localized;
   concept: Localized;
   deliverables: Localized[];
   services: string[];
@@ -98,10 +96,6 @@ export const services: Service[] = [
       fr: "On pense avant de produire.",
       en: "We think before we produce.",
     },
-    description: {
-      fr: "Diagnostic, positionnement, plateforme de marque. On définit le terrain avant de bâtir. Chaque décision remonte à une intention claire.",
-      en: "Diagnostic, positioning, brand platform. We define the ground before building. Every decision traces back to a clear intent.",
-    },
     items: [
       { fr: "Diagnostic de marque", en: "Brand audit" },
       { fr: "Plateforme de marque", en: "Brand platform" },
@@ -119,10 +113,6 @@ export const services: Service[] = [
     tagline: {
       fr: "Une identité qui se tient.",
       en: "An identity that holds.",
-    },
-    description: {
-      fr: "Logotype, système visuel, charte, déclinaisons. Une marque reconnaissable sur tous les supports, sans perdre son souffle.",
-      en: "Logotype, visual system, guidelines, declinations. A brand recognizable on every surface, without losing its breath.",
     },
     items: [
       { fr: "Logotype & monogramme", en: "Logotype & monogram" },
@@ -142,10 +132,6 @@ export const services: Service[] = [
       fr: "L'image comme geste.",
       en: "Image as gesture.",
     },
-    description: {
-      fr: "Films de marque, photographie, motion design. On raconte avec la lumière, le cadre et le rythme. Du plan à la bande finale.",
-      en: "Brand films, photography, motion design. We tell with light, frame, and rhythm. From shot to final cut.",
-    },
     items: [
       { fr: "Films de marque", en: "Brand films" },
       { fr: "Photographie éditoriale", en: "Editorial photography" },
@@ -164,10 +150,6 @@ export const services: Service[] = [
       fr: "Des interfaces qui durent.",
       en: "Interfaces that last.",
     },
-    description: {
-      fr: "Sites, plateformes, e-commerce. On conçoit des produits numériques sobres, rapides, qui ne se démodent pas au prochain framework.",
-      en: "Websites, platforms, e-commerce. We design sober, fast digital products that don't age with the next framework.",
-    },
     items: [
       { fr: "UX & architecture", en: "UX & architecture" },
       { fr: "UI design system", en: "UI design system" },
@@ -185,10 +167,6 @@ export const services: Service[] = [
     tagline: {
       fr: "Le quotidien comme scène.",
       en: "Everyday as a stage.",
-    },
-    description: {
-      fr: "Community management, contenu, campagnes. Une présence régulière, pas du bruit. On tient la scène jour après jour.",
-      en: "Community management, content, campaigns. A regular presence, not noise. We hold the stage day after day.",
     },
     items: [
       { fr: "Stratégie éditoriale sociale", en: "Social editorial strategy" },
@@ -238,10 +216,6 @@ export const projects: Project[] = [
       fr: "Une jeune maison d'édition souhaite exister entre la rigueur classique et la scène contemporaine. La contrainte : tenir sur un livre comme sur un écran, sans bruit.",
       en: "A young publishing house wants to exist between classical rigor and the contemporary scene. The constraint: hold on a book as on a screen, without noise.",
     },
-    objectives: {
-      fr: "Construire une identité reconnaissable, déclinable sur l'ensemble des supports éditoriaux et numériques, et qui respire le soin du livre.",
-      en: "Build a recognizable identity, declinable across editorial and digital surfaces, that breathes the care of the book.",
-    },
     concept: {
       fr: "Un logotype à empattement moderne, un noir profond comme seul terrain colorimétrique, et un système de mise en page calé sur la grille du livre.",
       en: "A modern serif logotype, a deep black as the only color field, and a layout system aligned to the book grid.",
@@ -275,10 +249,6 @@ export const projects: Project[] = [
     context: {
       fr: "Une marque de prêt-à-porter souhaite recentrer son image sur les visages et les gestes. Pas de décors, pas d'effets : que la présence.",
       en: "A ready-to-wear brand wants to refocus its image on faces and gestures. No sets, no effects: only presence.",
-    },
-    objectives: {
-      fr: "Produire une série de portraits et un court film qui tiennent la route en magazine comme en réseaux sociaux.",
-      en: "Produce a portrait series and a short film that hold up in magazines as well as on social networks.",
     },
     concept: {
       fr: "Une lumière crue, un fond gris neutre, et une direction de regard frontale. Le geste devient signature.",
@@ -314,10 +284,6 @@ export const projects: Project[] = [
       fr: "Une marque lance un produit en organisant un événement éphémère. Le défi : transformer un lieu brut en scène de marque cohérente.",
       en: "A brand launches a product through a temporary event. The challenge: transform a raw venue into a coherent brand stage.",
     },
-    objectives: {
-      fr: "Concevoir une scénographie lisible, une signalétique signature, et produire la captation de l'événement.",
-      en: "Design a legible scenography, a signature signage, and produce the event coverage.",
-    },
     concept: {
       fr: "Un seul axe de circulation, une trame visuelle monochrome ponctuée d'un signal cramoisi, et un parcours initié par le son.",
       en: "A single circulation axis, a monochrome visual grid punctuated by a crimson signal, and a sound-initiated journey.",
@@ -351,10 +317,6 @@ export const projects: Project[] = [
     context: {
       fr: "Une entreprise de services premium souhaite doter ses clients d'un espace digital à la hauteur de sa promesse.",
       en: "A premium services company wants to give its clients a digital space matching its promise.",
-    },
-    objectives: {
-      fr: "Concevoir et développer une plateforme rapide, accessible et fidèle à l'identité de marque.",
-      en: "Design and develop a fast, accessible platform faithful to the brand identity.",
     },
     concept: {
       fr: "Une grille asymétrique, une palette réduite, et un design system réutilisable. Aucun décor : la structure est l'expérience.",
@@ -390,10 +352,6 @@ export const projects: Project[] = [
       fr: "Une marque lance un nouveau produit sur un marché concurrentiel. L'enjeu : exister sans crier.",
       en: "A brand launches a new product in a competitive market. The challenge: exist without shouting.",
     },
-    objectives: {
-      fr: "Construire un concept de campagne, le décliner sur l'ensemble des canaux, et piloter l'activation sociale.",
-      en: "Build a campaign concept, decline it across all channels, and pilot social activation.",
-    },
     concept: {
       fr: "Une phrase, un geste, un signal. La campagne repose sur un seul acte répété, décliné en formats courts.",
       en: "One sentence, one gesture, one signal. The campaign rests on a single repeated act, declined in short formats.",
@@ -427,10 +385,6 @@ export const projects: Project[] = [
     context: {
       fr: "Une marque souhaite un film de marque qui puisse servir d'ouverture à toutes ses communications.",
       en: "A brand wants a brand film that can serve as the opener for all its communications.",
-    },
-    objectives: {
-      fr: "Produire un film court, fort et déclinable, ainsi qu'un habillage motion cohérent.",
-      en: "Produce a short, strong, declinable film, as well as a coherent motion dressing.",
     },
     concept: {
       fr: "Un seul mouvement de caméra, un seul mot, un seul signal. Le film tient en 30 secondes.",
@@ -656,91 +610,6 @@ export const methodSteps: { number: string; title: Localized; text: Localized }[
   },
 ];
 
-/* ----------------------------------------------------------------------------
-   Pillars
----------------------------------------------------------------------------- */
-export const pillars: { title: Localized; text: Localized }[] = [
-  {
-    title: { fr: "La pensée d'abord", en: "Thought first" },
-    text: {
-      fr: "Rien n'est produit sans diagnostic. La stratégie précède toujours.",
-      en: "Nothing is produced without diagnostic. Strategy always precedes.",
-    },
-  },
-  {
-    title: { fr: "L'exigence du détail", en: "Demand for detail" },
-    text: {
-      fr: "Un pixel, un mot, une coupe : tout compte. Le détail est la marque.",
-      en: "A pixel, a word, a cut: everything counts. Detail is the brand.",
-    },
-  },
-  {
-    title: { fr: "La sobriété comme luxe", en: "Sobriety as luxury" },
-    text: {
-      fr: "Peu d'éléments, bien choisis. Le luxe n'est pas l'abondance.",
-      en: "Few elements, well chosen. Luxury is not abundance.",
-    },
-  },
-  {
-    title: { fr: "La collaboration franche", en: "Frank collaboration" },
-    text: {
-      fr: "On dit ce qu'on pense. Le client possède le moment, on possède la pensée.",
-      en: "We say what we think. The client owns the moment, we own the thought.",
-    },
-  },
-  {
-    title: { fr: "L'audace maîtrisée", en: "Measured boldness" },
-    text: {
-      fr: "Oser sans tomber dans l'effet. L'audace est une intention, pas un accident.",
-      en: "Dare without falling into gimmick. Boldness is an intention, not an accident.",
-    },
-  },
-  {
-    title: { fr: "Le résultat d'abord", en: "Result first" },
-    text: {
-      fr: "La création sert l'impact. Ce qui compte, c'est ce qui reste après le déploiement.",
-      en: "Creation serves impact. What matters is what remains after deployment.",
-    },
-  },
-];
-
-/* ----------------------------------------------------------------------------
-   Process steps
----------------------------------------------------------------------------- */
-export const processSteps: { number: string; title: Localized; text: Localized }[] = [
-  {
-    number: "01",
-    title: { fr: "Écoute & diagnostic", en: "Listen & diagnose" },
-    text: {
-      fr: "On commence par écouter. Le brief, le marché, la contrainte. On dresse un diagnostic clair, sans détour.",
-      en: "We start by listening. The brief, the market, the constraint. We draw a clear diagnostic, without detour.",
-    },
-  },
-  {
-    number: "02",
-    title: { fr: "Stratégie & concept", en: "Strategy & concept" },
-    text: {
-      fr: "On définit le terrain : positionnement, plateforme, concept directeur. Tout ce qui suit s'y ancre.",
-      en: "We define the ground: positioning, platform, directing concept. Everything that follows anchors there.",
-    },
-  },
-  {
-    number: "03",
-    title: { fr: "Création & production", en: "Creation & production" },
-    text: {
-      fr: "On exécute. Image, film, site, campagne. Avec la même intention du début à la fin.",
-      en: "We execute. Image, film, site, campaign. With the same intent from start to finish.",
-    },
-  },
-  {
-    number: "04",
-    title: { fr: "Déploiement & suivi", en: "Deployment & follow-up" },
-    text: {
-      fr: "On lance, on mesure, on ajuste. La marque est vivante : on la tient dans la durée.",
-      en: "We launch, we measure, we adjust. The brand is alive: we hold it over time.",
-    },
-  },
-];
 
 /* ----------------------------------------------------------------------------
    UI dictionary
@@ -754,8 +623,8 @@ export const ui = {
     title1: { fr: "Des idées qui font", en: "Ideas that make" },
     titleAccent: { fr: "LA DIFFÉRENCE.", en: "THE DIFFERENCE." },
     paragraph: {
-      fr: "PHIKRA est un studio de création qui pense avant de produire. Stratégie, branding, image, digital. On construit des marques qui se tiennent.",
-      en: "PHIKRA is a creative studio that thinks before producing. Strategy, branding, image, digital. We build brands that hold.",
+      fr: "Studio de création à Casablanca. Stratégie, branding, image et digital. Des marques qui se tiennent.",
+      en: "A creative studio in Casablanca. Strategy, branding, image and digital. Brands that hold.",
     },
     cta1: { fr: "Parlons de votre projet", en: "Let's talk about your project" },
     cta2: { fr: "Voir les travaux", en: "See the work" },
@@ -764,29 +633,25 @@ export const ui = {
   intro: {
     label: { fr: "Le studio", en: "The studio" },
     title: {
-      fr: "On pense la marque comme on pense un film : avec une intention, un rythme, et une signature.",
-      en: "We think the brand as we think a film: with an intent, a rhythm, and a signature.",
+      fr: "On pense la marque comme un film.",
+      en: "We think the brand like a film.",
     },
     body: {
-      fr: "PHIKRA accompagne les marques exigeantes — éditeurs, institutions, labels, maisons — dans la construction d'une présence cohérente. De la stratégie au déploiement, on tient la scène sans bruit.",
-      en: "PHIKRA supports demanding brands — publishers, institutions, labels, houses — in building a coherent presence. From strategy to deployment, we hold the stage without noise.",
+      fr: "Nous accompagnons éditeurs, institutions, labels et maisons, de la stratégie au déploiement.",
+      en: "We work with publishers, institutions, labels and houses, from strategy to deployment.",
     },
   },
   expertise: {
     label: { fr: "Expertise", en: "Expertise" },
     title: { fr: "Cinq gestes, une exigence.", en: "Five gestures, one demand." },
-    subtitle: {
-      fr: "Du diagnostic au déploiement, on couvre l'ensemble de la chaîne.",
-      en: "From diagnostic to deployment, we cover the whole chain.",
-    },
     discover: { fr: "Découvrir", en: "Discover" },
   },
   work: {
     label: { fr: "Travaux", en: "Work" },
     title: { fr: "Sélection.", en: "Selection." },
     subtitle: {
-      fr: "Projets de démonstration. La production réelle est confidentielle.",
-      en: "Demonstration projects. Real production is confidential.",
+      fr: "Projets de démonstration.",
+      en: "Demonstration projects.",
     },
     view: { fr: "Voir le projet", en: "View project" },
     all: { fr: "Tous les projets", en: "All projects" },
@@ -794,16 +659,12 @@ export const ui = {
   method: {
     label: { fr: "Méthode", en: "Method" },
     title: { fr: "Penser. Concevoir. Produire. Déployer.", en: "Think. Design. Produce. Deploy." },
-    subtitle: {
-      fr: "Une méthode en quatre temps, du diagnostic au suivi.",
-      en: "A four-step method, from diagnostic to follow-up.",
-    },
   },
   cta: {
     title: { fr: "Un projet en tête ?", en: "A project in mind?" },
     subtitle: {
-      fr: "On en parle. Le premier rendez-vous est sans engagement.",
-      en: "Let's talk. The first meeting is without commitment.",
+      fr: "Premier rendez-vous sans engagement.",
+      en: "First meeting, no commitment.",
     },
     button: { fr: "Parlons de votre projet", en: "Let's talk about your project" },
   },
@@ -816,38 +677,28 @@ export const ui = {
     },
     manifestoLabel: { fr: "Manifeste", en: "Manifesto" },
     manifesto: {
-      fr: "On croit aux marques qui se tiennent. Pas aux marques qui crient. On croit au détail, à la sobriété, à la patience. On croit que la pensée précède la création, et que la création sans pensée n'est que décor. On construit des marques comme on construit des objets : avec une intention, un matériau, et un soin.",
-      en: "We believe in brands that hold. Not in brands that shout. We believe in detail, sobriety, patience. We believe that thought precedes creation, and that creation without thought is only decoration. We build brands as we build objects: with an intent, a material, and a care.",
+      fr: "On croit aux marques qui se tiennent, pas à celles qui crient. Au détail, à la sobriété, à la patience. La pensée précède la création ; sans elle, ce n'est que du décor. On construit des marques comme des objets : une intention, un matériau, un soin.",
+      en: "We believe in brands that hold, not in brands that shout. In detail, sobriety, patience. Thought precedes creation; without it, there is only decoration. We build brands like objects: an intent, a material, a care.",
     },
-    pillarsLabel: { fr: "Piliers", en: "Pillars" },
-    pillarsTitle: { fr: "Ce qui nous tient.", en: "What holds us." },
-    signatureLabel: { fr: "Signature", en: "Signature" },
-    processLabel: { fr: "Processus", en: "Process" },
-    processTitle: { fr: "Quatre temps, du brief au suivi.", en: "Four steps, from brief to follow-up." },
   },
   services: {
     label: { fr: "Expertise", en: "Expertise" },
     title: { fr: "Cinq gestes, une exigence.", en: "Five gestures, one demand." },
-    subtitle: {
-      fr: "Du diagnostic au déploiement, on couvre l'ensemble de la chaîne.",
-      en: "From diagnostic to deployment, we cover the whole chain.",
-    },
-    items: { fr: "Inclus dans ce geste", en: "Included in this gesture" },
+    items: { fr: "Prestations incluses", en: "Included" },
     contact: { fr: "Demander ce service", en: "Request this service" },
   },
   portfolio: {
     label: { fr: "Travaux", en: "Work" },
     title: { fr: "Sélection.", en: "Selection." },
-    subtitle: {
-      fr: "Une sélection de projets récents.",
-      en: "A selection of recent work.",
-    },
     demoNote: {
       fr: "Sélection de démonstration",
       en: "Demonstration selection",
     },
     filterAll: { fr: "Tout", en: "All" },
-    empty: { fr: "Aucun projet dans cette catégorie.", en: "No projects in this category." },
+    empty: {
+      fr: "Aucun projet dans cette catégorie. Choisissez « Tout » pour voir la sélection.",
+      en: "No projects in this category. Choose “All” to see the selection.",
+    },
   },
   project: {
     back: { fr: "Retour aux travaux", en: "Back to work" },
@@ -857,7 +708,6 @@ export const ui = {
     category: { fr: "Catégorie", en: "Category" },
     services: { fr: "Services", en: "Services" },
     context: { fr: "Contexte", en: "Context" },
-    objectives: { fr: "Objectifs", en: "Objectives" },
     concept: { fr: "Concept", en: "Concept" },
     gallery: { fr: "Galerie", en: "Gallery" },
     deliverables: { fr: "Livrables", en: "Deliverables" },
@@ -890,7 +740,7 @@ export const ui = {
       fr: "Quelques informations, et on revient vers vous sous 48h.",
       en: "A few details, and we'll get back to you within 48h.",
     },
-    aside: { fr: "Autrement", en: "Otherwise" },
+    aside: { fr: "Coordonnées", en: "Details" },
     email: { fr: "Écrire à", en: "Email" },
     phone: { fr: "Téléphone", en: "Phone" },
     whatsapp: { fr: "WhatsApp", en: "WhatsApp" },
@@ -903,23 +753,23 @@ export const ui = {
   },
   form: {
     name: { fr: "Nom complet", en: "Full name" },
-    namePh: { fr: "Votre nom", en: "Your name" },
+    namePh: { fr: "Amina Benali", en: "Alex Morgan" },
     company: { fr: "Société (optionnel)", en: "Company (optional)" },
-    companyPh: { fr: "Nom de la société", en: "Company name" },
+    companyPh: { fr: "Studio Atlas", en: "Atlas Studio" },
     email: { fr: "E-mail", en: "Email" },
     emailPh: { fr: "vous@exemple.com", en: "you@example.com" },
     phone: { fr: "Téléphone (optionnel)", en: "Phone (optional)" },
     phonePh: { fr: "+212 ...", en: "+212 ..." },
     serviceType: { fr: "Type de prestation", en: "Service type" },
-    serviceTypePh: { fr: "Choisir un geste", en: "Choose a gesture" },
+    serviceTypePh: { fr: "Choisir une prestation", en: "Choose a service" },
     budget: { fr: "Budget (optionnel)", en: "Budget (optional)" },
-    budgetPh: { fr: "Fourchette", en: "Range" },
+    budgetPh: { fr: "Choisir une fourchette", en: "Choose a range" },
     deadline: { fr: "Délai souhaité", en: "Desired deadline" },
     deadlinePh: { fr: "Choisir un délai", en: "Choose a deadline" },
     message: { fr: "Votre projet", en: "Your project" },
     messagePh: {
-      fr: "Parlez-nous du projet, des objectifs, du contexte...",
-      en: "Tell us about the project, goals, context...",
+      fr: "Refonte d'identité, lancement de site, campagne…",
+      en: "Rebrand, website launch, campaign…",
     },
     consent: {
       fr: "J'accepte que PHIKRA traite mes données pour répondre à ma demande.",
@@ -932,18 +782,18 @@ export const ui = {
       en: "Request received. We'll get back to you within 48h.",
     },
     error: {
-      fr: "Une erreur est survenue. Réessayez ou écrivez-nous directement.",
-      en: "An error occurred. Try again or write to us directly.",
+      fr: "L'envoi a échoué. Réessayez ou écrivez-nous directement.",
+      en: "The message did not send. Try again or write to us directly.",
     },
     website: { fr: "Site web", en: "Website" },
     websitePh: { fr: "Laisser vide", en: "Leave empty" },
     errors: {
-      name: { fr: "Nom trop court.", en: "Name too short." },
-      email: { fr: "E-mail invalide.", en: "Invalid email." },
+      name: { fr: "Entrez au moins 2 caractères.", en: "Enter at least 2 characters." },
+      email: { fr: "Entrez une adresse e-mail valide.", en: "Enter a valid email address." },
       serviceType: { fr: "Sélectionnez une prestation.", en: "Select a service." },
       deadline: { fr: "Sélectionnez un délai.", en: "Select a deadline." },
-      message: { fr: "Décrivez votre projet (10 caractères min).", en: "Describe your project (10 chars min)." },
-      consent: { fr: "Vous devez accepter le traitement.", en: "You must accept processing." },
+      message: { fr: "Décrivez le projet en 10 caractères minimum.", en: "Describe the project in at least 10 characters." },
+      consent: { fr: "Cochez cette case pour envoyer la demande.", en: "Check this box to send the request." },
     },
     budgets: [
       { fr: "< 5 000 €", en: "< €5,000" },
@@ -962,10 +812,6 @@ export const ui = {
   footer: {
     signature1: { fr: "WE THINK.", en: "WE THINK." },
     signature2: { fr: "YOU LEAD.", en: "YOU LEAD." },
-    signatureSub: {
-      fr: "Une conversation ouverte. On commence par écouter.",
-      en: "An open conversation. We start by listening.",
-    },
     cta: { fr: "Parlons de votre projet", en: "Let's talk about your project" },
     about: { fr: "À propos", en: "About" },
     aboutText: {
@@ -987,7 +833,7 @@ export const ui = {
     loading: { fr: "Chargement", en: "Loading" },
     close: { fr: "Fermer", en: "Close" },
     menu: { fr: "Menu", en: "Menu" },
-    back: { fr: "Retour", en: "Back" },
+    back: { fr: "Retour à l'accueil", en: "Back to home" },
     next: { fr: "Suivant", en: "Next" },
     previous: { fr: "Précédent", en: "Previous" },
   },

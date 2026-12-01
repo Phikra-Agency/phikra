@@ -36,9 +36,6 @@ export function PortfolioPage() {
               {t("portfolio.title")}
             </h1>
           </Reveal>
-          <Reveal delay={0.1} className="mt-6">
-            <p className="max-w-md text-bone-muted">{t("portfolio.subtitle")}</p>
-          </Reveal>
         </div>
       </section>
 

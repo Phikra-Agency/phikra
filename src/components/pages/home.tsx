@@ -9,7 +9,6 @@ import { useT } from "@/components/site/use-t";
 import { Reveal, RevealWords } from "@/components/site/reveal";
 import { SectionLabel } from "@/components/site/section-label";
 import { Magnetic } from "@/components/site/magnetic";
-import { Marquee } from "@/components/site/marquee";
 import { TheaterScene } from "@/components/site/theater-scene";
 import { HeroEffects } from "@/components/site/hero-effects";
 import {
@@ -74,11 +73,6 @@ export function HomePage() {
           className="absolute inset-0"
           style={{ opacity: heroOpacity }}
         />
-
-        {/* Top-right meta — heure live (studio vivant) */}
-        <div className="container-px absolute right-0 top-20 hidden md:flex md:top-28">
-          <LiveClock />
-        </div>
 
         <div className="container-px relative z-10 w-full pb-16 pt-28 md:pb-20">
           <motion.div
@@ -150,27 +144,13 @@ export function HomePage() {
         </motion.div>
       </section>
 
-      {/* ───────────────────────── MARQUEE BAND ───────────────────────── */}
-      <div className="border-y border-line bg-bg-2 py-6">
-        <Marquee
-          items={[
-            "STRATÉGIE",
-            "BRANDING",
-            "AUDIOVISUEL",
-            "DIGITAL",
-            "SOCIAL",
-            "WE THINK. YOU LEAD.",
-          ]}
-        />
-      </div>
-
       {/* ───────────────────────── APPROACH STRIP ───────────────────────── */}
       <section className="border-b border-line py-8">
         <div className="container-px grid grid-cols-2 gap-6 md:grid-cols-4">
           {[
             { num: "05", label: "Expertises" },
             { num: "FR·EN", label: "Bilingue" },
-            { num: "100%", label: "Sur mesure" },
+            { num: "CASA", label: "Casablanca" },
             { num: "48h", label: "Réponse devis" },
           ].map((item, i) => (
             <Reveal key={i} delay={i * 0.08} className="text-center md:text-left">
@@ -206,9 +186,6 @@ export function HomePage() {
             <h2 className="display max-w-[14ch] text-3xl md:text-5xl lg:text-6xl">
               {t("expertise.title")}
             </h2>
-            <p className="mt-4 max-w-md text-bone-muted">
-              {t("expertise.subtitle")}
-            </p>
           </Reveal>
 
           <ul className="mt-12 border-t border-line">
@@ -317,9 +294,6 @@ export function HomePage() {
             <h2 className="display max-w-[18ch] text-3xl md:text-5xl lg:text-6xl">
               {t("method.title")}
             </h2>
-            <p className="mt-4 max-w-md text-bone-muted">
-              {t("method.subtitle")}
-            </p>
           </Reveal>
 
           <ol className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
@@ -363,10 +337,10 @@ export function HomePage() {
           </div>
           <div className="md:col-span-8 space-y-4">
             {[
-              { q: lang === "fr" ? "Combien coûte un projet ?" : "How much does a project cost?", a: lang === "fr" ? "Chaque projet est unique. Après un premier échange gratuit, nous proposons un devis détaillé adapté à vos objectifs et votre budget." : "Every project is unique. After a free initial consultation, we provide a detailed quote tailored to your goals and budget." },
-              { q: lang === "fr" ? "Quels sont vos délais ?" : "What are your timelines?", a: lang === "fr" ? "Un branding complet prend 4-8 semaines. Un site web 6-12 semaines. Nous nous adaptons aux urgences." : "A full branding takes 4-8 weeks. A website 6-12 weeks. We adapt to urgencies." },
-              { q: lang === "fr" ? "Travaillez-vous à distance ?" : "Do you work remotely?", a: lang === "fr" ? "Oui. Nous collaborons à distance et en présentiel, en français et en anglais." : "Yes. We collaborate remotely and in person, in French and English." },
-              { q: lang === "fr" ? "Que comprennent vos prestations ?" : "What do your services include?", a: lang === "fr" ? "Stratégie, création, production et déploiement. Tout est inclus, de A à Z." : "Strategy, creation, production and deployment. Everything is included, from A to Z." },
+              { q: lang === "fr" ? "Combien coûte un projet ?" : "How much does a project cost?", a: lang === "fr" ? "Après un premier échange, nous envoyons un devis adapté au projet." : "After a first conversation, we send a quote for the project." },
+              { q: lang === "fr" ? "Quels sont vos délais ?" : "What are your timelines?", a: lang === "fr" ? "Un branding prend 4 à 8 semaines, un site 6 à 12." : "Branding takes 4 to 8 weeks; a website 6 to 12." },
+              { q: lang === "fr" ? "Travaillez-vous à distance ?" : "Do you work remotely?", a: lang === "fr" ? "Oui, à distance ou à Casablanca, en français et en anglais." : "Yes, remotely or in Casablanca, in French and English." },
+              { q: lang === "fr" ? "Que comprennent vos prestations ?" : "What do your services include?", a: lang === "fr" ? "Stratégie, création, production et déploiement." : "Strategy, creation, production and deployment." },
             ].map((faq, i) => (
               <Reveal key={i} delay={i * 0.05}>
                 <details className="group border border-line">
@@ -392,7 +366,6 @@ export function HomePage() {
               {/* Nuage de points 3D avec dissolution (effet escolhadigital) */}
               <DissolvePoints variant="signature" />
               <div className="relative z-10">
-                <p className="label-mono mb-6">— PHIKRA</p>
                 <h2 className="display mx-auto max-w-[14ch] text-3xl md:text-6xl">
                   {t("cta.title")}
                 </h2>
@@ -418,22 +391,6 @@ export function HomePage() {
       </section>
     </>
   );
-}
-
-/** Horloge live en mono — suggère un studio "vivant" et précis. */
-function LiveClock() {
-  const [time, setTime] = useState("--:--:--");
-  useEffect(() => {
-    const update = () => {
-      const d = new Date();
-      const pad = (n: number) => String(n).padStart(2, "0");
-      setTime(`${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`);
-    };
-    update();
-    const id = setInterval(update, 1000);
-    return () => clearInterval(id);
-  }, []);
-  return <span className="label-mono tabular-nums">{time} — PHIKRA</span>;
 }
 
 /** Section dédiée : les petits points construisent le logo PHIKRA au défilement. */
@@ -485,14 +442,6 @@ function LogoBuildSection() {
           >
             Une idée prend forme.
           </h2>
-        </Reveal>
-        <Reveal delay={0.2}>
-          <p
-            className="mt-3 max-w-md text-sm text-bone md:text-base"
-            style={{ textShadow: "0 1px 15px rgba(0,0,0,0.9)" }}
-          >
-            Chaque détail compte. Chaque point, une intention.
-          </p>
         </Reveal>
       </div>
 

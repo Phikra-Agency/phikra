@@ -67,7 +67,6 @@ export function ProjectDetailPage() {
 
   const asideLinks = [
     { id: "context", label: t("project.context") },
-    { id: "objectives", label: t("project.objectives") },
     { id: "concept", label: t("project.concept") },
     { id: "gallery", label: t("project.gallery") },
     { id: "deliverables", label: t("project.deliverables") },
@@ -127,11 +126,17 @@ export function ProjectDetailPage() {
 
       {/* META BAR */}
       <div className="border-y border-line bg-bg-2">
-        <div className="container-px grid grid-cols-2 gap-6 py-6 md:grid-cols-4">
-          <div>
-            <p className="label-mono mb-2">{t("project.client")}</p>
-            <p className="text-sm text-bone">{project.client}</p>
-          </div>
+        <div
+          className={`container-px grid grid-cols-2 gap-6 py-6 ${
+            project.isDemo ? "md:grid-cols-3" : "md:grid-cols-4"
+          }`}
+        >
+          {!project.isDemo && (
+            <div>
+              <p className="label-mono mb-2">{t("project.client")}</p>
+              <p className="text-sm text-bone">{project.client}</p>
+            </div>
+          )}
           <div>
             <p className="label-mono mb-2">{t("project.year")}</p>
             <p className="text-sm text-bone">{project.year}</p>
@@ -180,22 +185,15 @@ export function ProjectDetailPage() {
               </p>
             </Reveal>
 
-            <Reveal id="objectives" y={20} className="mt-16">
-              <SectionLabel number="02/" label={t("project.objectives")} />
-              <p className="mt-6 max-w-prose text-bone-muted">
-                {project.objectives[lang]}
-              </p>
-            </Reveal>
-
             <Reveal id="concept" y={20} className="mt-16">
-              <SectionLabel number="03/" label={t("project.concept")} />
+              <SectionLabel number="02/" label={t("project.concept")} />
               <p className="mt-6 max-w-prose text-lg leading-relaxed text-bone">
                 {project.concept[lang]}
               </p>
             </Reveal>
 
             <Reveal id="gallery" y={20} className="mt-16">
-              <SectionLabel number="04/" label={t("project.gallery")} />
+              <SectionLabel number="03/" label={t("project.gallery")} />
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 {project.gallery.map((g, i) => (
                   <div
@@ -215,7 +213,7 @@ export function ProjectDetailPage() {
             </Reveal>
 
             <Reveal id="deliverables" y={20} className="mt-16">
-              <SectionLabel number="05/" label={t("project.deliverables")} />
+              <SectionLabel number="04/" label={t("project.deliverables")} />
               <ul className="mt-6 grid gap-x-6 gap-y-3 sm:grid-cols-2">
                 {project.deliverables.map((d, i) => (
                   <li
@@ -238,7 +236,6 @@ export function ProjectDetailPage() {
           <Reveal>
             <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
               <div>
-                <p className="label-mono mb-4">— PHIKRA</p>
                 <h2 className="display max-w-[14ch] text-3xl md:text-5xl">
                   {t("cta.title")}
                 </h2>
