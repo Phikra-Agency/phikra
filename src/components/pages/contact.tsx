@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { ArrowLeft, Check, Loader2, Send, AlertCircle, Paperclip, Clock, UploadCloud } from "lucide-react";
+import { ArrowLeft, Check, Loader2, Send, AlertCircle, Clock } from "lucide-react";
 import { useApp } from "@/stores/use-app";
 import { useT } from "@/components/site/use-t";
 import { useLang } from "@/components/site/use-t";
@@ -30,7 +30,11 @@ type FormValues = z.input<typeof schema>;
 export function ContactPage() {
   const t = useT();
   const navigate = useApp((s) => s.navigate);
+  const param = useApp((s) => s.param);
   const lang = useLang() as Lang;
+
+  // "Demander ce service" passes the service id so the form opens pre-filled.
+  const requestedService = services.some((s) => s.id === param) ? param! : "";
 
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
   const [serverErrors, setServerErrors] = useState<Record<string, string>>({});
@@ -43,7 +47,7 @@ export function ContactPage() {
     formState: { errors, touchedFields },
   } = useForm<FormValues>({
     resolver: zodResolver(schema as unknown as Parameters<typeof zodResolver>[0]),
-    defaultValues: { consent: false as unknown as true, website: "" },
+    defaultValues: { serviceType: requestedService, consent: false as unknown as true, website: "" },
   });
 
   useEffect(() => {
@@ -120,7 +124,11 @@ export function ContactPage() {
                   <Check className="h-8 w-8 text-crimson" />
                 </div>
                 <p className="display mt-6 text-2xl md:text-3xl">{t("form.success")}</p>
-                <p className="mt-3 max-w-sm text-sm text-bone-muted">{t("contact.subtitle")}</p>
+                <p className="mt-3 max-w-sm text-sm text-bone-muted">
+                  {lang === "fr"
+                    ? "On revient vers vous sous 48 h ouvrées."
+                    : "We'll get back to you within 48 business hours."}
+                </p>
                 <button
                   type="button"
                   onClick={() => setStatus("idle")}
@@ -230,36 +238,6 @@ export function ContactPage() {
                   />
                 </Field>
 
-                {/* Upload fichier — drag & drop zone */}
-                <div>
-                  <span className="label-mono mb-2 block">{lang === "fr" ? "Joindre un fichier (PDF, max 10mb)" : "Attach a file (PDF, max 10mb)"}</span>
-                  <label
-                    className="dropzone flex cursor-pointer flex-col items-center gap-2 border border-dashed border-line bg-transparent px-4 py-6 text-center text-sm text-bone-dim transition-all hover:border-crimson hover:text-crimson"
-                    onDragOver={(e) => { e.preventDefault(); e.currentTarget.classList.add("dropzone-active"); }}
-                    onDragLeave={(e) => { e.currentTarget.classList.remove("dropzone-active"); }}
-                    onDrop={(e) => {
-                      e.preventDefault();
-                      e.currentTarget.classList.remove("dropzone-active");
-                      const f = e.dataTransfer.files?.[0];
-                      const label = document.getElementById("file-name");
-                      if (f && label) label.textContent = f.name;
-                    }}
-                  >
-                    <UploadCloud className="h-6 w-6" />
-                    <span id="file-name">{lang === "fr" ? "Glissez un fichier ici ou cliquez pour parcourir" : "Drag a file here or click to browse"}</span>
-                    <input
-                      type="file"
-                      accept=".pdf,.doc,.docx,.png,.jpg,.jpeg"
-                      className="hidden"
-                      onChange={(e) => {
-                        const f = e.target.files?.[0];
-                        const label = document.getElementById("file-name");
-                        if (f && label) label.textContent = f.name;
-                      }}
-                    />
-                  </label>
-                </div>
-
                 <label className="flex items-start gap-3 text-sm text-bone-muted">
                   <input
                     type="checkbox"
@@ -278,12 +256,10 @@ export function ContactPage() {
                     <span>{t("form.error")}</span>
                   </div>
                 )}
-                {Object.keys(serverErrors).length > 0 && (
-                  <ul className="border border-crimson/40 bg-bg-2 p-4 text-sm text-crimson">
-                    {Object.entries(serverErrors).map(([k, v]) => (
-                      <li key={k}>{v}</li>
-                    ))}
-                  </ul>
+                {serverErrors._root && (
+                  <p className="border border-crimson/40 bg-bg-2 p-4 text-sm text-crimson">
+                    {serverErrors._root}
+                  </p>
                 )}
 
                 <button
@@ -386,9 +362,12 @@ export function ContactPage() {
         }
         .phikra-input::placeholder { color: var(--text-dim); }
         .phikra-input:focus {
-          outline: none;
           border-color: var(--crimson);
           background: rgba(229, 13, 74, 0.06);
+        }
+        .phikra-input:focus-visible {
+          outline: 2px solid var(--crimson);
+          outline-offset: 2px;
         }
         .phikra-input option { background: #0f0f12; color: var(--text); }
         .phikra-input-valid {
@@ -398,11 +377,6 @@ export function ContactPage() {
           border-color: rgba(34, 197, 94, 0.7) !important;
           background: rgba(34, 197, 94, 0.04) !important;
         }
-        .dropzone-active {
-          border-color: var(--crimson) !important;
-          background: rgba(229, 13, 74, 0.06) !important;
-          color: var(--crimson) !important;
-        }
         @keyframes shake {
           0%, 100% { transform: translateX(0); }
           25% { transform: translateX(-4px); }
@@ -410,6 +384,9 @@ export function ContactPage() {
         }
         .animate-shake {
           animation: shake 0.3s ease-in-out;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .animate-shake { animation: none; }
         }
       `}</style>
     </>

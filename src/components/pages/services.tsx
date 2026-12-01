@@ -104,7 +104,7 @@ export function ServicesPage() {
                       <Magnetic strength={0.2}>
                         <button
                           type="button"
-                          onClick={() => navigate("contact")}
+                          onClick={() => navigate("contact", s.id)}
                           className="btn-ghost"
                         >
                           {t("services.contact")}

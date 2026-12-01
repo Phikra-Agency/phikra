@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, Globe } from "lucide-react";
+import { Check, ChevronDown, Globe } from "lucide-react";
 import { useApp } from "@/stores/use-app";
 import { useLang } from "@/components/site/use-t";
 
@@ -14,6 +14,7 @@ export function LanguageSwitcher() {
   const setLang = useApp((s) => s.setLang);
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   useEffect(() => {
     function onDoc(e: MouseEvent) {
@@ -30,6 +31,11 @@ export function LanguageSwitcher() {
     };
   }, []);
 
+  // Move focus into the list when it opens so keyboard users are not stranded.
+  useEffect(() => {
+    if (open) optionRefs.current[0]?.focus();
+  }, [open]);
+
   const langs: { code: "fr" | "en"; label: string }[] = [
     { code: "fr", label: "Français" },
     { code: "en", label: "English" },
@@ -40,9 +46,8 @@ export function LanguageSwitcher() {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label="Changer de langue"
+        aria-label="Changer de langue / Change language"
         className="group inline-flex min-h-[44px] items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-bone-muted transition-colors hover:text-bone"
       >
         <Globe className="h-3.5 w-3.5 text-crimson" />
@@ -57,7 +62,6 @@ export function LanguageSwitcher() {
       <AnimatePresence>
         {open && (
           <motion.ul
-            role="listbox"
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
@@ -67,12 +71,23 @@ export function LanguageSwitcher() {
             {langs.map((l) => (
               <li key={l.code}>
                 <button
+                  ref={(node) => {
+                    optionRefs.current[l.code === "fr" ? 0 : 1] = node;
+                  }}
                   type="button"
-                  role="option"
-                  aria-selected={lang === l.code}
+                  aria-current={lang === l.code ? "true" : undefined}
                   onClick={() => {
                     setLang(l.code);
                     setOpen(false);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+                    e.preventDefault();
+                    const index = langs.findIndex((x) => x.code === l.code);
+                    const next =
+                      (index + (e.key === "ArrowDown" ? 1 : -1) + langs.length) %
+                      langs.length;
+                    optionRefs.current[next]?.focus();
                   }}
                   className={`flex w-full items-center justify-between gap-3 px-3 py-2 text-left font-mono text-[0.7rem] uppercase tracking-[0.18em] transition-colors ${
                     lang === l.code
@@ -81,9 +96,7 @@ export function LanguageSwitcher() {
                   }`}
                 >
                   <span>{l.label}</span>
-                  {lang === l.code && (
-                    <span className="h-1.5 w-1.5 rounded-full bg-crimson" />
-                  )}
+                  {lang === l.code && <Check className="h-3.5 w-3.5 text-crimson" aria-hidden />}
                 </button>
               </li>
             ))}

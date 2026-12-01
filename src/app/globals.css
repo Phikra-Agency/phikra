@@ -318,6 +318,17 @@ nextjs-portal,
   background-size: 180px 180px;
 }
 
+/* Intro splash: hidden before first paint for repeat visitors and reduced motion.
+   The component keeps rendering it so server and client markup match. */
+.phikra-intro-seen [data-intro] {
+  display: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-intro] {
+    display: none !important;
+  }
+}
+
 /* ----------------------------------------------------------------------------
    Keyframes
 ---------------------------------------------------------------------------- */

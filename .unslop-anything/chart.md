@@ -1,0 +1,29 @@
+# Chart
+
+Stack: Next.js 16 (App Router), React 19, Tailwind CSS 4, shadcn/ui, framer-motion, three.js
+Platforms: web (desktop and mobile browsers)
+Visits: on
+
+## Top tasks
+1. Understand the studio and see the work — home, then portfolio / project detail.
+2. Start a project — contact form (the only conversion).
+
+## Users and context
+Prospective clients (brands, publishers, institutions) arriving from a link, often on a phone.
+They decide in seconds whether the studio is credible, then look for the work and a way to write.
+
+## Brand
+- Color: graphite `#0a0a0c`, bone `#f4f4f2`, neon crimson `#ff0033` / `#e50740`, from `src/app/globals.css` and the logo SVG.
+- Type: Sora for display, Inter for body, JetBrains Mono for labels and metadata.
+- Keep: the dark-only editorial palette, the crimson "edge" line, the mono tracked-caps label system, the paper-grain texture. These are the studio's identity, not template leftovers.
+
+## Accepted
+- `tracked-caps-label`: the mono uppercase label with letter spacing is the studio's editorial system, used consistently across nav, metadata and section markers. Kept as brand, 2026-12-01.
+- `glow-shadow`: the crimson focus glow and button glow come from the "neon crimson edge" brand. Kept as brand, 2026-12-01.
+- `hover-scale` on project imagery: the image zooms inside a fixed frame, a portfolio convention, not a card that changes layout. Kept, 2026-12-01.
+- Demo projects, demo contact details and legal placeholders: the site is explicitly labelled "Site de démonstration" until real content arrives.
+
+## Off limits
+- Navigation architecture (hash views vs. file routes): owner decision; do not change without asking.
+- Contact submission backend, Prisma schema and rate limiting: business logic.
+- Any real client name, quote, logo or number: must come from the owner.

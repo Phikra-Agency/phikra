@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 /**
  * LoadingScreen — Écran de chargement premium "I · rtl lift".
@@ -9,9 +9,9 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
  * Source : phikra.com/animation-lab — animation I "rtl lift" (qalam-rtl).
  * Trois pétales cramoisis (forme du logo PHIKRA) révélés par un balayage
  * diagonal 135° (effet plume de roseau / encre qui coule), DE DROITE À GAUCHE
- * (sens calligraphie arabe), stagger 180ms inversé, boucle 2.2s, puis fondu.
+ * (sens calligraphie arabe), stagger 160ms inversé, boucle 1.6s, puis fondu.
  *
- * Séquence (≈6s) :
+ * Séquence (≈2s, puis fondu) :
  *  1. Fond noir complet + grain
  *  2. Lueur cramoisi centrale
  *  3. Trois pétales "qalam-slow" s'encrent en diagonale (stagger)
@@ -22,9 +22,10 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
  *
  * Ne se joue qu'une fois par session (sessionStorage).
  * Respecte prefers-reduced-motion (skip direct).
+ * Durée courte : un premier visiteur ne doit pas attendre pour lire l'offre.
  */
 const STORAGE_KEY = "phikra-intro-seen";
-const DURATION = 6200;
+const DURATION = 2000;
 
 type Phase = "intro" | "exiting" | "done";
 
@@ -34,17 +35,24 @@ const PETAL_PATH =
 
 export function LoadingScreen() {
   const reduce = useReducedMotion();
-  const [phase, setPhase] = useState<Phase>(() => {
-    if (typeof window === "undefined") return "intro";
+  // Always start on "intro" on the server and on the first client render so
+  // hydration matches. A tiny head script hides the splash via CSS for repeat
+  // visitors and reduced-motion users before the first paint.
+  const [phase, setPhase] = useState<Phase>("intro");
+
+  useEffect(() => {
     // Skip si reduced motion ou déjà vu dans la session — SAUF si ?intro dans l'URL
-    const forceIntro = window.location.hash.includes("intro") || window.location.search.includes("intro");
+    const forceIntro =
+      window.location.hash.includes("intro") || window.location.search.includes("intro");
     if (forceIntro) {
       sessionStorage.removeItem(STORAGE_KEY);
-      return "intro";
+      return;
     }
-    if (reduce || sessionStorage.getItem(STORAGE_KEY)) return "done";
-    return "intro";
-  });
+    if (!reduce && !sessionStorage.getItem(STORAGE_KEY)) return;
+    // Unmount after the frame; CSS already hides it for repeat/reduced-motion visitors.
+    const id = requestAnimationFrame(() => setPhase("done"));
+    return () => cancelAnimationFrame(id);
+  }, [reduce]);
 
   useEffect(() => {
     if (phase !== "intro") return;
@@ -61,7 +69,7 @@ export function LoadingScreen() {
 
   useEffect(() => {
     if (phase !== "exiting") return;
-    const t = setTimeout(() => setPhase("done"), 900);
+    const t = setTimeout(() => setPhase("done"), 700);
     return () => clearTimeout(t);
   }, [phase]);
 
@@ -74,16 +82,13 @@ export function LoadingScreen() {
   if (phase === "done") return null;
 
   return (
-    <AnimatePresence>
-      {phase !== "done" && (
-        <motion.div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-ink"
+    <motion.div
+      data-intro
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-ink"
           initial={{ opacity: 1 }}
           animate={{ opacity: phase === "exiting" ? 0 : 1 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           aria-hidden
-          role="status"
-          aria-live="polite"
         >
           {/* Grain subtil */}
           <div
@@ -112,13 +117,13 @@ export function LoadingScreen() {
                   --qalam-wipe: 0%;
                   -webkit-mask-image: linear-gradient(135deg, #000 0%, #000 var(--qalam-wipe), transparent var(--qalam-wipe));
                   mask-image: linear-gradient(135deg, #000 0%, #000 var(--qalam-wipe), transparent var(--qalam-wipe));
-                  animation: phikra-qalam-ink 2.2s cubic-bezier(0.23, 1, 0.32, 1) infinite both;
+                  animation: phikra-qalam-ink 1.6s cubic-bezier(0.23, 1, 0.32, 1) infinite both;
                   transform-origin: 50% 88%;
                   filter: none;
                 }
                 /* RTL lift : la révélation va de droite à gauche (sens calligraphie arabe) */
-                .phikra-petal:nth-child(1) { animation-delay: 360ms; }
-                .phikra-petal:nth-child(2) { animation-delay: 180ms; }
+                .phikra-petal:nth-child(1) { animation-delay: 320ms; }
+                .phikra-petal:nth-child(2) { animation-delay: 160ms; }
                 .phikra-petal:nth-child(3) { animation-delay: 0ms; }
               `}</style>
             )}
@@ -149,7 +154,7 @@ export function LoadingScreen() {
               style={{ originX: 0 }}
               initial={{ width: 0, opacity: 0 }}
               animate={{ width: 56, opacity: 1 }}
-              transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1], delay: 1 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.25 }}
             />
 
             {/* ===== 3. "WE THINK." — révélation posée ===== */}
@@ -158,7 +163,7 @@ export function LoadingScreen() {
                 className="font-display text-2xl font-extrabold uppercase tracking-tight text-bone md:text-4xl"
                 initial={{ y: "120%" }}
                 animate={{ y: 0 }}
-                transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 1.6 }}
+                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.55 }}
               >
                 WE THINK.
               </motion.h1>
@@ -170,7 +175,7 @@ export function LoadingScreen() {
                 className="font-display text-2xl font-extrabold uppercase tracking-tight text-crimson md:text-4xl"
                 initial={{ y: "120%" }}
                 animate={{ y: 0 }}
-                transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 2.8 }}
+                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.95 }}
               >
                 YOU LEAD.
               </motion.h1>
@@ -181,7 +186,7 @@ export function LoadingScreen() {
               className="mt-8 label-mono text-bone-dim"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 1, delay: 4 }}
+              transition={{ duration: 0.6, delay: 1.3 }}
             >
               Creative Intelligence Studio
             </motion.p>
@@ -192,20 +197,10 @@ export function LoadingScreen() {
             className="absolute bottom-8 left-8 font-mono text-[0.7rem] uppercase tracking-[0.2em] text-bone-dim"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 4.2 }}
+            transition={{ duration: 0.5, delay: 1.4 }}
           >
             PHIKRA — MMXXIV
           </motion.div>
-          <motion.div
-            className="absolute bottom-8 right-8 font-mono text-[0.7rem] uppercase tracking-[0.2em] text-bone-dim"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 4.2 }}
-          >
-            rtl lift
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    </motion.div>
   );
 }

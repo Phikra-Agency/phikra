@@ -1,7 +1,8 @@
 "use client";
 
-import { ArrowUpRight, ArrowDown, Check } from "lucide-react";
+import { ArrowUpRight, ArrowDown } from "lucide-react";
 import { motion, useScroll, useTransform } from "framer-motion";
+import dynamic from "next/dynamic";
 import { useRef, useState, useEffect } from "react";
 import { useApp } from "@/stores/use-app";
 import { useT } from "@/components/site/use-t";
@@ -11,9 +12,6 @@ import { Magnetic } from "@/components/site/magnetic";
 import { Marquee } from "@/components/site/marquee";
 import { TheaterScene } from "@/components/site/theater-scene";
 import { HeroEffects } from "@/components/site/hero-effects";
-import { CrimsonCrystal } from "@/components/site/crimson-crystal";
-import { DissolvePoints } from "@/components/site/dissolve-points";
-import { LogoPoints } from "@/components/site/logo-points";
 import {
   services,
   projects,
@@ -21,6 +19,16 @@ import {
   categories,
   type Lang,
 } from "@/lib/content";
+
+// Three.js is heavy and both scenes sit below the fold: load them after the hero.
+const LogoPoints = dynamic(
+  () => import("@/components/site/logo-points").then((m) => m.LogoPoints),
+  { ssr: false }
+);
+const DissolvePoints = dynamic(
+  () => import("@/components/site/dissolve-points").then((m) => m.DissolvePoints),
+  { ssr: false }
+);
 
 export function HomePage() {
   const t = useT();
@@ -68,8 +76,7 @@ export function HomePage() {
         />
 
         {/* Top-right meta — heure live (studio vivant) */}
-        <div className="container-px absolute right-0 top-20 hidden items-center gap-3 md:flex md:top-28">
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-crimson" />
+        <div className="container-px absolute right-0 top-20 hidden md:flex md:top-28">
           <LiveClock />
         </div>
 
@@ -92,7 +99,7 @@ export function HomePage() {
             </span>
           </h1>
 
-          <div className="mt-10 flex flex-col items-start gap-8 md:flex-row md:items-end md:justify-between">
+          <div className="mt-10 flex flex-col items-start gap-8 lg:flex-row lg:items-end lg:justify-between">
             <motion.p
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
@@ -138,7 +145,7 @@ export function HomePage() {
           transition={{ delay: 2.4, duration: 1 }}
           className="container-px absolute bottom-6 left-0 hidden items-center gap-2 md:flex"
         >
-          <ArrowDown className="h-3.5 w-3.5 text-crimson animate-bounce" />
+          <ArrowDown className="h-3.5 w-3.5 text-crimson animate-bounce motion-reduce:animate-none" />
           <span className="label-mono">{t("hero.scroll")}</span>
         </motion.div>
       </section>
@@ -162,7 +169,7 @@ export function HomePage() {
         <div className="container-px grid grid-cols-2 gap-6 md:grid-cols-4">
           {[
             { num: "05", label: "Expertises" },
-            { num: "FR·EN·AR", label: "Trilingue" },
+            { num: "FR·EN", label: "Bilingue" },
             { num: "100%", label: "Sur mesure" },
             { num: "48h", label: "Réponse devis" },
           ].map((item, i) => (
@@ -267,7 +274,7 @@ export function HomePage() {
                     <img
                       src={p.cover}
                       alt={p.title[lang]}
-                      className="h-full w-full object-cover opacity-80 transition-all duration-500 group-hover:scale-[1.03] group-hover:opacity-100"
+                      className="h-full w-full object-cover opacity-80 transition-[transform,opacity] duration-500 group-hover:scale-[1.03] group-hover:opacity-100"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" />
                     <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5">
@@ -341,39 +348,12 @@ export function HomePage() {
       {/* ───────────────────────── LOGO BUILD (points construisent le logo au scroll) ───────────────────────── */}
       <LogoBuildSection />
 
-      {/* ───────────────────────── TESTIMONIALS ───────────────────────── */}
-      <section className="border-t border-line py-8 lg:py-12">
-        <div className="container-px">
-          <Reveal>
-            <SectionLabel number="06/" label={lang === "fr" ? "Voix" : "Voices"} />
-          </Reveal>
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {[
-              { quote: lang === "fr" ? "PHIKRA a transformé notre vision en une identité qui parle." : "PHIKRA turned our vision into an identity that speaks.", author: "Directeur Marketing", company: "Sector Privé" },
-              { quote: lang === "fr" ? "Une rigueur stratégique rare. Chaque détail compte." : "A rare strategic rigor. Every detail matters.", author: "Fondatrice", company: "Startup Tech" },
-              { quote: lang === "fr" ? "Le résultat dépasse nos attentes. Professionalisme total." : "The result exceeds our expectations. Total professionalism.", author: "CEO", company: "Groupe Industrie" },
-            ].map((t, i) => (
-              <Reveal key={i} delay={i * 0.1} y={20}>
-                <div className="border border-line p-6">
-                  <span className="text-3xl text-crimson leading-none">"</span>
-                  <p className="mt-3 text-sm leading-relaxed text-bone">{t.quote}</p>
-                  <div className="mt-5 pt-4 border-t border-line">
-                    <p className="font-mono text-xs uppercase tracking-wider text-bone">{t.author}</p>
-                    <p className="font-mono text-[0.65rem] uppercase tracking-wider text-bone-dim">{t.company}</p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ───────────────────────── FAQ ───────────────────────── */}
       <section className="border-t border-line bg-bg-2 py-8 lg:py-12">
         <div className="container-px grid gap-10 md:grid-cols-12">
           <div className="md:col-span-4">
             <Reveal>
-              <SectionLabel number="07/" label="FAQ" />
+              <SectionLabel number="06/" label="FAQ" />
             </Reveal>
             <Reveal delay={0.1}>
               <h2 className="display mt-6 text-2xl md:text-4xl">
@@ -385,7 +365,7 @@ export function HomePage() {
             {[
               { q: lang === "fr" ? "Combien coûte un projet ?" : "How much does a project cost?", a: lang === "fr" ? "Chaque projet est unique. Après un premier échange gratuit, nous proposons un devis détaillé adapté à vos objectifs et votre budget." : "Every project is unique. After a free initial consultation, we provide a detailed quote tailored to your goals and budget." },
               { q: lang === "fr" ? "Quels sont vos délais ?" : "What are your timelines?", a: lang === "fr" ? "Un branding complet prend 4-8 semaines. Un site web 6-12 semaines. Nous nous adaptons aux urgences." : "A full branding takes 4-8 weeks. A website 6-12 weeks. We adapt to urgencies." },
-              { q: lang === "fr" ? "Travaillez-vous à distance ?" : "Do you work remotely?", a: lang === "fr" ? "Oui. Nous collaborons à distance et en présentiel, en FR/EN/AR." : "Yes. We collaborate remotely and in-person, in FR/EN/AR." },
+              { q: lang === "fr" ? "Travaillez-vous à distance ?" : "Do you work remotely?", a: lang === "fr" ? "Oui. Nous collaborons à distance et en présentiel, en français et en anglais." : "Yes. We collaborate remotely and in person, in French and English." },
               { q: lang === "fr" ? "Que comprennent vos prestations ?" : "What do your services include?", a: lang === "fr" ? "Stratégie, création, production et déploiement. Tout est inclus, de A à Z." : "Strategy, creation, production and deployment. Everything is included, from A to Z." },
             ].map((faq, i) => (
               <Reveal key={i} delay={i * 0.05}>
@@ -467,9 +447,17 @@ function LogoBuildSection() {
   // Le logo se forme plus tôt (0.05→0.45) pour rester visible avant de quitter la zone
   const progress = useTransform(scrollYProgress, [0.05, 0.45], [0, 1]);
   const [p, setP] = useState(0);
+  const lastPercent = useRef(-1);
 
+  // Only re-render when the displayed percentage changes, not on every scroll frame.
   useEffect(() => {
-    const unsub = progress.on("change", (v) => setP(v));
+    const unsub = progress.on("change", (v) => {
+      const percent = Math.round(v * 100);
+      if (percent !== lastPercent.current) {
+        lastPercent.current = percent;
+        setP(v);
+      }
+    });
     return () => unsub();
   }, [progress]);
 

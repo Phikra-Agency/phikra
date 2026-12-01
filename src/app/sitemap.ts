@@ -1,25 +1,19 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site-config";
 
+/**
+ * The site currently renders every view from the same document via `#/…`
+ * fragments, so those fragments are not indexable URLs. Until real routes
+ * exist, list only the document itself rather than eight copies of it.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.url.replace(/\/$/, "");
-  const now = new Date();
 
-  const routes = [
-    "",
-    "#/agency",
-    "#/services",
-    "#/portfolio",
-    "#/news",
-    "#/contact",
-    "#/legal",
-    "#/privacy",
+  return [
+    {
+      url: `${base}/`,
+      changeFrequency: "monthly" as const,
+      priority: 1,
+    },
   ];
-
-  return routes.map((r) => ({
-    url: `${base}/${r}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: r === "" ? 1 : 0.7,
-  }));
 }

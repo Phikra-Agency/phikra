@@ -48,8 +48,9 @@ export const metadata: Metadata = {
   creator: "PHIKRA",
   metadataBase: new URL(siteConfig.url),
   alternates: {
+    // `?lang=en` is not a real alternate document yet; it only sets a client
+    // preference, so it must not be advertised to crawlers.
     canonical: "/",
-    languages: { fr: "/", en: "/?lang=en" },
   },
   openGraph: {
     type: "website",
@@ -150,6 +151,13 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${sora.variable} ${jetbrainsMono.variable} grain antialiased bg-background text-foreground`}
       >
+        {/* Hide the intro splash before first paint for repeat visitors (no hydration mismatch). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(sessionStorage.getItem('phikra-intro-seen'))document.documentElement.classList.add('phikra-intro-seen')}catch(e){}",
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

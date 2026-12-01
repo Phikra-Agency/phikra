@@ -42,8 +42,7 @@ export function LegalPage({ type }: LegalPageProps) {
           { key: "cookies", body: "cookiesBody" },
         ];
 
-  const updatedLabel =
-    lang === "fr" ? "Dernière mise à jour" : "Last updated";
+  const updatedLabel = lang === "fr" ? "Statut" : "Status";
 
   return (
     <>
@@ -70,7 +69,10 @@ export function LegalPage({ type }: LegalPageProps) {
 
           <Reveal immediate delay={0.15} className="mt-4">
             <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-bone-dim">
-              {updatedLabel}: {new Date().toLocaleDateString(lang === "fr" ? "fr-FR" : "en-US")}
+              {updatedLabel}:{" "}
+              {lang === "fr"
+                ? "version de démonstration — à compléter avant publication"
+                : "demonstration version — to be completed before launch"}
             </p>
           </Reveal>
         </div>

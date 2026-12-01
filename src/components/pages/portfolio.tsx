@@ -77,7 +77,10 @@ export function PortfolioPage() {
         <div className="container-px">
           {/* Demo note — discret, sous le titre */}
           <p className="mb-10 font-mono text-[0.65rem] uppercase tracking-[0.18em] text-bone-dim">
-            {t("portfolio.demoNote")} — {filtered.length} {lang === "fr" ? "projet(s)" : "project(s)"}
+            {t("portfolio.demoNote")} — {filtered.length}{" "}
+            {lang === "fr"
+              ? `projet${filtered.length > 1 ? "s" : ""}`
+              : `project${filtered.length > 1 ? "s" : ""}`}
           </p>
 
           {filtered.length === 0 ? (
@@ -87,14 +90,13 @@ export function PortfolioPage() {
               <AnimatePresence mode="popLayout">
                 {filtered.map((p, i) => {
                   const cat = categories.find((c) => c.id === p.category)?.label[lang] ?? p.category;
-                  const featured = i === 0 || i === 3;
                   return (
                     <motion.button
                       key={p.slug}
                       layout
                       type="button"
                       onClick={() => navigate("project", p.slug)}
-                      className={`group block w-full text-left [perspective:1200px] ${featured ? "lg:col-span-2" : ""}`}
+                      className="group block w-full text-left [perspective:1200px]"
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
@@ -105,13 +107,12 @@ export function PortfolioPage() {
                       }}
                     >
                       <Tilt3D maxRotate={6} scale={1.03} className="relative aspect-[4/5] w-full overflow-hidden border border-line bg-elevated">
-                        <div className="absolute inset-0 animate-pulse bg-elevated" />
                         <img
                           src={p.cover}
                           alt={p.title[lang]}
                           loading="lazy"
-                          onLoad={(e) => { (e.target as HTMLImageElement).style.opacity = "0.8"; }}
-                          className="h-full w-full object-cover opacity-0 transition-all duration-700 group-hover:scale-[1.04] group-hover:opacity-100"
+                          decoding="async"
+                          className="h-full w-full object-cover opacity-80 transition-[transform,opacity] duration-700 group-hover:scale-[1.04] group-hover:opacity-100"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/30 to-transparent opacity-95 transition-opacity group-hover:opacity-100" />
                         <div className="absolute inset-x-0 top-0 flex items-center justify-between p-4">
@@ -130,7 +131,7 @@ export function PortfolioPage() {
                           <p className="mt-1 text-xs text-bone-muted">
                             {cat} — {p.year}
                           </p>
-                          <p className="mt-2 line-clamp-2 max-h-0 overflow-hidden text-sm text-bone-muted opacity-0 transition-all duration-500 group-hover:max-h-24 group-hover:opacity-100">
+                          <p className="mt-2 line-clamp-2 text-sm text-bone-muted">
                             {p.excerpt[lang]}
                           </p>
                           <div className="mt-3 flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-bone-muted group-hover:text-bone">

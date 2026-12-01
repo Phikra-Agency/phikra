@@ -7,6 +7,22 @@ import { Logo } from "@/components/site/logo";
 import { Reveal } from "@/components/site/reveal";
 import { navItems, services, siteConfig } from "@/lib/content";
 
+/** Behance mark — lucide has no Behance icon, so draw the two-B mark inline. */
+function BehanceIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden
+      focusable="false"
+      className={className}
+    >
+      <path d="M8.84 10.61c.65-.35 1.04-.98 1.04-1.82 0-1.6-1.28-2.29-3.12-2.29H2.5v9.99h4.39c1.99 0 3.4-.85 3.4-2.7 0-1.13-.55-1.94-1.45-2.18ZM4.55 8.4h1.98c.76 0 1.3.29 1.3 1.04 0 .78-.5 1.09-1.34 1.09H4.55V8.4Zm2.13 6.24H4.55v-2.5h2.17c.9 0 1.45.36 1.45 1.24 0 .88-.63 1.26-1.49 1.26Zm13.06-2.6c0-2.1-1.32-3.6-3.55-3.6-2.2 0-3.7 1.5-3.7 3.85 0 2.33 1.42 3.8 3.82 3.8 1.77 0 3.03-.83 3.34-2.2h-2c-.17.5-.62.79-1.3.79-.87 0-1.45-.53-1.5-1.55h4.88c.01-.28.01-.7.01-1.09Zm-4.9-.66c.1-.88.62-1.33 1.4-1.33.8 0 1.28.47 1.3 1.33h-2.7Z" />
+      <path d="M14.4 8.1h4.3v1.2h-4.3z" />
+    </svg>
+  );
+}
+
 export function Footer() {
   const t = useT();
   const navigate = useApp((s) => s.navigate);
@@ -15,7 +31,7 @@ export function Footer() {
   const socials = [
     { url: siteConfig.social.instagram, icon: Instagram, label: "Instagram" },
     { url: siteConfig.social.linkedin, icon: Linkedin, label: "LinkedIn" },
-    { url: siteConfig.social.behance, label: "Behance", icon: Linkedin },
+    { url: siteConfig.social.behance, label: "Behance", icon: BehanceIcon },
     { url: siteConfig.social.youtube, icon: Youtube, label: "YouTube" },
     { url: siteConfig.social.facebook, icon: Facebook, label: "Facebook" },
   ].filter((s) => s.url);
@@ -128,7 +144,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="flex h-11 w-11 items-center justify-center border border-line transition-all hover:border-crimson hover:text-crimson"
+                  className="flex h-11 w-11 items-center justify-center border border-line transition-colors hover:border-crimson hover:text-crimson"
                 >
                   <s.icon className="h-[18px] w-[18px]" />
                 </a>
@@ -138,31 +154,29 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Newsletter */}
+      {/* Direct contact — replaces the former newsletter form, which had no endpoint */}
       <div className="container-px border-t border-line py-8">
         <div className="flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="label-mono mb-1">Rester informé</p>
-            <p className="text-sm text-bone-muted">Recevez nos réflexions sur la création, le branding et le digital.</p>
+            <p className="label-mono mb-1">{lang === "fr" ? "Une question" : "A question"}</p>
+            <p className="text-sm text-bone-muted">
+              {lang === "fr"
+                ? "Écrivez-nous directement. On répond sous 48 h."
+                : "Write to us directly. We answer within 48h."}
+            </p>
           </div>
-          <form
-            className="flex w-full max-w-sm items-stretch"
-            onSubmit={(e) => e.preventDefault()}
+          <a
+            href={`mailto:${siteConfig.contact.email}`}
+            className="btn-crimson h-11 whitespace-nowrap"
           >
-            <input
-              type="email"
-              placeholder="vous@exemple.com"
-              className="h-11 flex-1 border border-line bg-transparent px-4 text-sm text-bone placeholder:text-bone-dim focus:border-crimson focus:outline-none"
-            />
-            <button type="submit" className="btn-crimson h-11 whitespace-nowrap border-l-0">
-              S'abonner
-            </button>
-          </form>
+            {siteConfig.contact.email}
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
         </div>
       </div>
 
       {/* Bottom bar */}
-      <div className="container-px flex flex-col items-start justify-between gap-3 border-t border-line py-6 text-xs text-bone-dim md:flex-row md:items-center">
+      <div className="container-px flex flex-col items-start justify-between gap-3 border-t border-line pb-24 pt-6 text-xs text-bone-dim md:flex-row md:items-center md:pb-6">
         <p>
           © {new Date().getFullYear()} {siteConfig.name}. {t("footer.rights")}
         </p>

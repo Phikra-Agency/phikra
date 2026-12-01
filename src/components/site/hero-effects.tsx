@@ -9,7 +9,7 @@ import { useRef } from "react";
  *  2. Particules de poussière flottantes dans le faisceau
  *  3. Étincelle d'idée qui pulse près du centre
  */
-export function HeroEffects({ children }: { children: React.ReactNode }) {
+export function HeroEffects({ children }: { children?: React.ReactNode }) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
 

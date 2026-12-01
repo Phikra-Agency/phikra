@@ -275,7 +275,7 @@ export function ProjectDetailPage() {
                       <img
                         src={p.cover}
                         alt={p.title[lang]}
-                        className="h-full w-full object-cover opacity-80 transition-all duration-500 group-hover:scale-[1.04] group-hover:opacity-100"
+                        className="h-full w-full object-cover opacity-80 transition-[transform,opacity] duration-500 group-hover:scale-[1.04] group-hover:opacity-100"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" />
                       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { useApp } from "@/stores/use-app";
@@ -16,6 +16,8 @@ export function Header() {
   const view = useApp((s) => s.view);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     function onScroll() {
@@ -27,10 +29,20 @@ export function Header() {
   }, []);
 
   useEffect(() => {
-    if (menuOpen) document.body.style.overflow = "hidden";
-    else document.body.style.overflow = "";
+    if (!menuOpen) return;
+
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") setMenuOpen(false);
+    }
+    document.addEventListener("keydown", onKey);
+
     return () => {
       document.body.style.overflow = "";
+      document.removeEventListener("keydown", onKey);
+      menuButtonRef.current?.focus();
     };
   }, [menuOpen]);
 
@@ -60,6 +72,7 @@ export function Header() {
                   key={item.key}
                   type="button"
                   onClick={() => go(item.view)}
+                  aria-current={active ? "page" : undefined}
                   className={`group relative inline-flex min-h-[44px] items-center font-mono text-[0.72rem] uppercase tracking-[0.18em] transition-colors ${
                     active ? "text-bone" : "text-bone-muted hover:text-bone"
                   }`}
@@ -91,10 +104,13 @@ export function Header() {
 
             {/* Mobile hamburger */}
             <button
+              ref={menuButtonRef}
               type="button"
               onClick={() => setMenuOpen(true)}
               className="inline-flex h-11 w-11 items-center justify-center text-bone lg:hidden"
               aria-label={t("common.menu")}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
             >
               <Menu className="h-5 w-5" />
             </button>
@@ -106,6 +122,10 @@ export function Header() {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
+            id="mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label={t("common.menu")}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -115,6 +135,7 @@ export function Header() {
             <div className="container-px flex h-16 items-center justify-between md:h-20">
               <Logo size="md" onClick={() => setMenuOpen(false)} />
               <button
+                ref={closeButtonRef}
                 type="button"
                 onClick={() => setMenuOpen(false)}
                 className="inline-flex h-11 w-11 items-center justify-center text-bone"
@@ -132,6 +153,7 @@ export function Header() {
                     key={item.key}
                     type="button"
                     onClick={() => go(item.view)}
+                    aria-current={active ? "page" : undefined}
                     initial={{ opacity: 0, y: 18 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{
