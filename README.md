@@ -24,7 +24,9 @@ Le logo (`public/logo.svg`) est la source de la palette. Les rôles sont défini
 | Vin profond | `#691224` | dégradés et halo |
 | Succès | `#22c55e` | uniquement l'état valide du formulaire |
 
-Utiliser `text-bone`, `text-bone-muted`, `text-bone-dim`, `text-crimson-text` pour le texte, et `bg-crimson` / `border-crimson` pour les aplats et bordures. Éviter les hexadécimaux dans les composants. Les erreurs de formulaire associent le crimson à une icône et à un message : la couleur ne porte jamais le sens seule.
+Utiliser `text-bone`, `text-bone-muted`, `text-bone-dim`, `text-crimson-text` pour le texte, et `bg-crimson` / `border-crimson` pour les aplats et bordures. Éviter les hexadécimaux dans les composants. Les filets décoratifs utilisent `--line` (8 % bone) ; les bordures de contrôles utilisent `--line-strong` (42 % bone, au-dessus de 3:1).
+
+Les erreurs de formulaire associent le crimson à une icône et à un message : la couleur ne porte jamais le sens seule. Le crimson sert aussi d'accent principal ; un futur bouton destructif doit utiliser le vin profond avec `--on-accent`, pas le crimson d'accent. Les copies JS/canvas du logo sont centralisées dans `src/lib/brand-colors.ts`.
 
 ## Prérequis
 

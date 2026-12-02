@@ -129,7 +129,7 @@ export function LoadingScreen() {
             )}
             <motion.div
               className="flex items-end justify-center gap-[0.35rem]"
-              style={{ color: "var(--crimson, #e50740)", lineHeight: 0 }}
+              style={{ color: "var(--crimson)", lineHeight: 0 }}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.2 }}

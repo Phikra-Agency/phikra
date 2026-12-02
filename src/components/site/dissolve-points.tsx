@@ -3,6 +3,7 @@
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useRef, useMemo, Suspense } from "react";
 import * as THREE from "three";
+import { BRAND_COLORS } from "@/lib/brand-colors";
 
 /**
  * DissolvePoints — nuage de points 3D avec effet de dissolution.
@@ -48,7 +49,7 @@ function PointsCloud({ variant }: { variant: Variant }) {
       uniforms: {
         uTime: { value: 0 },
         uDissolve: { value: 0 },
-        uColor: { value: new THREE.Color("#e50740") },
+        uColor: { value: new THREE.Color(BRAND_COLORS.crimson) },
         uSize: { value: config.size * 100 },
         uOpacity: { value: config.opacity },
         uSpread: { value: config.spread },

@@ -2,6 +2,7 @@
 
 import { useId } from "react";
 import Link from "next/link";
+import { BRAND_COLORS } from "@/lib/brand-colors";
 
 interface LogoProps {
   onClick?: () => void;
@@ -33,7 +34,7 @@ export function Logo({ onClick, size = "md", className = "" }: LogoProps) {
       href="/"
       onClick={onClick}
       aria-label="PHIKRA — Accueil"
-      className={`group inline-flex items-center transition-[filter] duration-300 hover:drop-shadow-[0_0_12px_rgba(229,7,64,0.4)] ${className}`}
+      className={`logo-glow group inline-flex items-center transition-[filter] duration-300 ${className}`}
     >
       <svg
         viewBox="0 0 202.17 105.67"
@@ -44,38 +45,38 @@ export function Logo({ onClick, size = "md", className = "" }: LogoProps) {
       >
         <defs>
           <linearGradient id={g16} x1="14.2" y1="44.96" x2="8.92" y2="61.64" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#e50740" />
-            <stop offset="1" stopColor="#691224" />
+            <stop offset="0" stopColor={BRAND_COLORS.crimson} />
+            <stop offset="1" stopColor={BRAND_COLORS.deep} />
           </linearGradient>
           <linearGradient id={g36} x1="126.51" y1="73.33" x2="7.77" y2="85.05" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#e50740" />
-            <stop offset=".09" stopColor="#691224" />
+            <stop offset="0" stopColor={BRAND_COLORS.crimson} />
+            <stop offset=".09" stopColor={BRAND_COLORS.deep} />
             <stop offset=".1" stopColor="#721126" />
             <stop offset=".12" stopColor="#8c0e2b" />
             <stop offset=".15" stopColor="#b50b35" />
-            <stop offset=".18" stopColor="#e50740" />
+            <stop offset=".18" stopColor={BRAND_COLORS.crimson} />
             <stop offset=".18" stopColor="#c90939" />
             <stop offset=".2" stopColor="#9f0d30" />
             <stop offset=".21" stopColor="#810f29" />
             <stop offset=".22" stopColor="#6f1125" />
-            <stop offset=".23" stopColor="#691224" />
-            <stop offset=".38" stopColor="#e50740" />
+            <stop offset=".23" stopColor={BRAND_COLORS.deep} />
+            <stop offset=".38" stopColor={BRAND_COLORS.crimson} />
             <stop offset=".45" stopColor="#b11436" />
-            <stop offset=".51" stopColor="#691224" />
-            <stop offset=".62" stopColor="#e50740" />
+            <stop offset=".51" stopColor={BRAND_COLORS.deep} />
+            <stop offset=".62" stopColor={BRAND_COLORS.crimson} />
           </linearGradient>
           <linearGradient id={g16b} x1="147.28" y1="48.02" x2="169.42" y2="57.71" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#e50740" />
-            <stop offset="1" stopColor="#691224" />
+            <stop offset="0" stopColor={BRAND_COLORS.crimson} />
+            <stop offset="1" stopColor={BRAND_COLORS.deep} />
           </linearGradient>
           <linearGradient id={g16c} x1="189.37" y1="52.14" x2="180.24" y2="66.79" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#e50740" />
-            <stop offset="1" stopColor="#691224" />
+            <stop offset="0" stopColor={BRAND_COLORS.crimson} />
+            <stop offset="1" stopColor={BRAND_COLORS.deep} />
           </linearGradient>
         </defs>
 
         {/* Lettres latines beiges (#e8ddd8) */}
-        <g fill="#e8ddd8">
+        <g fill={BRAND_COLORS.bone}>
           <path d="M76.66,66.42v9.43h8.46v-9.64c-2.84.14-5.5.21-7.97.21h-.49Z" />
           <path d="M80.95,28.49c-1.49,0-2.73.48-3.71,1.42-.99.95-1.48,2.13-1.48,3.53s.49,2.59,1.48,3.53c.99.95,2.22,1.42,3.71,1.42s2.73-.48,3.72-1.42c.99-.94,1.48-2.12,1.48-3.53s-.5-2.59-1.48-3.53c-.99-.94-2.23-1.42-3.72-1.42Z" />
           <path d="M128.73,67.13v8.72s8.46,0,8.46,0v-10.11c-2.08.34-4.27.7-6.58,1.08-.63.1-1.25.21-1.88.31Z" />
@@ -88,10 +89,10 @@ export function Logo({ onClick, size = "md", className = "" }: LogoProps) {
         </g>
 
         {/* Accent blanc (#fff) */}
-        <path fill="#fff" d="M185.27,43.79c.04-.55.16-1.02.38-1.4h-4.57c-.2,1-.28,2.06-.26,3.16.08,2.73.7,4.59,1.88,5.58.69.56,1.73.91,3.12,1.06v-7.89c-.24-.14-.42-.31-.55-.51Z" />
+        <path fill={BRAND_COLORS.white} d="M185.27,43.79c.04-.55.16-1.02.38-1.4h-4.57c-.2,1-.28,2.06-.26,3.16.08,2.73.7,4.59,1.88,5.58.69.56,1.73.91,3.12,1.06v-7.89c-.24-.14-.42-.31-.55-.51Z" />
 
         {/* Accents cramoisis solides (#e50740) */}
-        <g fill="#e50740">
+        <g fill={BRAND_COLORS.crimson}>
           <path d="M14.75,16.15c-.34,0-.93,1.03-1.76,3.08-.76,1.9-1.14,2.96-1.14,3.19,0,.61,1.03,1.5,3.08,2.68,1.52.83,3.03,1.67,4.55,2.5.68-.84,1.33-2.13,1.94-3.87.49-1.52.74-2.58.74-3.19,0-.75-2.47-2.22-7.4-4.38ZM8.26,21.05c-2.54-1.44-4.37-2.71-5.47-3.82C.94,21.41,0,23.74,0,24.24c0,.64,1.33,1.73,3.99,3.25,2.43,1.44,3.82,2.16,4.16,2.16.68,0,1.33-.8,1.93-2.39.46-1.33.68-2.45.68-3.36s-.83-1.9-2.5-2.85Z" />
           <path d="M137.23,58.08c-2.26.32-4.65.66-7.18,1.01-.44.06-.87.12-1.31.18v7.86c.63-.1,1.25-.21,1.88-.31,2.3-.38,4.5-.74,6.58-1.08v-6.56c0-.38,0-.75.03-1.1Z" />
           <path d="M188.62,16.53c-2.85-1.33-4.75-2.35-5.69-3.07-1.4,5.2-2.11,7.01-2.11,7.01-.12.34.57,1.33,1.71,1.93,2.2,1.14,4.42,2.28,6.66,3.42,1.59-1.86,2.39-4.1,2.39-6.72,0-.79-.99-1.65-2.96-2.56Z" />

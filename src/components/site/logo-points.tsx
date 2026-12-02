@@ -3,6 +3,7 @@
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useRef, useMemo, useEffect, useState, Suspense } from "react";
 import * as THREE from "three";
+import { BRAND_COLORS } from "@/lib/brand-colors";
 
 /**
  * LogoPoints — petits points qui construisent le logo PHIKRA au défilement.
@@ -39,8 +40,8 @@ const CALLIGRAPHY_PATHS = [
   "M188.62,16.53c-2.85-1.33-4.75-2.35-5.69-3.07-1.4,5.2-2.11,7.01-2.11,7.01-.12.34.57,1.33,1.71,1.93,2.2,1.14,4.42,2.28,6.66,3.42,1.59-1.86,2.39-4.1,2.39-6.72,0-.79-.99-1.65-2.96-2.56Z",
 ];
 
-const LETTER_COLOR = new THREE.Color("#e8ddd8"); // beige
-const CALLIGRAPHY_COLOR = new THREE.Color("#e50740"); // cramoisi
+const LETTER_COLOR = new THREE.Color(BRAND_COLORS.bone); // logo bone
+const CALLIGRAPHY_COLOR = new THREE.Color(BRAND_COLORS.crimson); // logo crimson
 
 // Échantillonne les positions des points depuis les paths SVG via canvas offscreen
 function sampleLogoPoints(count: number): {
@@ -73,8 +74,8 @@ function sampleLogoPoints(count: number): {
   function sampleGroup(paths: string[], color: THREE.Color, targetCount: number) {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = "#fff";
-    ctx.strokeStyle = "#fff";
+    ctx.fillStyle = BRAND_COLORS.white;
+    ctx.strokeStyle = BRAND_COLORS.white;
     ctx.lineWidth = 2;
     ctx.lineJoin = "round";
     ctx.lineCap = "round";

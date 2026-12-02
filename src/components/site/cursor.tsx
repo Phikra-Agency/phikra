@@ -78,9 +78,9 @@ export function Cursor() {
           width: viewMode ? 80 : hovering ? 48 : 32,
           height: viewMode ? 80 : hovering ? 48 : 32,
           borderColor: hovering || viewMode
-            ? "rgba(229,7,64,0.9)"
-            : "rgba(232,221,216,0.4)",
-          backgroundColor: viewMode ? "rgba(229,7,64,0.9)" : "transparent",
+            ? "var(--crimson)"
+            : "color-mix(in srgb, var(--text) 40%, transparent)",
+          backgroundColor: viewMode ? "var(--crimson)" : "transparent",
         }}
         transition={{ duration: 0.22 }}
       >

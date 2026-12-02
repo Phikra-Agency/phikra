@@ -21,7 +21,7 @@ export function ScrollProgress() {
         scaleX,
         background:
           "linear-gradient(90deg, color-mix(in srgb, var(--crimson) 40%, transparent) 0%, var(--crimson) 50%, var(--crimson-bright) 100%)",
-        boxShadow: "0 0 12px rgba(229,7,64,0.55)",
+        boxShadow: "0 0 12px color-mix(in srgb, var(--crimson) 55%, transparent)",
       }}
     />
   );

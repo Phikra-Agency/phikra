@@ -352,7 +352,7 @@ export function ContactPage({
         .phikra-input {
           width: 100%;
           background: color-mix(in srgb, var(--text) 4%, transparent);
-          border: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
+          border: 1px solid var(--line-strong);
           padding: 0.85rem 1rem;
           color: var(--text);
           font-family: var(--font-inter), sans-serif;
@@ -370,7 +370,7 @@ export function ContactPage({
         }
         .phikra-input option { background: var(--bg-2); color: var(--text); }
         .phikra-input-valid {
-          border-color: color-mix(in srgb, var(--success) 50%, transparent) !important;
+          border-color: color-mix(in srgb, var(--success) 55%, transparent) !important;
         }
         .phikra-input-valid:focus {
           border-color: color-mix(in srgb, var(--success) 70%, transparent) !important;

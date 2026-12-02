@@ -40,6 +40,7 @@ export function LanguageSwitcher() {
     { code: "fr", label: "Français" },
     { code: "en", label: "English" },
   ];
+  const currentLanguage = lang === "fr" ? "Français" : "English";
 
   return (
     <div ref={ref} className="relative">
@@ -47,13 +48,31 @@ export function LanguageSwitcher() {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        aria-label="Changer de langue / Change language"
+        aria-label={`Changer de langue / Change language — ${currentLanguage}`}
         className="group inline-flex min-h-[44px] items-center gap-1.5 font-mono text-xs uppercase tracking-[0.18em] text-bone-muted transition-colors hover:text-bone"
       >
         <Globe className="h-3.5 w-3.5 text-crimson-text" />
-        <span className={lang === "fr" ? "text-bone" : "text-bone-dim"}>FR</span>
+        <span
+          aria-current={lang === "fr" ? "true" : undefined}
+          className={
+            lang === "fr"
+              ? "text-bone underline decoration-crimson-text underline-offset-4"
+              : "text-bone-dim"
+          }
+        >
+          FR
+        </span>
         <span className="text-bone-dim">/</span>
-        <span className={lang === "en" ? "text-bone" : "text-bone-dim"}>EN</span>
+        <span
+          aria-current={lang === "en" ? "true" : undefined}
+          className={
+            lang === "en"
+              ? "text-bone underline decoration-crimson-text underline-offset-4"
+              : "text-bone-dim"
+          }
+        >
+          EN
+        </span>
         <ChevronDown
           className={`h-3 w-3 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
         />
