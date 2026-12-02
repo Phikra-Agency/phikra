@@ -10,6 +10,7 @@ import { useT } from "@/components/site/use-t";
 import { Reveal } from "@/components/site/reveal";
 import { SectionLabel } from "@/components/site/section-label";
 import { Tilt3D } from "@/components/site/tilt-3d";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   categories,
   projects,
@@ -58,32 +59,38 @@ export function PortfolioPage({
 
       {/* Sticky filter bar */}
       <div className="sticky top-16 z-30 border-y border-line bg-ink/85 backdrop-blur-md md:top-20">
-        <div className="container-px flex items-center gap-4 overflow-x-auto py-4">
-          <LayoutGroup>
-            {categories.map((c) => {
-              const isActive = active === c.id;
-              return (
-                <button
-                  key={c.id}
-                  type="button"
-                  onClick={() => chooseCategory(c.id)}
-                  className={`relative whitespace-nowrap font-mono text-xs uppercase tracking-[0.18em] transition-colors ${
-                    isActive ? "text-bone" : "text-bone-muted hover:text-bone"
-                  }`}
-                >
-                  {c.label[lang]}
-                  {isActive && (
-                    <motion.span
-                      layoutId="filter-underline"
-                      className="absolute -bottom-1.5 left-0 right-0 h-px bg-bone"
-                      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                    />
-                  )}
-                </button>
-              );
-            })}
-          </LayoutGroup>
-        </div>
+        <ScrollArea
+          orientation="horizontal"
+          viewportClassName="scroll-fade-x"
+          className="w-full"
+        >
+          <div className="container-px flex w-max items-center gap-4 py-4">
+            <LayoutGroup>
+              {categories.map((c) => {
+                const isActive = active === c.id;
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    onClick={() => chooseCategory(c.id)}
+                    className={`relative whitespace-nowrap font-mono text-xs uppercase tracking-[0.18em] transition-colors ${
+                      isActive ? "text-bone" : "text-bone-muted hover:text-bone"
+                    }`}
+                  >
+                    {c.label[lang]}
+                    {isActive && (
+                      <motion.span
+                        layoutId="filter-underline"
+                        className="absolute -bottom-1.5 left-0 right-0 h-px bg-bone"
+                        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                      />
+                    )}
+                  </button>
+                );
+              })}
+            </LayoutGroup>
+          </div>
+        </ScrollArea>
       </div>
 
       {/* Grid */}

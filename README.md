@@ -7,6 +7,7 @@ Site vitrine du studio PHIKRA. Next.js 16 (App Router), React 19, Tailwind CSS 4
 - Next.js 16 / React 19 / TypeScript
 - Tailwind CSS 4 (tokens dans `src/app/globals.css`)
 - Framer Motion, Lenis, three.js
+- Fluid Functionalism scroll area (Radix) for the document and horizontal filter scrollbars
 - Prisma + SQLite
 - Déploiement Docker (Coolify)
 
@@ -114,7 +115,9 @@ src/
   components/
     pages/               # vues par route
     site/                # header, footer, motion, navigation
-  lib/                   # contenu, routes, Prisma, config
+    ui/                  # Fluid Functionalism scroll-area
+  hooks/                 # use-touch-primary (scroll-area touch fallback)
+  lib/                   # contenu, routes, Prisma, config, cn, shape, omit
   stores/                # langue (Zustand)
   proxy.ts               # en-têtes de sécurité
 prisma/schema.prisma
