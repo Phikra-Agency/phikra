@@ -162,6 +162,10 @@ export default function RootLayout({
               "try{if(sessionStorage.getItem('phikra-intro-seen'))document.documentElement.classList.add('phikra-intro-seen')}catch(e){}",
           }}
         />
+        {/* Never trap a no-JS visitor behind the curtain. */}
+        <noscript>
+          <style>{`[data-intro]{display:none!important}`}</style>
+        </noscript>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

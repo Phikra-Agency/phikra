@@ -366,6 +366,68 @@
       0 10px 20px -10px rgba(0, 0, 0, 0.6);
   }
 
+  /* Two graphite-wine velvet halves for the theatre preloader. */
+  .curtain-panel {
+    background-color: var(--bg);
+    background-image:
+      repeating-linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.86) 0px,
+        rgba(0, 0, 0, 0.4) 24px,
+        color-mix(in srgb, var(--crimson-deep) 22%, transparent) 44px,
+        rgba(0, 0, 0, 0.1) 64px,
+        rgba(0, 0, 0, 0.68) 88px,
+        color-mix(in srgb, var(--crimson-deep) 10%, transparent) 110px,
+        rgba(0, 0, 0, 0.86) 136px
+      ),
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--crimson-deep) 30%, var(--bg)) 0%,
+        color-mix(in srgb, var(--crimson-deep) 12%, var(--bg)) 52%,
+        var(--bg) 100%
+      );
+    background-size: 136px 100%, 100% 100%;
+    box-shadow:
+      inset 0 90px 120px rgba(0, 0, 0, 0.55),
+      inset 0 -100px 140px rgba(0, 0, 0, 0.8);
+    backface-visibility: hidden;
+    will-change: transform;
+  }
+
+  .curtain-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.045) 0%,
+      transparent 20%,
+      transparent 80%,
+      rgba(0, 0, 0, 0.45) 100%
+    );
+  }
+
+  .curtain-left::after,
+  .curtain-right::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 18%;
+    pointer-events: none;
+  }
+
+  .curtain-left::after {
+    right: 0;
+    background: linear-gradient(to left, rgba(0, 0, 0, 0.75), transparent);
+  }
+
+  .curtain-right::after {
+    left: 0;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.75), transparent);
+  }
+
   .btn-ghost {
     display: inline-flex;
     align-items: center;
