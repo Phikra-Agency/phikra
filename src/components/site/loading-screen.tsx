@@ -6,16 +6,16 @@ import { motion, useReducedMotion } from "framer-motion";
 /**
  * CurtainPreloader — a theatre curtain that waits for the page to arrive.
  *
- * Two pleated graphite/wine panels cover the viewport while a mono counter
- * runs from 000 to 100. At 100 the curtain parts with a shallow 3D swing,
- * revealing the already-rendered hero underneath.
+ * Two pleated graphite/wine halves cover the viewport while a mono counter
+ * runs from 000 to 100. At 100 each pleat gathers toward its side with a
+ * staggered 3D swing, revealing the already-rendered hero underneath.
  *
  * First visit only (sessionStorage), and skipped entirely for reduced motion.
  */
 const STORAGE_KEY = "phikra-intro-seen";
 const COUNT_MS = 1300;
 const HOLD_MS = 180;
-const OPEN_MS = 1200;
+const OPEN_MS = 1500;
 const UNMOUNT_MS = OPEN_MS + 260;
 
 type Phase = "counting" | "opening" | "done";
@@ -23,6 +23,68 @@ type Phase = "counting" | "opening" | "done";
 // Petal path from the official PHIKRA mark.
 const PETAL_PATH =
   "M77.02 35.61C53.29 22.15 36.29 10.31 26.02 0C8.71 38.98 0 60.78 0 65.35C0 71.36 12.38 81.45 37.18 95.63C59.83 109.09 72.79 115.81 75.98 115.81C82.35 115.81 88.36 108.36 94.01 93.52C98.27 81.1 100.38 70.69 100.38 62.17C100.38 53.65 92.62 44.45 77.01 35.62L77.02 35.61Z";
+
+// Each half is a set of pleats, not one flat plane. The inner pleats lead and
+// travel furthest, the outer pleats lag and bunch against the edge.
+const PLEATS = 7;
+
+function CurtainHalf({
+  side,
+  opening,
+}: {
+  side: "left" | "right";
+  opening: boolean;
+}) {
+  const direction = side === "left" ? -1 : 1;
+
+  return (
+    <div
+      className={`curtain-half curtain-half-${side} absolute inset-y-0 w-1/2 ${
+        side === "left" ? "left-0" : "right-0"
+      }`}
+      style={{ transformStyle: "preserve-3d" }}
+    >
+      {Array.from({ length: PLEATS }, (_, i) => {
+        const t = i / (PLEATS - 1);
+        const offset = `${(i * 100) / PLEATS}%`;
+
+        return (
+          <motion.div
+            key={i}
+            className={`curtain-strip absolute inset-y-0 ${
+              i === PLEATS - 1 ? "curtain-leading" : ""
+            }`}
+            style={{
+              width: `calc(${100 / PLEATS}% + 1px)`,
+              zIndex: i + 1,
+              transformOrigin:
+                side === "left" ? "left top" : "right top",
+              transformStyle: "preserve-3d",
+              ...(side === "left" ? { left: offset } : { right: offset }),
+            }}
+            initial={false}
+            animate={
+              opening
+                ? {
+                    x: `${direction * t * 41}vw`,
+                    scaleX: 1 - 0.2 * t,
+                    scaleY: 1 - 0.035 * t,
+                    rotateY: direction * 30 * t,
+                    skewY: direction * 5 * t,
+                  }
+                : { x: "0vw", scaleX: 1, scaleY: 1, rotateY: 0, skewY: 0 }
+            }
+            transition={{
+              duration: OPEN_MS / 1000,
+              ease: [0.76, 0, 0.24, 1],
+              delay: (1 - t) * 0.12,
+            }}
+          />
+        );
+      })}
+    </div>
+  );
+}
 
 export function LoadingScreen() {
   const reduce = useReducedMotion();
@@ -126,24 +188,12 @@ export function LoadingScreen() {
     <div
       data-intro
       className="fixed inset-0 z-[100] overflow-hidden"
-      style={{ perspective: 1600 }}
+      style={{ perspective: 1200 }}
       aria-hidden
     >
-      {/* The two velvet halves */}
-      <motion.div
-        className="curtain-panel curtain-left absolute inset-y-0 left-0 w-1/2 origin-left"
-        initial={false}
-        animate={opening ? { x: "-101%", rotateY: 18 } : { x: "0%", rotateY: 0 }}
-        transition={{ duration: OPEN_MS / 1000, ease: [0.76, 0, 0.24, 1] }}
-        style={{ transformStyle: "preserve-3d" }}
-      />
-      <motion.div
-        className="curtain-panel curtain-right absolute inset-y-0 right-0 w-1/2 origin-right"
-        initial={false}
-        animate={opening ? { x: "101%", rotateY: -18 } : { x: "0%", rotateY: 0 }}
-        transition={{ duration: OPEN_MS / 1000, ease: [0.76, 0, 0.24, 1] }}
-        style={{ transformStyle: "preserve-3d" }}
-      />
+      {/* The two velvet halves, each built from independent pleats */}
+      <CurtainHalf side="left" opening={opening} />
+      <CurtainHalf side="right" opening={opening} />
 
       {/* Stage mark */}
       <motion.div
