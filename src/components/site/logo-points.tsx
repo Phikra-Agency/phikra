@@ -59,7 +59,7 @@ function sampleLogoPoints(count: number): {
   const canvas = document.createElement("canvas");
   canvas.width = W;
   canvas.height = H;
-  const ctx = canvas.getContext("2d");
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
   if (!ctx) {
     return {
       positions: new Float32Array(count * 3),

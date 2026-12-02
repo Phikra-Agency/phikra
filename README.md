@@ -8,6 +8,7 @@ Site vitrine du studio PHIKRA. Next.js 16 (App Router), React 19, Tailwind CSS 4
 - Tailwind CSS 4 (tokens dans `src/app/globals.css`)
 - Typographie : Sora (display), Inter (texte), JetBrains Mono (labels), Great Vibes (script du hero)
 - Framer Motion, Lenis, three.js
+- `three` pinned to `0.182.0`: R3F 9.8 still instantiates the deprecated `THREE.Clock`. Remove the pin when R3F moves to `THREE.Timer`.
 - Scroll area Fluid Functionalism (Radix) pour le document et la barre de filtres
 - Prisma + SQLite
 - Déploiement Docker (Coolify)
