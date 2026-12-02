@@ -27,7 +27,7 @@ npm run dev
 
 Le site démarre sur `http://localhost:3000`.
 
-Sur Windows, `npm run dev` et `npm run build` utilisent des commandes Unix (`tee`, `mkdir -p`, `cp`). Utilisez `npx next dev -p 3000` et `npx next build` en local, ou WSL. Le Dockerfile reste la voie de production.
+Les scripts npm sont multiplateformes : `npm run dev` lance Next directement, `npm run build` prépare la sortie standalone avec `scripts/prepare-standalone.mjs`, et `npm run start` la lance avec `scripts/start-standalone.mjs`.
 
 ### Variables d'environnement
 
@@ -119,6 +119,9 @@ src/
   proxy.ts               # en-têtes de sécurité
 prisma/schema.prisma
 public/
+scripts/
+  prepare-standalone.mjs # copie static/public dans le standalone
+  start-standalone.mjs   # lance le serveur standalone
 ```
 
 ## Sécurité
