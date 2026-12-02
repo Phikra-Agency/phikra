@@ -306,6 +306,18 @@
     line-height: 1.1;
   }
 
+  /* Hero-only script: the logo's warm ink, with a restrained crimson halo. */
+  .hero-script {
+    font-family: var(--font-great-vibes), cursive;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    line-height: 1.12;
+    text-shadow:
+      0 0 18px color-mix(in srgb, var(--crimson) 24%, transparent),
+      0 0 48px color-mix(in srgb, var(--crimson) 12%, transparent);
+  }
+
   /* CTA « edge » : outline cramoisi avec slide-fill au hover */
   .btn-crimson {
     display: inline-flex;

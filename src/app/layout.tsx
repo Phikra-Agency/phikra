@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Sora, JetBrains_Mono } from "next/font/google";
+import { Inter, Sora, JetBrains_Mono, Great_Vibes } from "next/font/google";
 import "./globals.css";
 import { AppProvider } from "@/components/site/app-provider";
 import { siteConfig } from "@/lib/site-config";
@@ -21,6 +21,15 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-mono-jb",
   subsets: ["latin"],
   weight: ["400", "500"],
+  display: "swap",
+});
+
+// Hero-only script accent. Kept out of the display stack so the rest of the
+// site keeps Sora's editorial voice.
+const greatVibes = Great_Vibes({
+  variable: "--font-great-vibes",
+  subsets: ["latin"],
+  weight: "400",
   display: "swap",
 });
 
@@ -144,7 +153,7 @@ export default function RootLayout({
   return (
     <html lang="fr" className="dark" suppressHydrationWarning>
       <body
-        className={`${inter.variable} ${sora.variable} ${jetbrainsMono.variable} grain antialiased bg-background text-foreground`}
+        className={`${inter.variable} ${sora.variable} ${jetbrainsMono.variable} ${greatVibes.variable} grain antialiased bg-background text-foreground`}
       >
         {/* Hide the intro splash before first paint for repeat visitors (no hydration mismatch). */}
         <script

@@ -15,7 +15,7 @@ They decide in seconds whether the studio is credible, then look for the work an
 
 ## Brand
 - Color: graphite `#0a0a0c`, logo bone `#e8ddd8`, logo crimson `#e50740` for fills and rules, `#ff3d5a` for small text on graphite, and deep wine `#691224` for gradients and glows. The logo SVG is the source; `src/app/globals.css` holds the roles.
-- Type: Sora for display, Inter for body, JetBrains Mono for labels and metadata.
+- Type: Sora for display, Inter for body, JetBrains Mono for labels and metadata, Great Vibes for the hero script accent.
 - Keep: the dark-only editorial palette, the crimson "edge" line, the mono tracked-caps label system, the paper-grain texture. These are the studio's identity, not template leftovers.
 
 ## Accepted

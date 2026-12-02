@@ -6,6 +6,7 @@ Site vitrine du studio PHIKRA. Next.js 16 (App Router), React 19, Tailwind CSS 4
 
 - Next.js 16 / React 19 / TypeScript
 - Tailwind CSS 4 (tokens dans `src/app/globals.css`)
+- Typographie : Sora (display), Inter (texte), JetBrains Mono (labels), Great Vibes (script du hero)
 - Framer Motion, Lenis, three.js
 - Scroll area Fluid Functionalism (Radix) pour le document et la barre de filtres
 - Prisma + SQLite

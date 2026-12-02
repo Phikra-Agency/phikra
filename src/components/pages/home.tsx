@@ -7,7 +7,7 @@ import dynamic from "next/dynamic";
 import { useRef, useState, useEffect } from "react";
 import { useApp } from "@/stores/use-app";
 import { useT } from "@/components/site/use-t";
-import { Reveal, RevealWords } from "@/components/site/reveal";
+import { Reveal } from "@/components/site/reveal";
 import { SectionLabel } from "@/components/site/section-label";
 import { Magnetic } from "@/components/site/magnetic";
 import { TheaterScene } from "@/components/site/theater-scene";
@@ -85,12 +85,13 @@ export function HomePage() {
             <span className="label-mono">{t("hero.eyebrow")}</span>
           </motion.div>
 
-          <h1 className="display max-w-[15ch] text-[2.15rem] min-[360px]:text-[2.5rem] md:text-5xl lg:text-6xl xl:text-7xl">
-            <RevealWords text={t("hero.title1")} immediate delay={0.4} />
-            <br />
-            <span className="text-bone">
-              <RevealWords text={t("hero.titleAccent")} immediate delay={0.9} />
-            </span>
+          <h1 className="hero-script max-w-[22ch] text-[2.5rem] leading-[1.12] min-[360px]:text-[2.85rem] sm:text-5xl md:text-6xl lg:text-7xl xl:text-[6.25rem]">
+            <Reveal as="span" className="block" y={18} immediate delay={0.4}>
+              {t("hero.title1")}
+            </Reveal>
+            <Reveal as="span" className="block" y={18} immediate delay={0.8}>
+              {t("hero.titleAccent")}
+            </Reveal>
           </h1>
 
           <div className="mt-10 flex flex-col items-start gap-8 lg:flex-row lg:items-end lg:justify-between">
