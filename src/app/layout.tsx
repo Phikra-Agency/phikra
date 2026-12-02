@@ -158,7 +158,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <AppProvider>{children}</AppProvider>
-        {/* Bord cramoisi 1px = l'« edge » de l'objet papier (charte PHIKRA) */}
+        {/* Bord cramoisi 1px = l'« edge » de l’objet papier (charte PHIKRA) */}
         <div
           aria-hidden
           className="pointer-events-none fixed inset-0 z-[90]"

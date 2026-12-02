@@ -127,7 +127,7 @@ export function ContactPage({
                 <p className="mt-3 max-w-sm text-sm text-bone-muted">
                   {lang === "fr"
                     ? "On revient vers vous sous 48 h ouvrées."
-                    : "We'll get back to you within 48 business hours."}
+                    : "We’ll get back to you within 48 business hours."}
                 </p>
                 <button
                   type="button"
@@ -339,7 +339,7 @@ export function ContactPage({
         <div className="container-px">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-bone-muted hover:text-crimson"
+            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-bone-muted hover:text-crimson"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             {t("common.back")}
@@ -356,7 +356,7 @@ export function ContactPage({
           padding: 0.85rem 1rem;
           color: var(--text);
           font-family: var(--font-inter), sans-serif;
-          font-size: 0.95rem;
+          font-size: 1rem;
           transition: border-color 0.2s ease, background 0.2s ease;
         }
         .phikra-input::placeholder { color: var(--text-dim); }

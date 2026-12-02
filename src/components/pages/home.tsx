@@ -66,7 +66,7 @@ export function HomePage() {
           aria-hidden
         />
 
-        {/* Effets cinématiques vivants : particules de poussière + étincelle d'idée */}
+        {/* Effets cinématiques vivants : particules de poussière + étincelle d’idée */}
         <HeroEffects />
 
         <motion.div
@@ -85,7 +85,7 @@ export function HomePage() {
             <span className="label-mono">{t("hero.eyebrow")}</span>
           </motion.div>
 
-          <h1 className="display max-w-[15ch] text-[13vw] leading-[0.92] md:text-[8.5vw]">
+          <h1 className="display max-w-[15ch] text-[10.8vw] leading-[1] md:text-[8.5vw]">
             <RevealWords text={t("hero.title1")} immediate delay={0.4} />
             <br />
             <span className="text-bone">
@@ -194,7 +194,7 @@ export function HomePage() {
                   >
                     {s.number}
                   </span>
-                  <span className="relative col-span-2 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-crimson md:col-span-1">
+                  <span className="relative col-span-2 font-mono text-xs uppercase tracking-[0.18em] text-crimson md:col-span-1">
                     {s.number}
                   </span>
                   <span className="relative col-span-7 display text-2xl transition-colors group-hover:text-crimson md:col-span-4 md:text-4xl">
@@ -203,7 +203,7 @@ export function HomePage() {
                   <span className="relative col-span-12 hidden text-bone-muted md:col-span-6 md:block">
                     {s.tagline[lang]}
                   </span>
-                  <span className="relative col-span-3 flex items-center justify-end gap-2 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-bone-muted group-hover:text-crimson md:col-span-1">
+                  <span className="relative col-span-3 flex items-center justify-end gap-2 font-mono text-xs uppercase tracking-[0.18em] text-bone-muted group-hover:text-crimson md:col-span-1">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </Link>
@@ -293,7 +293,7 @@ export function HomePage() {
                   >
                     {step.number}
                   </span>
-                  <span className="relative font-mono text-[0.7rem] uppercase tracking-[0.18em] text-crimson">
+                  <span className="relative font-mono text-xs uppercase tracking-[0.18em] text-crimson">
                     {step.number}
                   </span>
                   <h3 className="display relative mt-4 text-2xl">{step.title[lang]}</h3>
@@ -432,7 +432,7 @@ function LogoBuildSection() {
         className="container-px absolute inset-x-0 bottom-0 z-10 flex items-center justify-center gap-3 pb-16 md:pb-20"
         style={{ textShadow: "0 1px 10px rgba(0,0,0,0.8)" }}
       >
-        <span className="label-mono text-bone">{lang === "fr" ? "L'IDÉE SE RASSEMBLE" : "THE IDEA GATHERS"}</span>
+        <span className="label-mono text-bone">{lang === "fr" ? "L’IDÉE SE RASSEMBLE" : "THE IDEA GATHERS"}</span>
         <div className="h-px w-20 overflow-hidden bg-line md:w-32">
           <motion.div
             className="h-full bg-crimson"

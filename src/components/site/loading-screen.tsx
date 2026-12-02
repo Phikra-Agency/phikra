@@ -14,15 +14,15 @@ import { motion, useReducedMotion } from "framer-motion";
  * Séquence (≈2s, puis fondu) :
  *  1. Fond noir complet + grain
  *  2. Lueur cramoisi centrale
- *  3. Trois pétales "qalam-slow" s'encrent en diagonale (stagger)
+ *  3. Trois pétales "qalam-slow" s’encrent en diagonale (stagger)
  *  4. "WE THINK." se révèle (remontée masquée)
  *  5. "YOU LEAD." se révèle en cramoisi
  *  6. Tagline "Creative Intelligence Studio"
  *  7. Fondu vers le site
  *
- * Ne se joue qu'une fois par session (sessionStorage).
+ * Ne se joue qu’une fois par session (sessionStorage).
  * Respecte prefers-reduced-motion (skip direct).
- * Durée courte : un premier visiteur ne doit pas attendre pour lire l'offre.
+ * Durée courte : un premier visiteur ne doit pas attendre pour lire l’offre.
  */
 const STORAGE_KEY = "phikra-intro-seen";
 const DURATION = 2000;
@@ -41,7 +41,7 @@ export function LoadingScreen() {
   const [phase, setPhase] = useState<Phase>("intro");
 
   useEffect(() => {
-    // Skip si reduced motion ou déjà vu dans la session — SAUF si ?intro dans l'URL
+    // Skip si reduced motion ou déjà vu dans la session — SAUF si ?intro dans l’URL
     const forceIntro =
       window.location.hash.includes("intro") || window.location.search.includes("intro");
     if (forceIntro) {
@@ -165,7 +165,7 @@ export function LoadingScreen() {
                 animate={{ y: 0 }}
                 transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.55 }}
               >
-                WE THINK.
+                We think.
               </motion.h1>
             </div>
 
@@ -177,7 +177,7 @@ export function LoadingScreen() {
                 animate={{ y: 0 }}
                 transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.95 }}
               >
-                YOU LEAD.
+                You lead.
               </motion.h1>
             </div>
 

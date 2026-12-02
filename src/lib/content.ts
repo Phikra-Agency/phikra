@@ -129,7 +129,7 @@ export const services: Service[] = [
     number: "03",
     title: { fr: "Audiovisuel", en: "Audiovisual" },
     tagline: {
-      fr: "L'image comme geste.",
+      fr: "L’image comme geste.",
       en: "Image as gesture.",
     },
     items: [
@@ -209,11 +209,11 @@ export const projects: Project[] = [
       "/images/project-digital.png",
     ],
     excerpt: {
-      fr: "Une maison d'édition contemporaine. Identité sobre, typographie affirmée, déclinaisons papier et numérique.",
+      fr: "Une maison d’édition contemporaine. Identité sobre, typographie affirmée, déclinaisons papier et numérique.",
       en: "A contemporary publishing house. Sober identity, assertive typography, paper and digital declinations.",
     },
     context: {
-      fr: "Une jeune maison d'édition souhaite exister entre la rigueur classique et la scène contemporaine. La contrainte : tenir sur un livre comme sur un écran, sans bruit.",
+      fr: "Une jeune maison d’édition souhaite exister entre la rigueur classique et la scène contemporaine. La contrainte : tenir sur un livre comme sur un écran, sans bruit.",
       en: "A young publishing house wants to exist between classical rigor and the contemporary scene. The constraint: hold on a book as on a screen, without noise.",
     },
     concept: {
@@ -247,7 +247,7 @@ export const projects: Project[] = [
       en: "Editorial portrait series and brand film. Hard light, neutral background, presence.",
     },
     context: {
-      fr: "Une marque de prêt-à-porter souhaite recentrer son image sur les visages et les gestes. Pas de décors, pas d'effets : que la présence.",
+      fr: "Une marque de prêt-à-porter souhaite recentrer son image sur les visages et les gestes. Pas de décors, pas d’effets : que la présence.",
       en: "A ready-to-wear brand wants to refocus its image on faces and gestures. No sets, no effects: only presence.",
     },
     concept: {
@@ -277,7 +277,7 @@ export const projects: Project[] = [
       "/images/project-photography.png",
     ],
     excerpt: {
-      fr: "Conception et habillage d'un événement de marque. Scénographie, signalétique, captation.",
+      fr: "Conception et habillage d’un événement de marque. Scénographie, signalétique, captation.",
       en: "Design and dressing of a brand event. Scenography, signage, coverage.",
     },
     context: {
@@ -285,7 +285,7 @@ export const projects: Project[] = [
       en: "A brand launches a product through a temporary event. The challenge: transform a raw venue into a coherent brand stage.",
     },
     concept: {
-      fr: "Un seul axe de circulation, une trame visuelle monochrome ponctuée d'un signal cramoisi, et un parcours initié par le son.",
+      fr: "Un seul axe de circulation, une trame visuelle monochrome ponctuée d’un signal cramoisi, et un parcours initié par le son.",
       en: "A single circulation axis, a monochrome visual grid punctuated by a crimson signal, and a sound-initiated journey.",
     },
     deliverables: [
@@ -315,11 +315,11 @@ export const projects: Project[] = [
       en: "Digital platform for a premium service. Rigorous UX, design system, performance.",
     },
     context: {
-      fr: "Une entreprise de services premium souhaite doter ses clients d'un espace digital à la hauteur de sa promesse.",
+      fr: "Une entreprise de services premium souhaite doter ses clients d’un espace digital à la hauteur de sa promesse.",
       en: "A premium services company wants to give its clients a digital space matching its promise.",
     },
     concept: {
-      fr: "Une grille asymétrique, une palette réduite, et un design system réutilisable. Aucun décor : la structure est l'expérience.",
+      fr: "Une grille asymétrique, une palette réduite, et un design system réutilisable. Aucun décor : la structure est l’expérience.",
       en: "An asymmetric grid, a reduced palette, and a reusable design system. No decoration: structure is the experience.",
     },
     deliverables: [
@@ -349,7 +349,7 @@ export const projects: Project[] = [
       en: "Multi-channel launch campaign. Concept, declinations, social activation.",
     },
     context: {
-      fr: "Une marque lance un nouveau produit sur un marché concurrentiel. L'enjeu : exister sans crier.",
+      fr: "Une marque lance un nouveau produit sur un marché concurrentiel. L’enjeu : exister sans crier.",
       en: "A brand launches a new product in a competitive market. The challenge: exist without shouting.",
     },
     concept: {
@@ -383,7 +383,7 @@ export const projects: Project[] = [
       en: "Brand film and motion dressing. Art direction, animation, color grading.",
     },
     context: {
-      fr: "Une marque souhaite un film de marque qui puisse servir d'ouverture à toutes ses communications.",
+      fr: "Une marque souhaite un film de marque qui puisse servir d’ouverture à toutes ses communications.",
       en: "A brand wants a brand film that can serve as the opener for all its communications.",
     },
     concept: {
@@ -413,7 +413,7 @@ export const articles: Article[] = [
       en: "Think before you create",
     },
     excerpt: {
-      fr: "Pourquoi la stratégie n'est pas un luxe, mais la condition même de la création.",
+      fr: "Pourquoi la stratégie n’est pas un luxe, mais la condition même de la création.",
       en: "Why strategy is not a luxury, but the very condition of creation.",
     },
     category: { fr: "Stratégie", en: "Strategy" },
@@ -423,24 +423,24 @@ export const articles: Article[] = [
     content: {
       fr: `## Penser avant de créer
 
-La création sans pensée est du décor. La stratégie sans création est un rapport. PHIKRA refuse l'un comme l'autre.
+La création sans pensée est du décor. La stratégie sans création est un rapport. PHIKRA refuse l’un comme l’autre.
 
-On commence toujours par le diagnostic. Pas par goût de la lenteur — par exigence de précision. Une marque qui ne sait pas ce qu'elle défend produit du bruit. Une marque qui le sait produit du silence dont on se souvient.
+On commence toujours par le diagnostic. Pas par goût de la lenteur — par exigence de précision. Une marque qui ne sait pas ce qu’elle défend produit du bruit. Une marque qui le sait produit du silence dont on se souvient.
 
 ## La pensée comme terrain
 
-La stratégie, chez nous, n'est pas un livrable. C'est un terrain. On y pose le positionnement, la plateforme, la narration. Tout ce qui suit — logo, film, site, campagne — s'y ancre.
+La stratégie, chez nous, n’est pas un livrable. C’est un terrain. On y pose le positionnement, la plateforme, la narration. Tout ce qui suit — logo, film, site, campagne — s’y ancre.
 
-Quand le terrain est solide, la création prend des risques. Quand il est mou, la création brille pour cacher qu'elle flotte.
+Quand le terrain est solide, la création prend des risques. Quand il est mou, la création brille pour cacher qu’elle flotte.
 
 ## Le client possède le moment
 
-PHIKRA pense. Le client possède le moment. Cette phrase n'est pas un slogan : c'est notre mode opératoire. On remet les fondations, le client habite la maison.`,
+PHIKRA pense. Le client possède le moment. Cette phrase n’est pas un slogan : c’est notre mode opératoire. On remet les fondations, le client habite la maison.`,
       en: `## Think before you create
 
 Creation without thought is decoration. Strategy without creation is a report. PHIKRA refuses both.
 
-We always start with the diagnostic. Not out of a taste for slowness — out of a demand for precision. A brand that doesn't know what it defends produces noise. A brand that does produces a silence you remember.
+We always start with the diagnostic. Not out of a taste for slowness — out of a demand for precision. A brand that doesn’t know what it defends produces noise. A brand that does produces a silence you remember.
 
 ## Thought as ground
 
@@ -456,11 +456,11 @@ PHIKRA thinks. The client owns the moment. This sentence is not a slogan: it is 
   {
     slug: "identite-comme-objet",
     title: {
-      fr: "L'identité comme objet",
+      fr: "L’identité comme objet",
       en: "Identity as object",
     },
     excerpt: {
-      fr: "Une marque n'est pas un logo. C'est un objet mental que l'on sculpte.",
+      fr: "Une marque n’est pas un logo. C’est un objet mental que l’on sculpte.",
       en: "A brand is not a logo. It is a mental object we sculpt.",
     },
     category: { fr: "Branding", en: "Branding" },
@@ -468,24 +468,24 @@ PHIKRA thinks. The client owns the moment. This sentence is not a slogan: it is 
     readTime: 5,
     cover: "/images/project-branding.png",
     content: {
-      fr: `## L'identité comme objet
+      fr: `## L’identité comme objet
 
 Un logo seul ne fait pas une marque. Une marque est un objet mental : ce que les gens en pensent, en disent, en ressentent. Notre travail est de sculpter cet objet.
 
 ## Tenir sur tous les supports
 
-Une identité se juge à sa tenue. Tient-elle sur un livre ? Sur un écran ? Sur un vêtement ? Sur un panneau ? Si elle ne tient que sur un support, ce n'est pas une identité, c'est un effet.
+Une identité se juge à sa tenue. Tient-elle sur un livre ? Sur un écran ? Sur un vêtement ? Sur un panneau ? Si elle ne tient que sur un support, ce n’est pas une identité, c’est un effet.
 
 ## La sobriété comme luxe
 
-Le luxe n'est pas l'abondance. C'est la confiance dans peu d'éléments bien choisis. Une palette réduite, une typographie juste, un rythme tenu. Le reste est du bruit.`,
+Le luxe n’est pas l’abondance. C’est la confiance dans peu d’éléments bien choisis. Une palette réduite, une typographie juste, un rythme tenu. Le reste est du bruit.`,
       en: `## Identity as object
 
 A logo alone does not make a brand. A brand is a mental object: what people think, say, feel about it. Our work is to sculpt that object.
 
 ## Hold on every surface
 
-An identity is judged by its hold. Does it hold on a book? On a screen? On clothing? On a billboard? If it holds only on one surface, it's not an identity, it's an effect.
+An identity is judged by its hold. Does it hold on a book? On a screen? On clothing? On a billboard? If it holds only on one surface, it’s not an identity, it’s an effect.
 
 ## Sobriety as luxury
 
@@ -511,7 +511,7 @@ Luxury is not abundance. It is confidence in a few well-chosen elements. A reduc
 
 La marque a tout à apprendre du cinéma. Pas des effets : de la lumière. Pas des stories : du cadre. Pas du volume : du rythme.
 
-## Le cadre avant l'effet
+## Le cadre avant l’effet
 
 Un cadre juste vaut mieux que mille effets. Chez PHIKRA, on commence par le cadre : où place-t-on le sujet, où place-t-on le vide. Le reste suit.
 
@@ -528,7 +528,7 @@ A just frame is worth a thousand effects. At PHIKRA, we start with the frame: wh
 
 ## Rhythm holds the film
 
-A film doesn't hold by its images but by its rhythm. Cuts, silences, breaths. A brand that doesn't breathe exhausts its audience.`,
+A film doesn’t hold by its images but by its rhythm. Cuts, silences, breaths. A brand that doesn’t breathe exhausts its audience.`,
     },
   },
   {
@@ -548,11 +548,11 @@ A film doesn't hold by its images but by its rhythm. Cuts, silences, breaths. A 
     content: {
       fr: `## Performance web & luxe
 
-Un site lent n'est jamais luxueux. La performance est la première forme de respect que l'on offre à un visiteur. Tout le reste — typographie, animations, transitions — ne tient que si la base est rapide.
+Un site lent n’est jamais luxueux. La performance est la première forme de respect que l’on offre à un visiteur. Tout le reste — typographie, animations, transitions — ne tient que si la base est rapide.
 
 ## Sobriété technique
 
-Chez PHIKRA, on ne charge pas ce qui n'est pas nécessaire. On mesure, on optimise, on coupe. La sobriété technique est aussi une forme de design.
+Chez PHIKRA, on ne charge pas ce qui n’est pas nécessaire. On mesure, on optimise, on coupe. La sobriété technique est aussi une forme de design.
 
 ## Le détail est la marque
 
@@ -563,7 +563,7 @@ A slow site is never luxurious. Performance is the first form of respect you off
 
 ## Technical sobriety
 
-At PHIKRA, we don't load what isn't necessary. We measure, we optimize, we cut. Technical sobriety is also a form of design.
+At PHIKRA, we don’t load what isn’t necessary. We measure, we optimize, we cut. Technical sobriety is also a form of design.
 
 ## Detail is the brand
 
@@ -588,7 +588,7 @@ export const methodSteps: { number: string; title: Localized; text: Localized }[
     number: "02",
     title: { fr: "Concevoir", en: "Design" },
     text: {
-      fr: "Concept, identité, plateforme. On sculpte l'objet mental.",
+      fr: "Concept, identité, plateforme. On sculpte l’objet mental.",
       en: "Concept, identity, platform. We sculpt the mental object.",
     },
   },
@@ -596,7 +596,7 @@ export const methodSteps: { number: string; title: Localized; text: Localized }[
     number: "03",
     title: { fr: "Produire", en: "Produce" },
     text: {
-      fr: "Image, film, code. On exécute sans perdre l'intention.",
+      fr: "Image, film, code. On exécute sans perdre l’intention.",
       en: "Image, film, code. We execute without losing intent.",
     },
   },
@@ -616,17 +616,17 @@ export const methodSteps: { number: string; title: Localized; text: Localized }[
 ---------------------------------------------------------------------------- */
 export const ui = {
   nav: {
-    cta: { fr: "Parlons de votre projet", en: "Let's talk about your project" },
+    cta: { fr: "Parlons de votre projet", en: "Let’s talk about your project" },
   },
   hero: {
     eyebrow: { fr: "Creative Intelligence Studio", en: "Creative Intelligence Studio" },
     title1: { fr: "Des idées qui font", en: "Ideas that make" },
-    titleAccent: { fr: "LA DIFFÉRENCE.", en: "THE DIFFERENCE." },
+    titleAccent: { fr: "La différence.", en: "The difference." },
     paragraph: {
       fr: "Studio de création à Casablanca. Stratégie, branding, image et digital. Des marques qui se tiennent.",
       en: "A creative studio in Casablanca. Strategy, branding, image and digital. Brands that hold.",
     },
-    cta1: { fr: "Parlons de votre projet", en: "Let's talk about your project" },
+    cta1: { fr: "Parlons de votre projet", en: "Let’s talk about your project" },
     cta2: { fr: "Voir les travaux", en: "See the work" },
     scroll: { fr: "Défiler", en: "Scroll" },
   },
@@ -666,18 +666,18 @@ export const ui = {
       fr: "Premier rendez-vous sans engagement.",
       en: "First meeting, no commitment.",
     },
-    button: { fr: "Parlons de votre projet", en: "Let's talk about your project" },
+    button: { fr: "Parlons de votre projet", en: "Let’s talk about your project" },
   },
   agency: {
     label: { fr: "Agence", en: "Agency" },
-    coverTitle: { fr: "WE THINK. YOU LEAD.", en: "WE THINK. YOU LEAD." },
+    coverTitle: { fr: "We think. You lead.", en: "We think. You lead." },
     coverSub: {
       fr: "PHIKRA fait la pensée. Le client possède le moment.",
       en: "PHIKRA does the thinking. The client owns the moment.",
     },
     manifestoLabel: { fr: "Manifeste", en: "Manifesto" },
     manifesto: {
-      fr: "On croit aux marques qui se tiennent, pas à celles qui crient. Au détail, à la sobriété, à la patience. La pensée précède la création ; sans elle, ce n'est que du décor. On construit des marques comme des objets : une intention, un matériau, un soin.",
+      fr: "On croit aux marques qui se tiennent, pas à celles qui crient. Au détail, à la sobriété, à la patience. La pensée précède la création ; sans elle, ce n’est que du décor. On construit des marques comme des objets : une intention, un matériau, un soin.",
       en: "We believe in brands that hold, not in brands that shout. In detail, sobriety, patience. Thought precedes creation; without it, there is only decoration. We build brands like objects: an intent, a material, a care.",
     },
   },
@@ -719,7 +719,7 @@ export const ui = {
     label: { fr: "Notes", en: "Notes" },
     title: { fr: "Penser, écrit.", en: "Thinking, written." },
     subtitle: {
-      fr: "Des notes sur la marque, l'image et le métier.",
+      fr: "Des notes sur la marque, l’image et le métier.",
       en: "Notes on brand, image, and the craft.",
     },
     featured: { fr: "À la une", en: "Featured" },
@@ -735,10 +735,10 @@ export const ui = {
   },
   contact: {
     label: { fr: "Contact", en: "Contact" },
-    title: { fr: "Parlons de votre projet.", en: "Let's talk about your project." },
+    title: { fr: "Parlons de votre projet.", en: "Let’s talk about your project." },
     subtitle: {
       fr: "Quelques informations, et on revient vers vous sous 48h.",
-      en: "A few details, and we'll get back to you within 48h.",
+      en: "A few details, and we’ll get back to you within 48h.",
     },
     aside: { fr: "Coordonnées", en: "Details" },
     email: { fr: "Écrire à", en: "Email" },
@@ -759,7 +759,7 @@ export const ui = {
     email: { fr: "E-mail", en: "Email" },
     emailPh: { fr: "vous@exemple.com", en: "you@example.com" },
     phone: { fr: "Téléphone (optionnel)", en: "Phone (optional)" },
-    phonePh: { fr: "+212 ...", en: "+212 ..." },
+    phonePh: { fr: "+212 6 12 34 56 78", en: "+212 6 12 34 56 78" },
     serviceType: { fr: "Type de prestation", en: "Service type" },
     serviceTypePh: { fr: "Choisir une prestation", en: "Choose a service" },
     budget: { fr: "Budget (optionnel)", en: "Budget (optional)" },
@@ -768,21 +768,21 @@ export const ui = {
     deadlinePh: { fr: "Choisir un délai", en: "Choose a deadline" },
     message: { fr: "Votre projet", en: "Your project" },
     messagePh: {
-      fr: "Refonte d'identité, lancement de site, campagne…",
+      fr: "Refonte d’identité, lancement de site, campagne…",
       en: "Rebrand, website launch, campaign…",
     },
     consent: {
-      fr: "J'accepte que PHIKRA traite mes données pour répondre à ma demande.",
+      fr: "J’accepte que PHIKRA traite mes données pour répondre à ma demande.",
       en: "I agree that PHIKRA processes my data to answer my request.",
     },
     submit: { fr: "Envoyer la demande", en: "Send request" },
-    sending: { fr: "Envoi...", en: "Sending..." },
+    sending: { fr: "Envoi…", en: "Sending…" },
     success: {
       fr: "Demande reçue. On revient vers vous sous 48h.",
-      en: "Request received. We'll get back to you within 48h.",
+      en: "Request received. We’ll get back to you within 48h.",
     },
     error: {
-      fr: "L'envoi a échoué. Réessayez ou écrivez-nous directement.",
+      fr: "L’envoi a échoué. Réessayez ou écrivez-nous directement.",
       en: "The message did not send. Try again or write to us directly.",
     },
     website: { fr: "Site web", en: "Website" },
@@ -810,9 +810,9 @@ export const ui = {
     ],
   },
   footer: {
-    signature1: { fr: "WE THINK.", en: "WE THINK." },
-    signature2: { fr: "YOU LEAD.", en: "YOU LEAD." },
-    cta: { fr: "Parlons de votre projet", en: "Let's talk about your project" },
+    signature1: { fr: "We think.", en: "We think." },
+    signature2: { fr: "You lead.", en: "You lead." },
+    cta: { fr: "Parlons de votre projet", en: "Let’s talk about your project" },
     about: { fr: "À propos", en: "About" },
     aboutText: {
       fr: "PHIKRA — Creative Intelligence Studio. Stratégie, branding, image, digital.",
@@ -833,7 +833,7 @@ export const ui = {
     loading: { fr: "Chargement", en: "Loading" },
     close: { fr: "Fermer", en: "Close" },
     menu: { fr: "Menu", en: "Menu" },
-    back: { fr: "Retour à l'accueil", en: "Back to home" },
+    back: { fr: "Retour à l’accueil", en: "Back to home" },
     next: { fr: "Suivant", en: "Next" },
     previous: { fr: "Précédent", en: "Previous" },
   },
@@ -854,17 +854,17 @@ export const ui = {
       },
       host: { fr: "Hébergement", en: "Hosting" },
       hostBody: {
-        fr: "Le site est hébergé par [À configurer — nom de l'hébergeur, adresse].",
+        fr: "Le site est hébergé par [À configurer — nom de l’hébergeur, adresse].",
         en: "The site is hosted by [To be configured — host name, address].",
       },
       ip: { fr: "Propriété intellectuelle", en: "Intellectual property" },
       ipBody: {
-        fr: "L'ensemble des contenus présents sur ce site (textes, images, vidéos, logos) est la propriété de PHIKRA ou de ses partenaires. Toute reproduction sans autorisation est interdite.",
+        fr: "L’ensemble des contenus présents sur ce site (textes, images, vidéos, logos) est la propriété de PHIKRA ou de ses partenaires. Toute reproduction sans autorisation est interdite.",
         en: "All content on this site (texts, images, videos, logos) is the property of PHIKRA or its partners. Any reproduction without authorization is prohibited.",
       },
       data: { fr: "Données personnelles", en: "Personal data" },
       dataBody: {
-        fr: "Les données collectées via le formulaire de contact sont utilisées uniquement pour répondre à votre demande. Elles ne sont pas cédées à des tiers. Vous pouvez exercer vos droits d'accès, de rectification et de suppression à l'adresse hello@phikra.studio.",
+        fr: "Les données collectées via le formulaire de contact sont utilisées uniquement pour répondre à votre demande. Elles ne sont pas cédées à des tiers. Vous pouvez exercer vos droits d’accès, de rectification et de suppression à l’adresse hello@phikra.studio.",
         en: "Data collected via the contact form is used only to answer your request. It is not transferred to third parties. You can exercise your rights of access, rectification and deletion at hello@phikra.studio.",
       },
       cookies: { fr: "Cookies", en: "Cookies" },

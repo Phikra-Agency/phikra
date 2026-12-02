@@ -7,7 +7,7 @@ import { useRef } from "react";
  * HeroEffects — effets cinématiques vivants sur le hero :
  *  1. Parallaxe 3D au curseur (le contenu se déplace légèrement avec la souris)
  *  2. Particules de poussière flottantes dans le faisceau
- *  3. Étincelle d'idée qui pulse près du centre
+ *  3. Étincelle d’idée qui pulse près du centre
  */
 export function HeroEffects({ children }: { children?: React.ReactNode }) {
   const reduce = useReducedMotion();
@@ -19,7 +19,7 @@ export function HeroEffects({ children }: { children?: React.ReactNode }) {
     <div ref={ref} className="relative">
       {/* Particules de poussière flottantes dans le faisceau */}
       <DustMotes />
-      {/* Étincelle d'idée pulsante */}
+      {/* Étincelle d’idée pulsante */}
       <IdeaSpark />
       {children}
     </div>
@@ -75,7 +75,7 @@ function DustMotes() {
   );
 }
 
-/** Étincelle d'idée qui pulse près du centre toutes les ~6s. */
+/** Étincelle d’idée qui pulse près du centre toutes les ~6s. */
 function IdeaSpark() {
   return (
     <div className="pointer-events-none absolute inset-0 z-[7]" aria-hidden>

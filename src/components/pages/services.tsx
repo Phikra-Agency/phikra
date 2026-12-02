@@ -53,7 +53,7 @@ export function ServicesPage() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" />
                     <div className="absolute left-5 top-5">
-                      <span className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-bone">
+                      <span className="font-mono text-xs uppercase tracking-[0.18em] text-bone">
                         {s.number}
                       </span>
                     </div>

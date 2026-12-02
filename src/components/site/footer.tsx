@@ -44,8 +44,8 @@ export function Footer() {
         <Reveal>
           <div className="flex flex-col gap-10 md:gap-14">
             <div>
-              <p className="label-mono mb-6 text-bone font-bold">{t("footer.about")}</p>
-              <h2 className="display text-[15vw] leading-[0.9] md:text-[10vw]">
+              <p className="label-mono mb-6 text-bone font-medium">{t("footer.about")}</p>
+              <h2 className="display text-[15vw] leading-[1] md:text-[10vw]">
                 {t("footer.signature1")}{" "}
                 <span className="text-crimson">{t("footer.signature2")}</span>
               </h2>
@@ -70,7 +70,7 @@ export function Footer() {
 
         {/* Navigation */}
         <div>
-          <p className="label-mono mb-5 text-bone font-bold">{t("footer.navigation")}</p>
+          <p className="label-mono mb-5 text-bone font-medium">{t("footer.navigation")}</p>
           <ul className="space-y-3">
             {navItems.map((item) => (
               <li key={item.key}>
@@ -87,7 +87,7 @@ export function Footer() {
 
         {/* Expertise */}
         <div>
-          <p className="label-mono mb-5 text-bone font-bold">{t("footer.expertise")}</p>
+          <p className="label-mono mb-5 text-bone font-medium">{t("footer.expertise")}</p>
           <ul className="space-y-3">
             {services.map((s) => (
               <li key={s.id}>
@@ -104,7 +104,7 @@ export function Footer() {
 
         {/* Contact */}
         <div>
-          <p className="label-mono mb-5 text-bone font-bold">{t("footer.contact")}</p>
+          <p className="label-mono mb-5 text-bone font-medium">{t("footer.contact")}</p>
           <ul className="space-y-3 text-sm text-bone-muted">
             <li>
               <a
@@ -186,7 +186,7 @@ export function Footer() {
             {t("footer.privacy")}
           </Link>
         </div>
-        <p className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-bone-dim">
+        <p className="font-mono text-xs uppercase tracking-[0.18em] text-bone-dim">
           {t("footer.configNote")}
         </p>
       </div>

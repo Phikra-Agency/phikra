@@ -71,7 +71,7 @@ export function Header() {
                   key={item.key}
                   href={pathFor(item.view)}
                   aria-current={active ? "page" : undefined}
-                  className={`group relative inline-flex min-h-[44px] items-center font-mono text-[0.72rem] uppercase tracking-[0.18em] transition-colors ${
+                  className={`group relative inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-[0.14em] transition-colors ${
                     active ? "text-bone" : "text-bone-muted hover:text-bone"
                   }`}
                 >
@@ -159,7 +159,7 @@ export function Header() {
                       aria-current={active ? "page" : undefined}
                       className="group flex items-baseline gap-4 border-b border-line py-5 text-left"
                     >
-                      <span className="font-mono text-[0.7rem] text-crimson">
+                      <span className="font-mono text-xs text-crimson">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <span
@@ -175,12 +175,12 @@ export function Header() {
               })}
             </nav>
 
-            <div className="container-px flex items-center justify-between border-t border-line py-6">
+            <div className="container-px flex flex-col items-stretch gap-4 border-t border-line py-6 sm:flex-row sm:items-center sm:justify-between">
               <LanguageSwitcher />
               <Link
                 href="/contact"
                 onClick={() => setMenuOpen(false)}
-                className="btn-crimson"
+                className="btn-crimson w-full justify-center sm:w-auto"
               >
                 {t("nav.cta")}
                 <ArrowUpRight className="h-3.5 w-3.5" />

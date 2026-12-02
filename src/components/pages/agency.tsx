@@ -43,7 +43,7 @@ export function AgencyPage() {
         <div className="container-px relative z-10 w-full pb-16 pt-24">
           <SectionLabel number="01/" label={t("agency.label")} />
           <Reveal className="mt-8" immediate>
-            <h1 className="display text-[13vw] leading-[0.9] md:text-[9vw]">
+            <h1 className="display text-[13vw] leading-[1] md:text-[9vw]">
               {t("agency.coverTitle")}
             </h1>
           </Reveal>
@@ -65,7 +65,7 @@ export function AgencyPage() {
             <SectionLabel label={t("agency.manifestoLabel")} />
           </div>
           <Reveal className="md:col-span-8" y={24}>
-            <p className="display max-w-[26ch] text-2xl leading-snug md:text-4xl md:leading-tight">
+            <p className="display max-w-[26ch] text-2xl leading-[1.4] md:text-4xl">
               {t("agency.manifesto")}
             </p>
           </Reveal>

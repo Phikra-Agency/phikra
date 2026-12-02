@@ -6,7 +6,7 @@ import * as THREE from "three";
 
 /**
  * DissolvePoints — nuage de points 3D avec effet de dissolution.
- * Inspiré d'escolhadigital.com : un objet 3D rendu en points/stippling
+ * Inspiré d’escolhadigital.com : un objet 3D rendu en points/stippling
  * qui se désintègre vers le bas (digital sand / pixel dust).
  *
  * Application PHIKRA : sphère cramoisie en points qui se dissout,

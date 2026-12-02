@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion, type Variants } from "framer-motion";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 
 interface RevealProps {
   children: ReactNode;
@@ -12,14 +12,14 @@ interface RevealProps {
   once?: boolean;
   immediate?: boolean;
   id?: string;
-  /** Effet de profondeur 3D à l'entrée (translateZ + scale). */
+  /** Effet de profondeur 3D à l’entrée (translateZ + scale). */
   depth?: boolean;
 }
 
 /**
  * Reveal — fades & slides its children into view on scroll.
  * Honors prefers-reduced-motion (renders children plainly).
- * Option `depth` : ajoute un effet de profondeur 3D (translateZ + scale) à l'entrée.
+ * Option `depth` : ajoute un effet de profondeur 3D (translateZ + scale) à l’entrée.
  */
 export function Reveal({
   children,
@@ -112,30 +112,31 @@ export function RevealWords({
   return (
     <span className={className} style={{ display: "inline-block" }}>
       {words.map((w, i) => (
-        <span
-          key={`${w}-${i}`}
-          style={{
-            display: "inline-block",
-            overflow: "hidden",
-            verticalAlign: "top",
-            marginRight: "0.25em",
-          }}
-        >
-          <motion.span
-            style={{ display: "inline-block" }}
-            initial={{ y: "110%", filter: "blur(8px)" }}
-            {...(immediate
-              ? { animate: { y: 0, filter: "blur(0px)" } }
-              : { whileInView: { y: 0, filter: "blur(0px)" }, viewport: { once: true, margin: "-80px" } })}
-            transition={{
-              duration: 0.9,
-              delay: delay + i * stagger,
-              ease: [0.22, 1, 0.36, 1],
+        <Fragment key={`${w}-${i}`}>
+          <span
+            style={{
+              display: "inline-block",
+              overflow: "hidden",
+              verticalAlign: "top",
             }}
           >
-            {w}
-          </motion.span>
-        </span>
+            <motion.span
+              style={{ display: "inline-block" }}
+              initial={{ y: "110%", filter: "blur(8px)" }}
+              {...(immediate
+                ? { animate: { y: 0, filter: "blur(0px)" } }
+                : { whileInView: { y: 0, filter: "blur(0px)" }, viewport: { once: true, margin: "-80px" } })}
+              transition={{
+                duration: 0.9,
+                delay: delay + i * stagger,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+            >
+              {w}
+            </motion.span>
+          </span>
+          {i < words.length - 1 ? " " : null}
+        </Fragment>
       ))}
     </span>
   );

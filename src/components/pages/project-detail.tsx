@@ -71,7 +71,7 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
           <Reveal immediate>
             <Link
               href="/travaux"
-              className="inline-flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-bone-muted hover:text-crimson"
+              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-bone-muted hover:text-crimson"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               {t("project.back")}
@@ -80,7 +80,7 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
 
           {project.isDemo && (
             <Reveal immediate delay={0.05} className="mt-6">
-              <span className="border border-crimson/60 px-3 py-1 font-mono text-[0.65rem] uppercase tracking-[0.2em] text-crimson">
+              <span className="border border-crimson/60 px-3 py-1 font-mono text-xs uppercase tracking-[0.2em] text-crimson">
                 {t("project.demo")}
               </span>
             </Reveal>
@@ -90,7 +90,7 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
             <p className="label-mono">
               {cat} — {project.year}
             </p>
-            <h1 className="display mt-3 text-4xl leading-[0.95] md:text-7xl">
+            <h1 className="display mt-3 text-4xl leading-[1] md:text-7xl">
               {project.title[lang]}
             </h1>
           </Reveal>

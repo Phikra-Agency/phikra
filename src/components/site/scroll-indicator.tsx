@@ -5,7 +5,7 @@ import { ArrowDown } from "lucide-react";
 
 /**
  * ScrollIndicator — flèche animée qui invite au défilement.
- * À placer en bas d'une section hero ou d'une page longue.
+ * À placer en bas d’une section hero ou d’une page longue.
  */
 export function ScrollIndicator({ label = "Défiler" }: { label?: string }) {
   const reduce = useReducedMotion();

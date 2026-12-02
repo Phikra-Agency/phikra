@@ -85,7 +85,7 @@ export function Cursor() {
         transition={{ duration: 0.22 }}
       >
         {viewMode && (
-          <span className="font-mono text-[0.6rem] font-bold uppercase tracking-wider text-white">
+          <span className="font-mono text-xs font-medium uppercase tracking-wider text-white">
             Voir
           </span>
         )}

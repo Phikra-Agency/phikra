@@ -24,7 +24,7 @@ export const siteConfig = {
     // [À CONFIGURER] — WhatsApp (format international, sans + ni espaces)
     whatsapp: "+212600000000",
     address: {
-      // [À CONFIGURER] — remplacez par l'adresse réelle avant publication
+      // [À CONFIGURER] — remplacez par l’adresse réelle avant publication
       line1: "Casablanca",
       city: "Casablanca",
       country: "Maroc",

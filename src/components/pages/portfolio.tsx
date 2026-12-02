@@ -67,7 +67,7 @@ export function PortfolioPage({
                   key={c.id}
                   type="button"
                   onClick={() => chooseCategory(c.id)}
-                  className={`relative whitespace-nowrap font-mono text-[0.7rem] uppercase tracking-[0.18em] transition-colors ${
+                  className={`relative whitespace-nowrap font-mono text-xs uppercase tracking-[0.18em] transition-colors ${
                     isActive ? "text-bone" : "text-bone-muted hover:text-bone"
                   }`}
                 >
@@ -90,7 +90,7 @@ export function PortfolioPage({
       <section className="section">
         <div className="container-px">
           {/* Demo note — discret, sous le titre */}
-          <p className="mb-10 font-mono text-[0.65rem] uppercase tracking-[0.18em] text-bone-dim">
+          <p className="mb-10 font-mono text-xs uppercase tracking-[0.18em] text-bone-dim">
             {t("portfolio.demoNote")} — {filtered.length}{" "}
             {lang === "fr"
               ? `projet${filtered.length > 1 ? "s" : ""}`
@@ -136,7 +136,7 @@ export function PortfolioPage({
                             {cat} — {p.year}
                           </span>
                           {p.isDemo && (
-                            <span className="border border-line px-2 py-0.5 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-bone-dim">
+                            <span className="border border-line px-2 py-0.5 font-mono text-xs uppercase tracking-[0.18em] text-bone-dim">
                               démo
                             </span>
                           )}
@@ -150,7 +150,7 @@ export function PortfolioPage({
                           <p className="mt-2 line-clamp-2 text-sm text-bone-muted">
                             {p.excerpt[lang]}
                           </p>
-                          <div className="mt-3 flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-bone-muted group-hover:text-bone">
+                          <div className="mt-3 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-bone-muted group-hover:text-bone">
                             {t("work.view")}
                             <ArrowUpRight className="h-3.5 w-3.5" />
                           </div>

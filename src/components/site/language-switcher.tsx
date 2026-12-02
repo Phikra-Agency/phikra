@@ -48,7 +48,7 @@ export function LanguageSwitcher() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label="Changer de langue / Change language"
-        className="group inline-flex min-h-[44px] items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-bone-muted transition-colors hover:text-bone"
+        className="group inline-flex min-h-[44px] items-center gap-1.5 font-mono text-xs uppercase tracking-[0.18em] text-bone-muted transition-colors hover:text-bone"
       >
         <Globe className="h-3.5 w-3.5 text-crimson" />
         <span className={lang === "fr" ? "text-bone" : "text-bone-dim"}>FR</span>
@@ -89,7 +89,7 @@ export function LanguageSwitcher() {
                       langs.length;
                     optionRefs.current[next]?.focus();
                   }}
-                  className={`flex w-full items-center justify-between gap-3 px-3 py-2 text-left font-mono text-[0.7rem] uppercase tracking-[0.18em] transition-colors ${
+                  className={`flex w-full items-center justify-between gap-3 px-3 py-2 text-left font-mono text-xs uppercase tracking-[0.18em] transition-colors ${
                     lang === l.code
                       ? "text-crimson"
                       : "text-bone-muted hover:text-bone"

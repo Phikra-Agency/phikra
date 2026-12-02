@@ -5,7 +5,7 @@ import { motion, useMotionValue, useSpring, useTransform, useReducedMotion, useM
 
 /**
  * Tilt3D — wrapper qui applique un effet de perspective 3D au survol.
- * L'élément pivote légèrement selon la position du curseur (tilt card).
+ * L’élément pivote légèrement selon la position du curseur (tilt card).
  *
  * Props :
  *  - children
