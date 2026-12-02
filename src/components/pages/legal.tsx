@@ -57,7 +57,7 @@ export function LegalPage({ type }: LegalPageProps) {
           </Reveal>
 
           <Reveal immediate delay={0.1} className="mt-6">
-            <h1 className="display text-4xl md:text-6xl lg:text-7xl">{title}</h1>
+            <h1 className="display text-3xl md:text-4xl lg:text-5xl">{title}</h1>
           </Reveal>
 
           <Reveal immediate delay={0.15} className="mt-4">

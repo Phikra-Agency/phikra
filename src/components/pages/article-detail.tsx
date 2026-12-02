@@ -29,7 +29,7 @@ function renderContent(md: string) {
       return (
         <h2
           key={i}
-          className="display mt-12 text-2xl first:mt-0 md:text-3xl"
+          className="display mt-12 text-xl first:mt-0 md:text-2xl"
         >
           {trimmed.replace(/^##\s+/, "")}
         </h2>
@@ -75,7 +75,7 @@ export function ArticleDetailPage({ slug }: { slug: string }) {
           </Reveal>
 
           <Reveal immediate delay={0.1} className="mt-4">
-            <h1 className="display max-w-[18ch] text-4xl leading-[1] md:text-6xl">
+            <h1 className="display max-w-[18ch] text-3xl md:text-4xl lg:text-5xl">
               {article.title[lang]}
             </h1>
           </Reveal>

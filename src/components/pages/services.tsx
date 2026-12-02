@@ -20,7 +20,7 @@ export function ServicesPage() {
         <div className="container-px">
           <SectionLabel number="—" label={t("services.label")} />
           <Reveal className="mt-6">
-            <h1 className="display max-w-[14ch] text-4xl md:text-6xl lg:text-7xl">
+            <h1 className="display max-w-[14ch] text-3xl md:text-4xl lg:text-5xl">
               {t("services.title")}
             </h1>
           </Reveal>
@@ -58,7 +58,7 @@ export function ServicesPage() {
                       </span>
                     </div>
                     <div className="absolute inset-x-0 bottom-0 p-5">
-                      <p className="display text-2xl md:text-3xl">{s.title[lang]}</p>
+                      <p className="display text-xl md:text-2xl">{s.title[lang]}</p>
                     </div>
                   </div>
                 </Reveal>
@@ -66,7 +66,7 @@ export function ServicesPage() {
                 {/* Text */}
                 <div className="lg:col-span-7">
                   <Reveal y={20}>
-                    <h2 className="display text-3xl md:text-5xl">
+                    <h2 className="display text-2xl md:text-3xl lg:text-4xl">
                       {s.title[lang]}
                     </h2>
                     <p className="mt-3 text-lg text-bone-muted">{s.tagline[lang]}</p>
@@ -113,7 +113,7 @@ export function ServicesPage() {
           <Reveal>
             <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
               <div>
-                <h2 className="display max-w-[14ch] text-3xl md:text-5xl">
+                <h2 className="display max-w-[14ch] text-2xl md:text-3xl lg:text-4xl">
                   {t("cta.title")}
                 </h2>
                 <p className="mt-4 max-w-md text-bone-muted">{t("cta.subtitle")}</p>

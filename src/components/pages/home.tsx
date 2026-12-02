@@ -85,7 +85,7 @@ export function HomePage() {
             <span className="label-mono">{t("hero.eyebrow")}</span>
           </motion.div>
 
-          <h1 className="display max-w-[15ch] text-[10.8vw] leading-[1] md:text-[8.5vw]">
+          <h1 className="display max-w-[15ch] text-[2.15rem] min-[360px]:text-[2.5rem] md:text-5xl lg:text-6xl xl:text-7xl">
             <RevealWords text={t("hero.title1")} immediate delay={0.4} />
             <br />
             <span className="text-bone">
@@ -146,7 +146,7 @@ export function HomePage() {
             { num: "48h", label: "Réponse devis" },
           ].map((item, i) => (
             <Reveal key={i} delay={i * 0.08} className="text-center md:text-left">
-              <p className="display text-2xl text-bone md:text-4xl">{item.num}</p>
+              <p className="display text-xl text-bone md:text-2xl lg:text-3xl">{item.num}</p>
               <p className="label-mono mt-1 text-bone-dim">{item.label}</p>
             </Reveal>
           ))}
@@ -159,7 +159,7 @@ export function HomePage() {
           <SectionLabel number="01/" label={t("intro.label")} />
           <div className="mt-10 grid gap-10 md:grid-cols-12">
             <Reveal className="md:col-span-8" y={20} depth>
-              <h2 className="display max-w-[18ch] text-3xl md:text-5xl lg:text-6xl">
+              <h2 className="display max-w-[18ch] text-2xl md:text-3xl lg:text-4xl">
                 {t("intro.title")}
               </h2>
             </Reveal>
@@ -175,7 +175,7 @@ export function HomePage() {
         <div className="container-px">
           <SectionLabel number="02/" label={t("expertise.label")} />
           <Reveal className="mt-8">
-            <h2 className="display max-w-[14ch] text-3xl md:text-5xl lg:text-6xl">
+            <h2 className="display max-w-[14ch] text-2xl md:text-3xl lg:text-4xl">
               {t("expertise.title")}
             </h2>
           </Reveal>
@@ -189,7 +189,7 @@ export function HomePage() {
                 >
                   {/* Numéro géant en arrière-plan */}
                   <span
-                    className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 select-none font-display text-[5rem] font-extrabold leading-none text-crimson opacity-0 transition-opacity duration-500 group-hover:opacity-[0.06] md:text-[7rem]"
+                    className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 select-none font-display text-[3rem] font-extrabold leading-none text-crimson opacity-0 transition-opacity duration-500 group-hover:opacity-[0.06] md:text-[4rem]"
                     aria-hidden
                   >
                     {s.number}
@@ -197,7 +197,7 @@ export function HomePage() {
                   <span className="relative col-span-2 font-mono text-xs uppercase tracking-[0.18em] text-crimson md:col-span-1">
                     {s.number}
                   </span>
-                  <span className="relative col-span-7 display text-2xl transition-colors group-hover:text-crimson md:col-span-4 md:text-4xl">
+                  <span className="relative col-span-7 display text-xl transition-colors group-hover:text-crimson md:col-span-4 md:text-2xl lg:text-3xl">
                     {s.title[lang]}
                   </span>
                   <span className="relative col-span-12 hidden text-bone-muted md:col-span-6 md:block">
@@ -220,7 +220,7 @@ export function HomePage() {
             <div>
               <SectionLabel number="03/" label={t("work.label")} />
               <Reveal className="mt-6" depth>
-                <h2 className="display text-3xl md:text-5xl lg:text-6xl">
+                <h2 className="display text-2xl md:text-3xl lg:text-4xl">
                   {t("work.title")}
                 </h2>
               </Reveal>
@@ -277,7 +277,7 @@ export function HomePage() {
         <div className="container-px">
           <SectionLabel number="04/" label={t("method.label")} />
           <Reveal className="mt-8" depth>
-            <h2 className="display max-w-[18ch] text-3xl md:text-5xl lg:text-6xl">
+            <h2 className="display max-w-[18ch] text-2xl md:text-3xl lg:text-4xl">
               {t("method.title")}
             </h2>
           </Reveal>
@@ -288,7 +288,7 @@ export function HomePage() {
                 <li className="group relative h-full overflow-hidden border border-line bg-ink p-6">
                   {/* Numéro géant en arrière-plan */}
                   <span
-                    className="pointer-events-none absolute -right-2 -top-6 select-none font-display text-[7rem] font-extrabold leading-none text-bone opacity-[0.04] transition-opacity duration-500 group-hover:opacity-[0.08]"
+                    className="pointer-events-none absolute -right-2 -top-6 select-none font-display text-[4rem] font-extrabold leading-none text-bone opacity-[0.04] transition-opacity duration-500 group-hover:opacity-[0.08]"
                     aria-hidden
                   >
                     {step.number}
@@ -316,7 +316,7 @@ export function HomePage() {
               <SectionLabel number="06/" label="FAQ" />
             </Reveal>
             <Reveal delay={0.1}>
-              <h2 className="display mt-6 text-2xl md:text-4xl">
+              <h2 className="display mt-6 text-xl md:text-2xl lg:text-3xl">
                 {lang === "fr" ? "Questions fréquentes." : "Frequent questions."}
               </h2>
             </Reveal>
@@ -352,7 +352,7 @@ export function HomePage() {
               {/* Nuage de points 3D avec dissolution (effet escolhadigital) */}
               <DissolvePoints variant="signature" />
               <div className="relative z-10">
-                <h2 className="display mx-auto max-w-[14ch] text-3xl md:text-6xl">
+                <h2 className="display mx-auto max-w-[14ch] text-2xl md:text-3xl lg:text-4xl">
                   {t("cta.title")}
                 </h2>
                 <p className="mx-auto mt-6 max-w-md text-bone-muted">
@@ -419,7 +419,7 @@ function LogoBuildSection() {
         </Reveal>
         <Reveal delay={0.1}>
           <h2
-            className="display mt-5 max-w-[12ch] text-2xl md:text-4xl lg:text-5xl"
+            className="display mt-5 max-w-[12ch] text-xl md:text-2xl lg:text-3xl"
             style={{ textShadow: "0 2px 30px rgba(0,0,0,0.9)" }}
           >
             Une idée prend forme.

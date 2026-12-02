@@ -45,7 +45,7 @@ export function Footer() {
           <div className="flex flex-col gap-10 md:gap-14">
             <div>
               <p className="label-mono mb-6 text-bone font-medium">{t("footer.about")}</p>
-              <h2 className="display text-[15vw] leading-[1] md:text-[10vw]">
+              <h2 className="display text-4xl md:text-5xl lg:text-6xl">
                 {t("footer.signature1")}{" "}
                 <span className="text-crimson">{t("footer.signature2")}</span>
               </h2>

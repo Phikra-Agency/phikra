@@ -90,7 +90,7 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
             <p className="label-mono">
               {cat} — {project.year}
             </p>
-            <h1 className="display mt-3 text-4xl leading-[1] md:text-7xl">
+            <h1 className="display mt-3 text-3xl md:text-4xl lg:text-5xl">
               {project.title[lang]}
             </h1>
           </Reveal>
@@ -213,7 +213,7 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
           <Reveal>
             <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
               <div>
-                <h2 className="display max-w-[14ch] text-3xl md:text-5xl">
+                <h2 className="display max-w-[14ch] text-2xl md:text-3xl lg:text-4xl">
                   {t("cta.title")}
                 </h2>
               </div>

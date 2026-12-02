@@ -34,7 +34,7 @@ export function NewsPage() {
         <div className="container-px">
           <SectionLabel number="—" label={t("news.label")} />
           <Reveal className="mt-6">
-            <h1 className="display text-4xl md:text-6xl lg:text-7xl">
+            <h1 className="display text-3xl md:text-4xl lg:text-5xl">
               {t("news.title")}
             </h1>
           </Reveal>
@@ -65,7 +65,7 @@ export function NewsPage() {
                   <p className="label-mono">
                     {t("news.featured")} — {featured.category[lang]}
                   </p>
-                  <h2 className="display mt-4 text-2xl md:text-4xl">
+                  <h2 className="display mt-4 text-2xl md:text-3xl">
                     {featured.title[lang]}
                   </h2>
                   <p className="mt-4 text-bone-muted">{featured.excerpt[lang]}</p>
@@ -97,7 +97,7 @@ export function NewsPage() {
                       {formatDate(a.date, lang)} — {a.readTime} {t("article.readTime")}
                     </p>
                   </span>
-                  <span className="col-span-9 display text-xl transition-colors group-hover:text-crimson md:col-span-7 md:text-3xl">
+                  <span className="col-span-9 display text-lg transition-colors group-hover:text-crimson md:col-span-7 md:text-2xl">
                     {a.title[lang]}
                   </span>
                   <span className="col-span-3 flex items-center justify-end gap-2 font-mono text-xs uppercase tracking-[0.18em] text-bone-muted group-hover:text-crimson md:col-span-2">

@@ -163,7 +163,7 @@ export function Header() {
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <span
-                        className={`display text-3xl transition-colors md:text-5xl ${
+                        className={`display text-2xl transition-colors md:text-3xl lg:text-4xl ${
                           active ? "text-crimson" : "text-bone group-hover:text-crimson"
                         }`}
                       >

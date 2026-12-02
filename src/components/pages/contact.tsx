@@ -100,7 +100,7 @@ export function ContactPage({
         <div className="container-px">
           <SectionLabel number="—" label={t("contact.label")} />
           <Reveal className="mt-6">
-            <h1 className="display text-4xl md:text-6xl lg:text-7xl">
+            <h1 className="display text-3xl md:text-4xl lg:text-5xl">
               {t("contact.title")}
             </h1>
           </Reveal>
