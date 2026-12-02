@@ -7,9 +7,24 @@ Site vitrine du studio PHIKRA. Next.js 16 (App Router), React 19, Tailwind CSS 4
 - Next.js 16 / React 19 / TypeScript
 - Tailwind CSS 4 (tokens dans `src/app/globals.css`)
 - Framer Motion, Lenis, three.js
-- Fluid Functionalism scroll area (Radix) for the document and horizontal filter scrollbars
+- Scroll area Fluid Functionalism (Radix) pour le document et la barre de filtres
 - Prisma + SQLite
 - Déploiement Docker (Coolify)
+
+## Couleurs
+
+Le logo (`public/logo.svg`) est la source de la palette. Les rôles sont définis une seule fois dans `src/app/globals.css` :
+
+| Rôle | Valeur | Usage |
+| --- | --- | --- |
+| Graphite | `#0a0a0c` | fonds |
+| Bone | `#e8ddd8` | texte principal, filets et champs |
+| Crimson | `#e50740` | aplats, bordures, logo, focus |
+| Crimson texte | `#ff3d5a` | petit texte sur graphite (5,7:1) |
+| Vin profond | `#691224` | dégradés et halo |
+| Succès | `#22c55e` | uniquement l'état valide du formulaire |
+
+Utiliser `text-bone`, `text-bone-muted`, `text-bone-dim`, `text-crimson-text` pour le texte, et `bg-crimson` / `border-crimson` pour les aplats et bordures. Éviter les hexadécimaux dans les composants. Les erreurs de formulaire associent le crimson à une icône et à un message : la couleur ne porte jamais le sens seule.
 
 ## Prérequis
 

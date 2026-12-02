@@ -31,7 +31,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <div className="relative flex min-h-screen flex-col">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-crimson focus:px-4 focus:py-2 focus:text-white focus:font-mono focus:text-xs focus:uppercase focus:tracking-wider"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-crimson focus:px-4 focus:py-2 focus:text-on-accent focus:font-mono focus:text-xs focus:uppercase focus:tracking-wider"
         >
           Aller au contenu
         </a>

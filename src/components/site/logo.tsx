@@ -33,7 +33,7 @@ export function Logo({ onClick, size = "md", className = "" }: LogoProps) {
       href="/"
       onClick={onClick}
       aria-label="PHIKRA — Accueil"
-      className={`group inline-flex items-center transition-[filter] duration-300 hover:drop-shadow-[0_0_12px_rgba(255,0,51,0.4)] ${className}`}
+      className={`group inline-flex items-center transition-[filter] duration-300 hover:drop-shadow-[0_0_12px_rgba(229,7,64,0.4)] ${className}`}
     >
       <svg
         viewBox="0 0 202.17 105.67"

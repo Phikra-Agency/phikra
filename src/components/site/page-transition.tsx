@@ -30,7 +30,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
       <motion.div
         key={`wipe-${pathname}`}
         className="pointer-events-none fixed inset-0 z-[80]"
-        style={{ background: "var(--crimson)" }}
+        style={{ background: "linear-gradient(135deg, var(--crimson) 0%, var(--crimson-deep) 100%)" }}
         initial={{ scaleX: 0, transformOrigin: "left" }}
         animate={{
           scaleX: [0, 1, 1, 0],

@@ -29,7 +29,7 @@ export function BackToTop() {
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.8 }}
           transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed bottom-6 right-6 z-[45] flex h-11 w-11 items-center justify-center border border-crimson bg-ink/80 text-crimson backdrop-blur-md transition-colors hover:bg-crimson hover:text-white"
+          className="fixed bottom-6 right-6 z-[45] flex h-11 w-11 items-center justify-center border border-crimson bg-ink/80 text-crimson-text backdrop-blur-md transition-colors hover:bg-crimson hover:text-on-accent"
         >
           <ArrowUp className="h-4 w-4" />
         </motion.button>

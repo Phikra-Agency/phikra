@@ -15,7 +15,7 @@ export function SectionLabel({ number, label, className = "" }: SectionLabelProp
   return (
     <div className={`flex items-center gap-4 ${className}`}>
       {number && (
-        <span className="font-mono text-xs uppercase tracking-[0.18em] text-crimson">
+        <span className="font-mono text-xs uppercase tracking-[0.18em] text-crimson-text">
           {number}
         </span>
       )}

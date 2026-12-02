@@ -47,7 +47,7 @@ export function Footer() {
               <p className="label-mono mb-6 text-bone font-medium">{t("footer.about")}</p>
               <h2 className="display text-4xl md:text-5xl lg:text-6xl">
                 {t("footer.signature1")}{" "}
-                <span className="text-crimson">{t("footer.signature2")}</span>
+                <span className="text-crimson-text">{t("footer.signature2")}</span>
               </h2>
             </div>
             <div className="flex flex-col items-start gap-6 md:flex-row md:items-end md:justify-end">
@@ -136,7 +136,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="flex h-11 w-11 items-center justify-center border border-line transition-colors hover:border-crimson hover:text-crimson"
+                  className="flex h-11 w-11 items-center justify-center border border-line transition-colors hover:border-crimson hover:text-crimson-text"
                 >
                   <s.icon className="h-[18px] w-[18px]" />
                 </a>

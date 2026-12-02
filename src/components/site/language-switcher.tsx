@@ -50,7 +50,7 @@ export function LanguageSwitcher() {
         aria-label="Changer de langue / Change language"
         className="group inline-flex min-h-[44px] items-center gap-1.5 font-mono text-xs uppercase tracking-[0.18em] text-bone-muted transition-colors hover:text-bone"
       >
-        <Globe className="h-3.5 w-3.5 text-crimson" />
+        <Globe className="h-3.5 w-3.5 text-crimson-text" />
         <span className={lang === "fr" ? "text-bone" : "text-bone-dim"}>FR</span>
         <span className="text-bone-dim">/</span>
         <span className={lang === "en" ? "text-bone" : "text-bone-dim"}>EN</span>
@@ -91,12 +91,12 @@ export function LanguageSwitcher() {
                   }}
                   className={`flex w-full items-center justify-between gap-3 px-3 py-2 text-left font-mono text-xs uppercase tracking-[0.18em] transition-colors ${
                     lang === l.code
-                      ? "text-crimson"
+                      ? "text-crimson-text"
                       : "text-bone-muted hover:text-bone"
                   }`}
                 >
                   <span>{l.label}</span>
-                  {lang === l.code && <Check className="h-3.5 w-3.5 text-crimson" aria-hidden />}
+                  {lang === l.code && <Check className="h-3.5 w-3.5 text-crimson-text" aria-hidden />}
                 </button>
               </li>
             ))}

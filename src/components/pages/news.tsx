@@ -69,7 +69,7 @@ export function NewsPage() {
                     {featured.title[lang]}
                   </h2>
                   <p className="mt-4 text-bone-muted">{featured.excerpt[lang]}</p>
-                  <div className="mt-6 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.18em] text-crimson">
+                  <div className="mt-6 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.18em] text-crimson-text">
                     {formatDate(featured.date, lang)} — {featured.readTime} {t("article.readTime")}
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </div>
@@ -97,10 +97,10 @@ export function NewsPage() {
                       {formatDate(a.date, lang)} — {a.readTime} {t("article.readTime")}
                     </p>
                   </span>
-                  <span className="col-span-9 display text-lg transition-colors group-hover:text-crimson md:col-span-7 md:text-2xl">
+                  <span className="col-span-9 display text-lg transition-colors group-hover:text-crimson-text md:col-span-7 md:text-2xl">
                     {a.title[lang]}
                   </span>
-                  <span className="col-span-3 flex items-center justify-end gap-2 font-mono text-xs uppercase tracking-[0.18em] text-bone-muted group-hover:text-crimson md:col-span-2">
+                  <span className="col-span-3 flex items-center justify-end gap-2 font-mono text-xs uppercase tracking-[0.18em] text-bone-muted group-hover:text-crimson-text md:col-span-2">
                     {t("news.read")}
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </span>
@@ -116,7 +116,7 @@ export function NewsPage() {
         <div className="container-px">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-bone-muted hover:text-crimson"
+            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-bone-muted hover:text-crimson-text"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             {t("common.back")}

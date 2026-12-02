@@ -159,12 +159,12 @@ export function Header() {
                       aria-current={active ? "page" : undefined}
                       className="group flex items-baseline gap-4 border-b border-line py-5 text-left"
                     >
-                      <span className="font-mono text-xs text-crimson">
+                      <span className="font-mono text-xs text-crimson-text">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <span
                         className={`display text-2xl transition-colors md:text-3xl lg:text-4xl ${
-                          active ? "text-crimson" : "text-bone group-hover:text-crimson"
+                          active ? "text-crimson-text" : "text-bone group-hover:text-crimson-text"
                         }`}
                       >
                         {item.label[lang]}

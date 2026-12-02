@@ -162,7 +162,7 @@ export default function RootLayout({
         <div
           aria-hidden
           className="pointer-events-none fixed inset-0 z-[90]"
-          style={{ border: "1px solid rgba(229,13,74,0.25)", boxShadow: "inset 0 0 60px rgba(0,0,0,0.4)" }}
+          style={{ border: "1px solid color-mix(in srgb, var(--crimson) 25%, transparent)", boxShadow: "inset 0 0 60px rgba(0,0,0,0.4)" }}
         />
       </body>
     </html>

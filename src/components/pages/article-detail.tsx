@@ -61,7 +61,7 @@ export function ArticleDetailPage({ slug }: { slug: string }) {
           <Reveal immediate>
             <Link
               href="/notes"
-              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-bone-muted hover:text-crimson"
+              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-bone-muted hover:text-crimson-text"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               {t("article.back")}

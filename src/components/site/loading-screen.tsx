@@ -129,7 +129,7 @@ export function LoadingScreen() {
             )}
             <motion.div
               className="flex items-end justify-center gap-[0.35rem]"
-              style={{ color: "var(--crimson, #e50d4a)", lineHeight: 0 }}
+              style={{ color: "var(--crimson, #e50740)", lineHeight: 0 }}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.2 }}
@@ -172,7 +172,7 @@ export function LoadingScreen() {
             {/* ===== 4. "YOU LEAD." en cramoisi ===== */}
             <div className="mt-2 overflow-hidden">
               <motion.h1
-                className="font-display text-2xl font-extrabold uppercase tracking-tight text-crimson md:text-4xl"
+                className="font-display text-2xl font-extrabold uppercase tracking-tight text-crimson-text md:text-4xl"
                 initial={{ y: "120%" }}
                 animate={{ y: 0 }}
                 transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.95 }}

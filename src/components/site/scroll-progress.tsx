@@ -20,8 +20,8 @@ export function ScrollProgress() {
       style={{
         scaleX,
         background:
-          "linear-gradient(90deg, rgba(255,0,51,0.4) 0%, #ff0033 50%, rgba(255,45,77,0.9) 100%)",
-        boxShadow: "0 0 12px rgba(255,0,51,0.55)",
+          "linear-gradient(90deg, color-mix(in srgb, var(--crimson) 40%, transparent) 0%, var(--crimson) 50%, var(--crimson-bright) 100%)",
+        boxShadow: "0 0 12px rgba(229,7,64,0.55)",
       }}
     />
   );

@@ -16,10 +16,43 @@
   --color-bone-muted: var(--text-muted);
   --color-bone-dim: var(--text-dim);
   --color-crimson: var(--crimson);
+  --color-crimson-text: var(--crimson-text);
   --color-crimson-bright: var(--crimson-bright);
   --color-elevated: var(--bg-elevated);
   --color-line: var(--line);
   --color-field: var(--field);
+
+  /* shadcn surfaces, mapped to the PHIKRA roles above */
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
 
   --font-sans: var(--font-inter);
   --font-display: var(--font-sora);
@@ -39,6 +72,8 @@
   --color-tint-hover: var(--tint-hover);
   --color-tint: var(--tint);
   --color-fluid-accent: var(--fluid-accent);
+  --color-on-accent: var(--on-accent);
+  --color-success: var(--success);
   @keyframes sf-reveal-start {
   from {
     --sf-start: 1;
@@ -74,61 +109,86 @@
 }
 
 :root {
+  /* Brand primitives — sampled from public/logo.svg */
+  --crimson-700: #691224; /* logo gradient end */
+  --crimson-600: #e50740; /* logo crimson */
+  --crimson-500: #ff3d5a; /* text-safe step on graphite */
+  --bone-100: #e8ddd8; /* logo bone */
+  --bone-300: #d6cbc6;
+  --bone-500: #a89d98;
+
+  /* Surfaces — the graphite stage the logo was drawn for */
   --bg: #0a0a0c;
   --bg-2: #0f0f12;
   --bg-elevated: #141418;
-  --crimson: #ff0033;
-  --crimson-bright: #ff2d4d;
-  --text: #f4f4f2;
-  --text-muted: #d4d4dc;
-  --text-dim: #9c9ca6;
-  --line: rgba(255, 255, 255, 0.08);
-  --field: rgba(255, 255, 255, 0.06);
+  --bg-hover: #1a1a1f;
+
+  /* Accent roles */
+  --crimson: var(--crimson-600); /* fills, rules, borders */
+  --crimson-text: var(--crimson-500); /* small text on graphite */
+  --crimson-bright: var(--crimson-500);
+  --crimson-deep: var(--crimson-700); /* logo gradient, glows */
+
+  /* Text roles */
+  --text: var(--bone-100);
+  --text-muted: var(--bone-300);
+  --text-dim: var(--bone-500);
+
+  /* Lines and fields warmed to the logo bone */
+  --line: color-mix(in srgb, var(--text) 8%, transparent);
+  --field: color-mix(in srgb, var(--text) 6%, transparent);
+
+  /* Text on a solid accent fill */
+  --on-accent: #fff;
+
+  /* Form success (distinct from the brand crimson) */
+  --success: #22c55e;
+  --success-soft: color-mix(in srgb, var(--success) 4%, transparent);
 
   --radius: 4px;
 
-  /* shadcn-compatible tokens mapped onto PHIKRA palette */
-  --background: #0a0a0c;
-  --foreground: #f4f4f2;
-  --card: #0f0f12;
-  --card-foreground: #f4f4f2;
-  --popover: #141418;
-  --popover-foreground: #f4f4f2;
-  --primary: #ff0033;
-  --primary-foreground: #f4f4f2;
-  --secondary: #141418;
-  --secondary-foreground: #f4f4f2;
-  --muted: #141418;
-  --muted-foreground: #a8a8b0;
-  --accent: #1a1a1f;
-  --accent-foreground: #f4f4f2;
-  --destructive: #ff0033;
-  --destructive-foreground: #f4f4f2;
-  --border: rgba(255, 255, 255, 0.08);
-  --input: rgba(255, 255, 255, 0.06);
-  --ring: #ff0033;
-  --chart-1: #ff0033;
-  --chart-2: #f4f4f2;
-  --chart-3: #a8a8b0;
-  --chart-4: #6c6c76;
-  --chart-5: #ff2d4d;
-  --sidebar: #0f0f12;
-  --sidebar-foreground: #f4f4f2;
-  --sidebar-primary: #ff0033;
-  --sidebar-primary-foreground: #f4f4f2;
-  --sidebar-accent: #141418;
-  --sidebar-accent-foreground: #f4f4f2;
-  --sidebar-border: rgba(255, 255, 255, 0.08);
-  --sidebar-ring: #ff0033;
-  --hover: rgb(0 0 0 / 0.04);
-  --active: rgb(0 0 0 / 0.07);
-  --selected: #D4D4D4;
-  --destructive-light: #FEF2F2;
-  --overlay: 0 0 0;
-  --fluid-accent: #ff0033;
+  /* shadcn-compatible tokens mapped onto PHIKRA roles */
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--bg-2);
+  --card-foreground: var(--text);
+  --popover: var(--bg-elevated);
+  --popover-foreground: var(--text);
+  --primary: var(--crimson);
+  --primary-foreground: var(--on-accent);
+  --secondary: var(--bg-elevated);
+  --secondary-foreground: var(--text);
+  --muted: var(--bg-elevated);
+  --muted-foreground: var(--text-dim);
+  --accent: var(--bg-hover);
+  --accent-foreground: var(--text);
+  --destructive: var(--crimson);
+  --destructive-foreground: var(--on-accent);
+  --border: var(--line);
+  --input: var(--field);
+  --ring: var(--crimson);
+  --chart-1: var(--crimson);
+  --chart-2: var(--text);
+  --chart-3: var(--text-muted);
+  --chart-4: var(--text-dim);
+  --chart-5: var(--crimson-bright);
+  --sidebar: var(--bg-2);
+  --sidebar-foreground: var(--text);
+  --sidebar-primary: var(--crimson);
+  --sidebar-primary-foreground: var(--on-accent);
+  --sidebar-accent: var(--bg-elevated);
+  --sidebar-accent-foreground: var(--text);
+  --sidebar-border: var(--line);
+  --sidebar-ring: var(--crimson);
+  --hover: color-mix(in srgb, var(--text) 6%, transparent);
+  --active: color-mix(in srgb, var(--text) 10%, transparent);
+  --selected: #5a504c;
+  --destructive-light: #450a0a;
+  --overlay: 232 221 216;
+  --fluid-accent: var(--crimson);
   --focus-ring: var(--fluid-accent);
-  --tint: rgb(0 0 0 / 0.08);
-  --tint-hover: rgb(0 0 0 / 0.065);
+  --tint: color-mix(in srgb, var(--text) 25%, transparent);
+  --tint-hover: color-mix(in srgb, var(--text) 20%, transparent);
   --z-sticky: 30;
   --z-overlay: 40;
   --z-modal: 50;
@@ -136,23 +196,10 @@
   --z-tooltip: 70;
 }
 
-.dark {
-  /* Same as root — the site is permanently dark. */
-  --background: #0a0a0c;
-  --foreground: #f4f4f2;
-  --hover: rgb(255 255 255 / 0.06);
-  --active: rgb(255 255 255 / 0.1);
-  --selected: #525252;
-  --destructive-light: #450A0A;
-  --overlay: 255 255 255;
-  --tint: rgb(255 255 255 / 0.25);
-  --tint-hover: rgb(255 255 255 / 0.2);
-}
-
 @layer base {
   * {
     border-color: var(--line);
-    outline-color: rgba(229, 13, 74, 0.6);
+    outline-color: color-mix(in srgb, var(--crimson) 60%, transparent);
   }
 
   /* Focus states custom — ring cramoisi glow (accessibilité + design) */
@@ -160,7 +207,7 @@
     outline: 2px solid var(--crimson);
     outline-offset: 3px;
     border-radius: 2px;
-    box-shadow: 0 0 12px rgba(229, 13, 74, 0.3);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--crimson) 30%, transparent);
   }
 
   html {
@@ -189,7 +236,7 @@
 
   ::selection {
     background: var(--crimson);
-    color: #fff;
+    color: var(--on-accent);
   }
   a:focus-visible {
     border-radius: 2px;
@@ -260,7 +307,7 @@
     padding: 0.9rem 1.5rem;
     min-height: 44px;
     background: transparent;
-    color: var(--crimson);
+    color: var(--crimson-text);
     font-family: var(--font-mono-jb), monospace;
     font-size: 0.75rem;
     letter-spacing: 0.16em;
@@ -283,8 +330,8 @@
     z-index: -1;
   }
   .btn-crimson:hover {
-    color: #fff;
-    box-shadow: 0 0 30px rgba(229, 13, 74, 0.3);
+    color: var(--on-accent);
+    box-shadow: 0 0 30px color-mix(in srgb, var(--crimson) 30%, transparent);
     transform: translateY(-1px);
   }
   .btn-crimson:hover::before {
@@ -294,7 +341,7 @@
   /* Profondeur sculpturale — conteneurs qui semblent posés sur le graphite (charte 700gsm) */
   .sculptural {
     box-shadow:
-      0 1px 0 rgba(255, 255, 255, 0.04) inset,
+      0 1px 0 color-mix(in srgb, var(--text) 4%, transparent) inset,
       0 30px 60px -20px rgba(0, 0, 0, 0.8),
       0 10px 20px -10px rgba(0, 0, 0, 0.6);
   }
@@ -312,14 +359,14 @@
     letter-spacing: 0.16em;
     text-transform: uppercase;
     white-space: nowrap;
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    border: 1px solid color-mix(in srgb, var(--text) 25%, transparent);
     transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease, transform 0.25s ease;
     cursor: pointer;
   }
   .btn-ghost:hover {
     border-color: var(--crimson);
-    color: var(--crimson);
-    background: rgba(229, 13, 74, 0.06);
+    color: var(--crimson-text);
+    background: color-mix(in srgb, var(--crimson) 6%, transparent);
     transform: translateY(-1px);
   }
 

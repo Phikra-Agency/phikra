@@ -71,7 +71,7 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
           <Reveal immediate>
             <Link
               href="/travaux"
-              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-bone-muted hover:text-crimson"
+              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-bone-muted hover:text-crimson-text"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               {t("project.back")}
@@ -80,7 +80,7 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
 
           {project.isDemo && (
             <Reveal immediate delay={0.05} className="mt-6">
-              <span className="border border-crimson/60 px-3 py-1 font-mono text-xs uppercase tracking-[0.2em] text-crimson">
+              <span className="border border-crimson/60 px-3 py-1 font-mono text-xs uppercase tracking-[0.2em] text-crimson-text">
                 {t("project.demo")}
               </span>
             </Reveal>
@@ -197,7 +197,7 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
                     key={i}
                     className="flex items-start gap-3 border-b border-line py-2 text-sm"
                   >
-                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-crimson" />
+                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-crimson-text" />
                     <span className="text-bone">{d[lang]}</span>
                   </li>
                 ))}
@@ -254,7 +254,7 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
                           </p>
                           <p className="display mt-2 text-xl md:text-2xl">{p.title[lang]}</p>
                         </div>
-                        <span className="flex h-10 w-10 items-center justify-center border border-line bg-ink/60 text-bone transition-colors group-hover:border-crimson group-hover:text-crimson">
+                        <span className="flex h-10 w-10 items-center justify-center border border-line bg-ink/60 text-bone transition-colors group-hover:border-crimson group-hover:text-crimson-text">
                           <ArrowUpRight className="h-4 w-4" />
                         </span>
                       </div>

@@ -14,7 +14,7 @@ Prospective clients (brands, publishers, institutions) arriving from a link, oft
 They decide in seconds whether the studio is credible, then look for the work and a way to write.
 
 ## Brand
-- Color: graphite `#0a0a0c`, bone `#f4f4f2`, neon crimson `#ff0033` / `#e50740`, from `src/app/globals.css` and the logo SVG.
+- Color: graphite `#0a0a0c`, logo bone `#e8ddd8`, logo crimson `#e50740` for fills and rules, `#ff3d5a` for small text on graphite, and deep wine `#691224` for gradients and glows. The logo SVG is the source; `src/app/globals.css` holds the roles.
 - Type: Sora for display, Inter for body, JetBrains Mono for labels and metadata.
 - Keep: the dark-only editorial palette, the crimson "edge" line, the mono tracked-caps label system, the paper-grain texture. These are the studio's identity, not template leftovers.
 

@@ -131,7 +131,7 @@ export function HomePage() {
           transition={{ delay: 2.4, duration: 1 }}
           className="container-px absolute bottom-6 left-0 hidden items-center gap-2 md:flex"
         >
-          <ArrowDown className="h-3.5 w-3.5 text-crimson animate-bounce motion-reduce:animate-none" />
+          <ArrowDown className="h-3.5 w-3.5 text-crimson-text animate-bounce motion-reduce:animate-none" />
           <span className="label-mono">{t("hero.scroll")}</span>
         </motion.div>
       </section>
@@ -189,21 +189,21 @@ export function HomePage() {
                 >
                   {/* Numéro géant en arrière-plan */}
                   <span
-                    className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 select-none font-display text-[3rem] font-extrabold leading-none text-crimson opacity-0 transition-opacity duration-500 group-hover:opacity-[0.06] md:text-[4rem]"
+                    className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 select-none font-display text-[3rem] font-extrabold leading-none text-crimson-text opacity-0 transition-opacity duration-500 group-hover:opacity-[0.06] md:text-[4rem]"
                     aria-hidden
                   >
                     {s.number}
                   </span>
-                  <span className="relative col-span-2 font-mono text-xs uppercase tracking-[0.18em] text-crimson md:col-span-1">
+                  <span className="relative col-span-2 font-mono text-xs uppercase tracking-[0.18em] text-crimson-text md:col-span-1">
                     {s.number}
                   </span>
-                  <span className="relative col-span-7 display text-xl transition-colors group-hover:text-crimson md:col-span-4 md:text-2xl lg:text-3xl">
+                  <span className="relative col-span-7 display text-xl transition-colors group-hover:text-crimson-text md:col-span-4 md:text-2xl lg:text-3xl">
                     {s.title[lang]}
                   </span>
                   <span className="relative col-span-12 hidden text-bone-muted md:col-span-6 md:block">
                     {s.tagline[lang]}
                   </span>
-                  <span className="relative col-span-3 flex items-center justify-end gap-2 font-mono text-xs uppercase tracking-[0.18em] text-bone-muted group-hover:text-crimson md:col-span-1">
+                  <span className="relative col-span-3 flex items-center justify-end gap-2 font-mono text-xs uppercase tracking-[0.18em] text-bone-muted group-hover:text-crimson-text md:col-span-1">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </Link>
@@ -253,7 +253,7 @@ export function HomePage() {
                           {p.title[lang]}
                         </p>
                       </div>
-                      <span className="flex h-10 w-10 items-center justify-center border border-line bg-ink/60 text-bone backdrop-blur transition-colors group-hover:border-crimson group-hover:text-crimson">
+                      <span className="flex h-10 w-10 items-center justify-center border border-line bg-ink/60 text-bone backdrop-blur transition-colors group-hover:border-crimson group-hover:text-crimson-text">
                         <ArrowUpRight className="h-4 w-4" />
                       </span>
                     </div>
@@ -293,7 +293,7 @@ export function HomePage() {
                   >
                     {step.number}
                   </span>
-                  <span className="relative font-mono text-xs uppercase tracking-[0.18em] text-crimson">
+                  <span className="relative font-mono text-xs uppercase tracking-[0.18em] text-crimson-text">
                     {step.number}
                   </span>
                   <h3 className="display relative mt-4 text-2xl">{step.title[lang]}</h3>
@@ -330,9 +330,9 @@ export function HomePage() {
             ].map((faq, i) => (
               <Reveal key={i} delay={i * 0.05}>
                 <details className="group border border-line">
-                  <summary className="flex cursor-pointer items-center justify-between p-5 font-mono text-sm uppercase tracking-wider text-bone transition-colors hover:text-crimson">
+                  <summary className="flex cursor-pointer items-center justify-between p-5 font-mono text-sm uppercase tracking-wider text-bone transition-colors hover:text-crimson-text">
                     {faq.q}
-                    <span className="text-crimson transition-transform group-open:rotate-45">+</span>
+                    <span className="text-crimson-text transition-transform group-open:rotate-45">+</span>
                   </summary>
                   <div className="px-5 pb-5 text-sm leading-relaxed text-bone-muted">
                     {faq.a}

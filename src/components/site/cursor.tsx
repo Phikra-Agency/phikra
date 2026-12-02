@@ -78,14 +78,14 @@ export function Cursor() {
           width: viewMode ? 80 : hovering ? 48 : 32,
           height: viewMode ? 80 : hovering ? 48 : 32,
           borderColor: hovering || viewMode
-            ? "rgba(229,13,74,0.9)"
-            : "rgba(255,255,255,0.4)",
-          backgroundColor: viewMode ? "rgba(229,13,74,0.9)" : "transparent",
+            ? "rgba(229,7,64,0.9)"
+            : "rgba(232,221,216,0.4)",
+          backgroundColor: viewMode ? "rgba(229,7,64,0.9)" : "transparent",
         }}
         transition={{ duration: 0.22 }}
       >
         {viewMode && (
-          <span className="font-mono text-xs font-medium uppercase tracking-wider text-white">
+          <span className="font-mono text-xs font-medium uppercase tracking-wider text-on-accent">
             Voir
           </span>
         )}

@@ -22,7 +22,7 @@ export function ScrollIndicator({ label = "Défiler" }: { label?: string }) {
         animate={reduce ? {} : { y: [0, 6, 0] }}
         transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
       >
-        <ArrowDown className="h-4 w-4 text-crimson" />
+        <ArrowDown className="h-4 w-4 text-crimson-text" />
       </motion.div>
     </motion.div>
   );

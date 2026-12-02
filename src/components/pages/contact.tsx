@@ -106,7 +106,7 @@ export function ContactPage({
           </Reveal>
           <Reveal delay={0.1} className="mt-6">
             <p className="flex items-center gap-2 max-w-md text-bone-muted">
-              <Clock className="h-4 w-4 shrink-0 text-crimson" />
+              <Clock className="h-4 w-4 shrink-0 text-crimson-text" />
               {t("contact.subtitle")}
             </p>
           </Reveal>
@@ -121,7 +121,7 @@ export function ContactPage({
             {status === "ok" ? (
               <div className="sculptural flex flex-col items-center border border-crimson/40 bg-bg-2 p-12 text-center">
                 <div className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-crimson">
-                  <Check className="h-8 w-8 text-crimson" />
+                  <Check className="h-8 w-8 text-crimson-text" />
                 </div>
                 <p className="display mt-6 text-2xl md:text-3xl">{t("form.success")}</p>
                 <p className="mt-3 max-w-sm text-sm text-bone-muted">
@@ -241,23 +241,23 @@ export function ContactPage({
                 <label className="flex items-start gap-3 text-sm text-bone-muted">
                   <input
                     type="checkbox"
-                    className="mt-1 h-4 w-4 accent-[#ff0033]"
+                    className="mt-1 h-4 w-4 accent-crimson"
                     {...register("consent")}
                   />
                   <span>{t("form.consent")}</span>
                 </label>
                 {errors.consent && (
-                  <p className="-mt-3 text-xs text-crimson">{errText("consent")}</p>
+                  <p className="-mt-3 text-xs text-crimson-text">{errText("consent")}</p>
                 )}
 
                 {status === "error" && (
-                  <div className="flex items-start gap-3 border border-crimson/40 bg-bg-2 p-4 text-sm text-crimson">
+                  <div className="flex items-start gap-3 border border-crimson/40 bg-bg-2 p-4 text-sm text-crimson-text">
                     <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                     <span>{t("form.error")}</span>
                   </div>
                 )}
                 {serverErrors._root && (
-                  <p className="border border-crimson/40 bg-bg-2 p-4 text-sm text-crimson">
+                  <p className="border border-crimson/40 bg-bg-2 p-4 text-sm text-crimson-text">
                     {serverErrors._root}
                   </p>
                 )}
@@ -339,7 +339,7 @@ export function ContactPage({
         <div className="container-px">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-bone-muted hover:text-crimson"
+            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-bone-muted hover:text-crimson-text"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             {t("common.back")}
@@ -351,8 +351,8 @@ export function ContactPage({
       <style>{`
         .phikra-input {
           width: 100%;
-          background: rgba(255, 255, 255, 0.04);
-          border: 1px solid rgba(255, 255, 255, 0.18);
+          background: color-mix(in srgb, var(--text) 4%, transparent);
+          border: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
           padding: 0.85rem 1rem;
           color: var(--text);
           font-family: var(--font-inter), sans-serif;
@@ -362,19 +362,19 @@ export function ContactPage({
         .phikra-input::placeholder { color: var(--text-dim); }
         .phikra-input:focus {
           border-color: var(--crimson);
-          background: rgba(229, 13, 74, 0.06);
+          background: color-mix(in srgb, var(--crimson) 6%, transparent);
         }
         .phikra-input:focus-visible {
           outline: 2px solid var(--crimson);
           outline-offset: 2px;
         }
-        .phikra-input option { background: #0f0f12; color: var(--text); }
+        .phikra-input option { background: var(--bg-2); color: var(--text); }
         .phikra-input-valid {
-          border-color: rgba(34, 197, 94, 0.5) !important;
+          border-color: color-mix(in srgb, var(--success) 50%, transparent) !important;
         }
         .phikra-input-valid:focus {
-          border-color: rgba(34, 197, 94, 0.7) !important;
-          background: rgba(34, 197, 94, 0.04) !important;
+          border-color: color-mix(in srgb, var(--success) 70%, transparent) !important;
+          background: var(--success-soft) !important;
         }
         @keyframes shake {
           0%, 100% { transform: translateX(0); }
@@ -407,13 +407,13 @@ function Field({
     <label className="group block">
       <span className="label-mono mb-2 flex items-center gap-2 transition-colors">
         {label}
-        {valid && !error && <Check className="h-3 w-3 text-green-500" />}
-        {error && <AlertCircle className="h-3 w-3 text-crimson" />}
+        {valid && !error && <Check className="h-3 w-3 text-success" />}
+        {error && <AlertCircle className="h-3 w-3 text-crimson-text" />}
       </span>
       <div className={error ? "animate-shake" : ""}>
         {children}
       </div>
-      {error && <span className="mt-1 block text-xs text-crimson">{error}</span>}
+      {error && <span className="mt-1 block text-xs text-crimson-text">{error}</span>}
     </label>
   );
 }
