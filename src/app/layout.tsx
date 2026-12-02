@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Sora, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { Toaster } from "@/components/ui/sonner";
 import { AppProvider } from "@/components/site/app-provider";
 import { siteConfig } from "@/lib/site-config";
 
@@ -159,7 +158,6 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <AppProvider>{children}</AppProvider>
-        <Toaster />
         {/* Bord cramoisi 1px = l'« edge » de l'objet papier (charte PHIKRA) */}
         <div
           aria-hidden

@@ -5,7 +5,6 @@ node_modules
 _old
 phikra-deployment.zip
 *.md
-!INSTALLATION.md
 .env
 .env.*
 !.env.example
@@ -16,9 +15,10 @@ prisma/db
 dev.log
 server.log
 *.log
+*.tsbuildinfo
 AGENTS.md
 .zscripts
-mini-services
+.unslop-anything
 Caddyfile
 local-*
 coverage
