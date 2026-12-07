@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 
 /**
  * TheaterScene — video hero with premium quality + seamless smooth loop.
@@ -25,7 +25,6 @@ import { motion, useReducedMotion } from "framer-motion";
 export function TheaterScene() {
   const reduce = useReducedMotion();
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [ready, setReady] = useState(false);
   const [loopFade, setLoopFade] = useState(0); // 0 = visible, 1 = black
 
   useEffect(() => {
@@ -33,7 +32,6 @@ export function TheaterScene() {
     if (!v) return;
 
     function onCanPlay() {
-      setReady(true);
       v.play?.().catch(() => {});
     }
 
@@ -68,7 +66,7 @@ export function TheaterScene() {
           className="absolute inset-0 h-full w-full object-cover"
         />
       ) : (
-        <motion.video
+        <video
           ref={videoRef}
           className="absolute inset-0 h-full w-full object-cover"
           autoPlay
@@ -77,15 +75,9 @@ export function TheaterScene() {
           playsInline
           poster="/images/hero-video-poster.jpg"
           preload="auto"
-          initial={{ opacity: 0, scale: 1.05 }}
-          animate={ready ? { opacity: 1, scale: [1.05, 1.08, 1.05] } : { opacity: 0 }}
-          transition={{
-            opacity: { duration: 1.5, ease: [0.22, 1, 0.36, 1] },
-            scale: { duration: 30, repeat: Infinity, ease: "easeInOut" },
-          }}
         >
           <source src="/images/hero-video-web.mp4" type="video/mp4" />
-        </motion.video>
+        </video>
       )}
 
       {/* Loop crossfade overlay — black fade for seamless loop */}

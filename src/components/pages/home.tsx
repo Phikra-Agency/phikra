@@ -40,7 +40,6 @@ export function HomePage() {
     offset: ["start start", "end start"],
   });
   const heroY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
   const featured = projects.slice(0, 4);
   const cat = (id: string) => categories.find((c) => c.id === id)?.label[lang] ?? id;
@@ -69,21 +68,11 @@ export function HomePage() {
         {/* Effets cinématiques vivants : particules de poussière + étincelle d’idée */}
         <HeroEffects />
 
-        <motion.div
-          className="absolute inset-0"
-          style={{ opacity: heroOpacity }}
-        />
-
         <div className="container-px relative z-10 w-full pb-16 pt-28 md:pb-20">
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="mb-8 flex items-center gap-4"
-          >
+          <div className="mb-8 flex items-center gap-4">
             <span className="h-px w-8 bg-crimson" />
             <span className="label-mono">{t("hero.eyebrow")}</span>
-          </motion.div>
+          </div>
 
           <h1 className="hero-script max-w-[22ch] text-[2.5rem] leading-[1.12] min-[360px]:text-[2.85rem] sm:text-5xl md:text-6xl lg:text-7xl xl:text-[6.25rem]">
             <Reveal as="span" className="block" y={18} immediate delay={0.4}>
@@ -95,21 +84,11 @@ export function HomePage() {
           </h1>
 
           <div className="mt-10 flex flex-col items-start gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <motion.p
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 1.6 }}
-              className="max-w-md text-bone-muted leading-relaxed"
-            >
+            <p className="max-w-md text-bone-muted leading-relaxed">
               {t("hero.paragraph")}
-            </motion.p>
+            </p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 1.9 }}
-              className="flex flex-wrap items-center gap-3"
-            >
+            <div className="flex flex-wrap items-center gap-3">
               <Magnetic strength={0.2}>
                 <Link href="/contact" className="btn-crimson">
                   {t("hero.cta1")}
@@ -121,20 +100,15 @@ export function HomePage() {
                   {t("hero.cta2")}
                 </Link>
               </Magnetic>
-            </motion.div>
+            </div>
           </div>
         </div>
 
         {/* Scroll hint */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 2.4, duration: 1 }}
-          className="container-px absolute bottom-6 left-0 hidden items-center gap-2 md:flex"
-        >
+        <div className="container-px absolute bottom-6 left-0 hidden items-center gap-2 md:flex">
           <ArrowDown className="h-3.5 w-3.5 text-crimson-text animate-bounce motion-reduce:animate-none" />
           <span className="label-mono">{t("hero.scroll")}</span>
-        </motion.div>
+        </div>
       </section>
 
       {/* ───────────────────────── APPROACH STRIP ───────────────────────── */}

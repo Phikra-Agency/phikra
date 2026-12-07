@@ -1,7 +1,3 @@
-"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
-
 interface SectionLabelProps {
   number?: string;
   label: string;
@@ -26,21 +22,8 @@ export function SectionLabel({ number, label, className = "" }: SectionLabelProp
 }
 
 /**
- * DrawLine — hairline that scales from 0 to 1 on in-view.
+ * DrawLine — static crimson hairline.
  */
 export function DrawLine({ className = "" }: { className?: string }) {
-  const reduce = useReducedMotion();
-  if (reduce) {
-    return <div className={`h-px w-6 bg-crimson ${className}`} />;
-  }
-  return (
-    <motion.div
-      className={`h-px w-6 bg-crimson ${className}`}
-      style={{ originX: 0 }}
-      initial={{ scaleX: 0 }}
-      whileInView={{ scaleX: 1 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-    />
-  );
+  return <div className={`h-px w-6 bg-crimson ${className}`} />;
 }
