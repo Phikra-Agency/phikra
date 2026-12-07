@@ -61,28 +61,6 @@ export function Header() {
         <div className="container-px flex h-16 items-center justify-between md:h-20">
           <Logo size="md" />
 
-          {/* Center nav (desktop) */}
-          <nav className="hidden items-center gap-6 xl:flex" aria-label="Navigation principale">
-            {navItems.map((item) => {
-              const active = view === item.view;
-              return (
-                <Link
-                  key={item.key}
-                  href={pathFor(item.view)}
-                  aria-current={active ? "page" : undefined}
-                  className={`group relative inline-flex min-h-[44px] items-center font-mono text-xs tracking-[0.04em] transition-colors ${
-                    active ? "text-bone" : "text-bone-muted hover:text-bone"
-                  }`}
-                >
-                  {item.label[lang]}
-                  {active && (
-                    <span className="absolute -bottom-1.5 left-0 right-0 h-px bg-bone" />
-                  )}
-                </Link>
-              );
-            })}
-          </nav>
-
           {/* Right cluster — aligned vertically */}
           <div className="flex items-center gap-4">
             <div className="hidden md:flex md:items-center">
@@ -98,7 +76,7 @@ export function Header() {
               ref={menuButtonRef}
               type="button"
               onClick={() => setMenuOpen(true)}
-              className="inline-flex h-11 w-11 items-center justify-center text-bone xl:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center text-bone"
               aria-label={t("common.menu")}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
@@ -121,7 +99,7 @@ export function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-[70] flex flex-col bg-ink xl:hidden"
+            className="fixed inset-0 z-[70] flex flex-col bg-ink"
           >
             <div className="container-px flex h-16 items-center justify-between md:h-20">
               <Logo size="md" onClick={() => setMenuOpen(false)} />
