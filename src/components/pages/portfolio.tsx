@@ -9,7 +9,6 @@ import { useApp } from "@/stores/use-app";
 import { useT } from "@/components/site/use-t";
 import { Reveal } from "@/components/site/reveal";
 import { SectionLabel } from "@/components/site/section-label";
-import { Tilt3D } from "@/components/site/tilt-3d";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   categories,
@@ -73,7 +72,7 @@ export function PortfolioPage({
                     key={c.id}
                     type="button"
                     onClick={() => chooseCategory(c.id)}
-                    className={`relative whitespace-nowrap font-mono text-xs uppercase tracking-[0.18em] transition-colors ${
+                    className={`relative whitespace-nowrap font-mono text-xs tracking-[0.04em] transition-colors ${
                       isActive ? "text-bone" : "text-bone-muted hover:text-bone"
                     }`}
                   >
@@ -97,7 +96,7 @@ export function PortfolioPage({
       <section className="section">
         <div className="container-px">
           {/* Demo note — discret, sous le titre */}
-          <p className="mb-10 font-mono text-xs uppercase tracking-[0.18em] text-bone-dim">
+          <p className="mb-10 font-mono text-xs tracking-[0.04em] text-bone-dim">
             {t("portfolio.demoNote")} — {filtered.length}{" "}
             {lang === "fr"
               ? `projet${filtered.length > 1 ? "s" : ""}`
@@ -129,13 +128,13 @@ export function PortfolioPage({
                         href={`/travaux/${p.slug}`}
                         className="group block w-full text-left [perspective:1200px]"
                       >
-                      <Tilt3D maxRotate={6} scale={1.03} className="relative aspect-[4/5] w-full overflow-hidden border border-line bg-elevated">
+                      <div className="relative aspect-[4/5] w-full overflow-hidden border border-line bg-elevated">
                         <img
                           src={p.cover}
                           alt={p.title[lang]}
                           loading="lazy"
                           decoding="async"
-                          className="h-full w-full object-cover opacity-80 transition-[transform,opacity] duration-700 group-hover:scale-[1.04] group-hover:opacity-100"
+                          className="h-full w-full object-cover opacity-80 transition-opacity duration-300 group-hover:opacity-100"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/30 to-transparent opacity-95 transition-opacity group-hover:opacity-100" />
                         <div className="absolute inset-x-0 top-0 flex items-center justify-between p-4">
@@ -143,7 +142,7 @@ export function PortfolioPage({
                             {cat} — {p.year}
                           </span>
                           {p.isDemo && (
-                            <span className="border border-line px-2 py-0.5 font-mono text-xs uppercase tracking-[0.18em] text-bone-dim">
+                            <span className="border border-line px-2 py-0.5 font-mono text-xs tracking-[0.04em] text-bone-dim">
                               démo
                             </span>
                           )}
@@ -157,12 +156,12 @@ export function PortfolioPage({
                           <p className="mt-2 line-clamp-2 text-sm text-bone-muted">
                             {p.excerpt[lang]}
                           </p>
-                          <div className="mt-3 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-bone-muted group-hover:text-bone">
+                          <div className="mt-3 flex items-center gap-2 font-mono text-xs tracking-[0.04em] text-bone-muted group-hover:text-bone">
                             {t("work.view")}
                             <ArrowUpRight className="h-3.5 w-3.5" />
                           </div>
                         </div>
-                      </Tilt3D>
+                      </div>
                       </Link>
                     </motion.div>
                   );

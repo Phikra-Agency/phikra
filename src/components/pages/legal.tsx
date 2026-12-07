@@ -45,7 +45,7 @@ export function LegalPage({ type }: LegalPageProps) {
           <Reveal immediate>
             <Link
               href="/"
-              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-bone-muted hover:text-crimson-text"
+              className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.04em] text-bone-muted hover:text-bone"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               {t("common.back")}
@@ -61,7 +61,7 @@ export function LegalPage({ type }: LegalPageProps) {
           </Reveal>
 
           <Reveal immediate delay={0.15} className="mt-4">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-bone-dim">
+            <p className="font-mono text-xs tracking-[0.04em] text-bone-dim">
               {updatedLabel}:{" "}
               {lang === "fr"
                 ? "version de démonstration — à compléter avant publication"

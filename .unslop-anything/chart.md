@@ -1,6 +1,6 @@
 # Chart
 
-Stack: Next.js 16 (App Router), React 19, Tailwind CSS 4, shadcn/ui, framer-motion, three.js
+Stack: Next.js 16 (App Router), React 19, Tailwind CSS 4, shadcn/ui, framer-motion
 Platforms: web (desktop and mobile browsers)
 Routes: `/`, `/agence`, `/expertise`, `/travaux`, `/travaux/[slug]`, `/notes`, `/notes/[slug]`, `/contact`, `/mentions-legales`, `/confidentialite`
 Visits: on
@@ -14,14 +14,12 @@ Prospective clients (brands, publishers, institutions) arriving from a link, oft
 They decide in seconds whether the studio is credible, then look for the work and a way to write.
 
 ## Brand
-- Color: graphite `#0a0a0c`, logo bone `#e8ddd8`, logo crimson `#e50740` for fills and rules, `#ff3d5a` for small text on graphite, and deep wine `#691224` for gradients and glows. The logo SVG is the source; `src/app/globals.css` holds the roles.
-- Type: Sora for display, Inter for body, JetBrains Mono for labels and metadata, Great Vibes for the hero script accent.
-- Keep: the dark-only editorial palette, the crimson "edge" line, the mono tracked-caps label system, the paper-grain texture. These are the studio's identity, not template leftovers.
+- Color: graphite `#0a0a0c`, logo bone `#e8ddd8`, logo crimson `#e50740` and a lighter text step `#ff3d5a`. Crimson is reserved for the logo, film frame numbers, focus, selection and errors. The logo SVG is the source; `src/app/globals.css` holds the roles.
+- Type: Sora for display, Inter for body, JetBrains Mono for labels and metadata, Great Vibes for the hero script. Display is sentence case at 600; labels are sentence case with light tracking.
+- Keep: the dark-only editorial palette, the film-strip approach section, the Great Vibes hero and the quiet chrome. These are the studio's identity, not template leftovers.
 
 ## Accepted
-- `tracked-caps-label`: the mono uppercase label with letter spacing is the studio's editorial system, used consistently across nav, metadata and section markers. Kept as brand, 2026-12-01.
-- `glow-shadow`: the crimson focus glow and button glow come from the "neon crimson edge" brand. Kept as brand, 2026-12-01.
-- `hover-scale` on project imagery: the image zooms inside a fixed frame, a portfolio convention, not a card that changes layout. Kept, 2026-12-01.
+- Film-strip approach section: four stats in 35mm frames with sprocket perforations and edge numbers. Kept as the signature detail, 2026-12-07.
 - Demo projects, demo contact details and legal placeholders: the site is explicitly labelled "Site de démonstration" until real content arrives.
 
 ## Off limits

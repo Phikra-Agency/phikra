@@ -1,14 +1,11 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, ArrowLeft, Check } from "lucide-react";
 import Link from "next/link";
 import { useApp } from "@/stores/use-app";
 import { useT } from "@/components/site/use-t";
 import { Reveal } from "@/components/site/reveal";
 import { SectionLabel } from "@/components/site/section-label";
-import { Magnetic } from "@/components/site/magnetic";
 import {
   getProject,
   getService,
@@ -22,13 +19,6 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
   const lang = useApp((s) => s.lang) as Lang;
 
   const project = getProject(slug);
-
-  const coverRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: coverRef,
-    offset: ["start start", "end start"],
-  });
-  const coverY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
 
   if (!project) return null;
 
@@ -53,25 +43,21 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
   return (
     <>
       {/* COVER */}
-      <section
-        ref={coverRef}
-        className="relative flex min-h-[80svh] items-end overflow-hidden"
-      >
-        <motion.div className="absolute inset-0" style={{ y: coverY }}>
+      <section className="relative flex min-h-[80svh] items-end overflow-hidden">
+        <div className="absolute inset-0">
           <img
             src={project.cover}
             alt={project.title[lang]}
             className="h-full w-full object-cover opacity-60"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/30" />
-          <div className="vignette" />
-        </motion.div>
+        </div>
 
         <div className="container-px relative z-10 w-full pb-16 pt-32">
           <Reveal immediate>
             <Link
               href="/travaux"
-              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-bone-muted hover:text-crimson-text"
+              className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.04em] text-bone-muted hover:text-bone"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               {t("project.back")}
@@ -80,7 +66,7 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
 
           {project.isDemo && (
             <Reveal immediate delay={0.05} className="mt-6">
-              <span className="border border-crimson/60 px-3 py-1 font-mono text-xs uppercase tracking-[0.2em] text-crimson-text">
+              <span className="border border-line-strong px-3 py-1 font-mono text-xs tracking-[0.04em] text-bone-muted">
                 {t("project.demo")}
               </span>
             </Reveal>
@@ -197,7 +183,7 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
                     key={i}
                     className="flex items-start gap-3 border-b border-line py-2 text-sm"
                   >
-                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-crimson-text" />
+                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-bone-muted" />
                     <span className="text-bone">{d[lang]}</span>
                   </li>
                 ))}
@@ -217,12 +203,10 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
                   {t("cta.title")}
                 </h2>
               </div>
-              <Magnetic strength={0.2}>
-                <Link href="/contact" className="btn-crimson">
-                  {t("cta.button")}
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </Link>
-              </Magnetic>
+              <Link href="/contact" className="btn-crimson">
+                {t("cta.button")}
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
           </Reveal>
         </div>
@@ -244,7 +228,7 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
                       <img
                         src={p.cover}
                         alt={p.title[lang]}
-                        className="h-full w-full object-cover opacity-80 transition-[transform,opacity] duration-500 group-hover:scale-[1.04] group-hover:opacity-100"
+                        className="h-full w-full object-cover opacity-80 transition-opacity duration-300 group-hover:opacity-100"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" />
                       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5">
@@ -254,7 +238,7 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
                           </p>
                           <p className="display mt-2 text-xl md:text-2xl">{p.title[lang]}</p>
                         </div>
-                        <span className="flex h-10 w-10 items-center justify-center border border-line bg-ink/60 text-bone transition-colors group-hover:border-crimson group-hover:text-crimson-text">
+                        <span className="flex h-10 w-10 items-center justify-center border border-line bg-ink/60 text-bone transition-colors group-hover:border-bone group-hover:text-bone">
                           <ArrowUpRight className="h-4 w-4" />
                         </span>
                       </div>

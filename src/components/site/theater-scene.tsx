@@ -14,13 +14,8 @@ import { useReducedMotion } from "framer-motion";
  *    fades out. This masks the visual jump between last and first frame.
  *  - Combined with the baked-in fade-to-black at the end of the video.
  *
- * Premium enhancements:
- *  - 720p H.264 high quality (crf 24)
- *  - Grain overlay (noisy graphite texture)
- *  - Cinematic vignette (double layer)
- *  - Letterbox bars (2.39:1 cinema feel)
- *  - Color grade (crimson soft-light veil)
- *  - Slow Ken Burns scale on the video container (subtle life)
+ * The hero keeps the film itself and one legibility gradient. No grain,
+ * vignette, letterbox or colour-wash layers.
  */
 export function TheaterScene() {
   const reduce = useReducedMotion();
@@ -99,55 +94,6 @@ export function TheaterScene() {
         aria-hidden
       />
 
-      {/* Color grade — crimson soft-light veil for brand cohesion */}
-      <div
-        className="pointer-events-none absolute inset-0 z-[2] mix-blend-soft-light"
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(80,10,20,0.25) 0%, rgba(20,5,10,0.08) 50%, rgba(80,10,20,0.2) 100%)",
-        }}
-        aria-hidden
-      />
-
-      {/* Film grain overlay */}
-      <div
-        className="pointer-events-none absolute inset-0 z-[3] opacity-[0.07] mix-blend-overlay"
-        style={{
-          backgroundImage:
-            "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
-        }}
-        aria-hidden
-      />
-
-      {/* Cinematic vignette (double layer for depth) */}
-      <div
-        className="pointer-events-none absolute inset-0 z-[4]"
-        style={{
-          background:
-            "radial-gradient(ellipse 95% 85% at 50% 45%, transparent 25%, rgba(5,3,4,0.45) 70%, rgba(2,1,2,0.85) 100%)",
-        }}
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute inset-0 z-[4] mix-blend-multiply"
-        style={{
-          background:
-            "radial-gradient(circle at 0% 0%, rgba(0,0,0,0.5) 0%, transparent 30%), radial-gradient(circle at 100% 0%, rgba(0,0,0,0.5) 0%, transparent 30%), radial-gradient(circle at 0% 100%, rgba(0,0,0,0.4) 0%, transparent 30%), radial-gradient(circle at 100% 100%, rgba(0,0,0,0.4) 0%, transparent 30%)",
-        }}
-        aria-hidden
-      />
-
-      {/* Letterbox bars (cinema 2.39:1) */}
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 z-[6] h-[5%]"
-        style={{ background: "linear-gradient(to bottom, #000 0%, #000 70%, transparent 100%)" }}
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[6] h-[5%]"
-        style={{ background: "linear-gradient(to top, #000 0%, #000 70%, transparent 100%)" }}
-        aria-hidden
-      />
     </div>
   );
 }

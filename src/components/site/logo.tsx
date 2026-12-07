@@ -34,14 +34,13 @@ export function Logo({ onClick, size = "md", className = "" }: LogoProps) {
       href="/"
       onClick={onClick}
       aria-label="PHIKRA — Accueil"
-      className={`logo-glow group inline-flex items-center transition-[filter] duration-300 ${className}`}
+      className={`group inline-flex items-center ${className}`}
     >
       <svg
         viewBox="0 0 202.17 105.67"
         role="img"
         aria-label="PHIKRA"
         className={`${sizeMap[size]} w-auto`}
-        style={{ transition: "filter 0.4s ease" }}
       >
         <defs>
           <linearGradient id={g16} x1="14.2" y1="44.96" x2="8.92" y2="61.64" gradientUnits="userSpaceOnUse">

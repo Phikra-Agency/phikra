@@ -7,8 +7,7 @@ Site vitrine du studio PHIKRA. Next.js 16 (App Router), React 19, Tailwind CSS 4
 - Next.js 16 / React 19 / TypeScript
 - Tailwind CSS 4 (tokens dans `src/app/globals.css`)
 - Typographie : Sora (display), Inter (texte), JetBrains Mono (labels), Great Vibes (script du hero)
-- Framer Motion, Lenis, three.js
-- `three` pinned to `0.182.0`: R3F 9.8 still instantiates the deprecated `THREE.Clock`. Remove the pin when R3F moves to `THREE.Timer`.
+- Framer Motion
 - Scroll area Fluid Functionalism (Radix) pour le document et la barre de filtres
 - Prisma + SQLite
 - Déploiement Docker (Coolify)
@@ -23,12 +22,12 @@ Le logo (`public/logo.svg`) est la source de la palette. Les rôles sont défini
 | Bone | `#e8ddd8` | texte principal, filets et champs |
 | Crimson | `#e50740` | aplats, bordures, logo, focus |
 | Crimson texte | `#ff3d5a` | petit texte sur graphite (5,7:1) |
-| Vin profond | `#691224` | dégradés et halo |
+| Vin profond | `#691224` | futur bouton destructif, actifs film |
 | Succès | `#22c55e` | uniquement l'état valide du formulaire |
 
 Utiliser `text-bone`, `text-bone-muted`, `text-bone-dim`, `text-crimson-text` pour le texte, et `bg-crimson` / `border-crimson` pour les aplats et bordures. Éviter les hexadécimaux dans les composants. Les filets décoratifs utilisent `--line` (8 % bone) ; les bordures de contrôles utilisent `--line-strong` (42 % bone, au-dessus de 3:1).
 
-Les erreurs de formulaire associent le crimson à une icône et à un message : la couleur ne porte jamais le sens seule. Le crimson sert aussi d'accent principal ; un futur bouton destructif doit utiliser le vin profond avec `--on-accent`, pas le crimson d'accent. Les copies JS/canvas du logo sont centralisées dans `src/lib/brand-colors.ts`.
+Les erreurs de formulaire associent le crimson à une icône et à un message : la couleur ne porte jamais le sens seule. Le crimson sert aussi d'accent principal ; un futur bouton destructif doit utiliser le vin profond avec `--on-accent`, pas le crimson d'accent. Les copies JS du logo sont centralisées dans `src/lib/brand-colors.ts`.
 
 ## Prérequis
 

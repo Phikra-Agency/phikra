@@ -153,7 +153,7 @@ export default function RootLayout({
   return (
     <html lang="fr" className="dark" suppressHydrationWarning>
       <body
-        className={`${inter.variable} ${sora.variable} ${jetbrainsMono.variable} ${greatVibes.variable} grain antialiased bg-background text-foreground`}
+        className={`${inter.variable} ${sora.variable} ${jetbrainsMono.variable} ${greatVibes.variable} antialiased bg-background text-foreground`}
       >
 
         <script
@@ -161,12 +161,6 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <AppProvider>{children}</AppProvider>
-        {/* Bord cramoisi 1px = l'« edge » de l’objet papier (charte PHIKRA) */}
-        <div
-          aria-hidden
-          className="pointer-events-none fixed inset-0 z-[90]"
-          style={{ border: "1px solid color-mix(in srgb, var(--crimson) 25%, transparent)", boxShadow: "inset 0 0 60px rgba(0,0,0,0.4)" }}
-        />
       </body>
     </html>
   );

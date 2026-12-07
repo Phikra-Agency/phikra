@@ -57,7 +57,7 @@ export function NewsPage() {
                   <img
                     src={featured.cover}
                     alt={featured.title[lang]}
-                    className="h-full w-full object-cover opacity-80 transition-[transform,opacity] duration-500 group-hover:scale-[1.02] group-hover:opacity-100"
+                    className="h-full w-full object-cover opacity-80 transition-opacity duration-300 group-hover:opacity-100"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
                 </div>
@@ -69,7 +69,7 @@ export function NewsPage() {
                     {featured.title[lang]}
                   </h2>
                   <p className="mt-4 text-bone-muted">{featured.excerpt[lang]}</p>
-                  <div className="mt-6 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.18em] text-crimson-text">
+                  <div className="mt-6 flex items-center gap-3 font-mono text-xs tracking-[0.04em] text-bone-muted">
                     {formatDate(featured.date, lang)} — {featured.readTime} {t("article.readTime")}
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </div>
@@ -93,14 +93,14 @@ export function NewsPage() {
                 >
                   <span className="col-span-12 md:col-span-3">
                     <span className="label-mono">{a.category[lang]}</span>
-                    <p className="mt-1 font-mono text-xs uppercase tracking-[0.18em] text-bone-dim">
+                    <p className="mt-1 font-mono text-xs tracking-[0.04em] text-bone-dim">
                       {formatDate(a.date, lang)} — {a.readTime} {t("article.readTime")}
                     </p>
                   </span>
-                  <span className="col-span-9 display text-lg transition-colors group-hover:text-crimson-text md:col-span-7 md:text-2xl">
+                  <span className="col-span-9 display text-lg transition-colors group-hover:text-bone md:col-span-7 md:text-2xl">
                     {a.title[lang]}
                   </span>
-                  <span className="col-span-3 flex items-center justify-end gap-2 font-mono text-xs uppercase tracking-[0.18em] text-bone-muted group-hover:text-crimson-text md:col-span-2">
+                  <span className="col-span-3 flex items-center justify-end gap-2 font-mono text-xs tracking-[0.04em] text-bone-muted group-hover:text-bone md:col-span-2">
                     {t("news.read")}
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </span>
@@ -116,7 +116,7 @@ export function NewsPage() {
         <div className="container-px">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-bone-muted hover:text-crimson-text"
+            className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.04em] text-bone-muted hover:text-bone"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             {t("common.back")}

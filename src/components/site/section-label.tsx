@@ -5,13 +5,13 @@ interface SectionLabelProps {
 }
 
 /**
- * SectionLabel — editorial marker: crimson number, fine line, mono label.
+ * SectionLabel — editorial marker: muted number, fine line, mono label.
  */
 export function SectionLabel({ number, label, className = "" }: SectionLabelProps) {
   return (
     <div className={`flex items-center gap-4 ${className}`}>
       {number && (
-        <span className="font-mono text-xs uppercase tracking-[0.18em] text-crimson-text">
+        <span className="font-mono text-xs tracking-[0.04em] text-bone-muted">
           {number}
         </span>
       )}
@@ -22,8 +22,8 @@ export function SectionLabel({ number, label, className = "" }: SectionLabelProp
 }
 
 /**
- * DrawLine — static crimson hairline.
+ * DrawLine — static muted hairline.
  */
 export function DrawLine({ className = "" }: { className?: string }) {
-  return <div className={`h-px w-6 bg-crimson ${className}`} />;
+  return <div className={`h-px w-6 bg-bone-dim ${className}`} />;
 }

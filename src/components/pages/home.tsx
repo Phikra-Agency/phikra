@@ -1,17 +1,12 @@
 "use client";
 
 import { ArrowUpRight, ArrowDown } from "lucide-react";
-import { motion, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
-import dynamic from "next/dynamic";
-import { useRef, useState, useEffect } from "react";
 import { useApp } from "@/stores/use-app";
 import { useT } from "@/components/site/use-t";
 import { Reveal } from "@/components/site/reveal";
 import { SectionLabel } from "@/components/site/section-label";
-import { Magnetic } from "@/components/site/magnetic";
 import { TheaterScene } from "@/components/site/theater-scene";
-import { HeroEffects } from "@/components/site/hero-effects";
 import {
   services,
   projects,
@@ -20,26 +15,9 @@ import {
   type Lang,
 } from "@/lib/content";
 
-// Three.js is heavy and both scenes sit below the fold: load them after the hero.
-const LogoPoints = dynamic(
-  () => import("@/components/site/logo-points").then((m) => m.LogoPoints),
-  { ssr: false }
-);
-const DissolvePoints = dynamic(
-  () => import("@/components/site/dissolve-points").then((m) => m.DissolvePoints),
-  { ssr: false }
-);
-
 export function HomePage() {
   const t = useT();
   const lang = useApp((s) => s.lang) as Lang;
-
-  const heroRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-  const heroY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
 
   const featured = projects.slice(0, 4);
   const cat = (id: string) => categories.find((c) => c.id === id)?.label[lang] ?? id;
@@ -47,13 +25,10 @@ export function HomePage() {
   return (
     <>
       {/* ───────────────────────── HERO ───────────────────────── */}
-      <section
-        ref={heroRef}
-        className="relative flex min-h-[100svh] items-end overflow-hidden"
-      >
-        <motion.div className="absolute inset-0" style={{ y: heroY }}>
+      <section className="relative flex min-h-[100svh] items-end overflow-hidden">
+        <div className="absolute inset-0">
           <TheaterScene />
-        </motion.div>
+        </div>
 
         {/* Voile sombre pour la lisibilité du texte (côté gauche + bas) */}
         <div
@@ -65,12 +40,9 @@ export function HomePage() {
           aria-hidden
         />
 
-        {/* Effets cinématiques vivants : particules de poussière + étincelle d’idée */}
-        <HeroEffects />
-
         <div className="container-px relative z-10 w-full pb-16 pt-28 md:pb-20">
           <div className="mb-8 flex items-center gap-4">
-            <span className="h-px w-8 bg-crimson" />
+            <span className="h-px w-8 bg-bone-dim" />
             <span className="label-mono">{t("hero.eyebrow")}</span>
           </div>
 
@@ -89,24 +61,20 @@ export function HomePage() {
             </p>
 
             <div className="flex flex-wrap items-center gap-3">
-              <Magnetic strength={0.2}>
-                <Link href="/contact" className="btn-crimson">
-                  {t("hero.cta1")}
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </Link>
-              </Magnetic>
-              <Magnetic strength={0.2}>
-                <Link href="/travaux" className="btn-ghost">
-                  {t("hero.cta2")}
-                </Link>
-              </Magnetic>
+              <Link href="/contact" className="btn-crimson">
+                {t("hero.cta1")}
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+              <Link href="/travaux" className="btn-ghost">
+                {t("hero.cta2")}
+              </Link>
             </div>
           </div>
         </div>
 
         {/* Scroll hint */}
         <div className="container-px absolute bottom-6 left-0 hidden items-center gap-2 md:flex">
-          <ArrowDown className="h-3.5 w-3.5 text-crimson-text animate-bounce motion-reduce:animate-none" />
+          <ArrowDown className="h-3.5 w-3.5 text-bone-muted" />
           <span className="label-mono">{t("hero.scroll")}</span>
         </div>
       </section>
@@ -131,7 +99,7 @@ export function HomePage() {
                   className="film-frame relative bg-ink px-5 py-7 text-center md:px-6 md:text-left"
                 >
                   <span
-                    className="absolute right-4 top-3 font-mono text-[0.58rem] uppercase tracking-[0.18em] text-bone-dim/70"
+                    className="absolute right-4 top-3 font-mono text-[0.58rem] tracking-[0.04em] text-crimson-text"
                     aria-hidden
                   >
                     {String(i + 1).padStart(2, "0")}
@@ -181,21 +149,21 @@ export function HomePage() {
                 >
                   {/* Numéro géant en arrière-plan */}
                   <span
-                    className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 select-none font-display text-[3rem] font-extrabold leading-none text-crimson-text opacity-0 transition-opacity duration-500 group-hover:opacity-[0.06] md:text-[4rem]"
+                    className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 select-none font-display text-[3rem] font-semibold leading-none text-bone-muted opacity-0 transition-opacity duration-500 group-hover:opacity-[0.06] md:text-[4rem]"
                     aria-hidden
                   >
                     {s.number}
                   </span>
-                  <span className="relative col-span-2 font-mono text-xs uppercase tracking-[0.18em] text-crimson-text md:col-span-1">
+                  <span className="relative col-span-2 font-mono text-xs tracking-[0.04em] text-bone-muted md:col-span-1">
                     {s.number}
                   </span>
-                  <span className="relative col-span-7 display text-xl transition-colors group-hover:text-crimson-text md:col-span-4 md:text-2xl lg:text-3xl">
+                  <span className="relative col-span-7 display text-xl transition-colors group-hover:text-bone md:col-span-4 md:text-2xl lg:text-3xl">
                     {s.title[lang]}
                   </span>
                   <span className="relative col-span-12 hidden text-bone-muted md:col-span-6 md:block">
                     {s.tagline[lang]}
                   </span>
-                  <span className="relative col-span-3 flex items-center justify-end gap-2 font-mono text-xs uppercase tracking-[0.18em] text-bone-muted group-hover:text-crimson-text md:col-span-1">
+                  <span className="relative col-span-3 flex items-center justify-end gap-2 font-mono text-xs tracking-[0.04em] text-bone-muted group-hover:text-bone md:col-span-1">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </Link>
@@ -233,7 +201,7 @@ export function HomePage() {
                     <img
                       src={p.cover}
                       alt={p.title[lang]}
-                      className="h-full w-full object-cover opacity-80 transition-[transform,opacity] duration-500 group-hover:scale-[1.03] group-hover:opacity-100"
+                      className="h-full w-full object-cover opacity-80 transition-opacity duration-300 group-hover:opacity-100"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" />
                     <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5">
@@ -245,7 +213,7 @@ export function HomePage() {
                           {p.title[lang]}
                         </p>
                       </div>
-                      <span className="flex h-10 w-10 items-center justify-center border border-line bg-ink/60 text-bone backdrop-blur transition-colors group-hover:border-crimson group-hover:text-crimson-text">
+                      <span className="flex h-10 w-10 items-center justify-center border border-line bg-ink/60 text-bone backdrop-blur transition-colors group-hover:border-bone group-hover:text-bone">
                         <ArrowUpRight className="h-4 w-4" />
                       </span>
                     </div>
@@ -280,12 +248,12 @@ export function HomePage() {
                 <li className="group relative h-full overflow-hidden border border-line bg-ink p-6">
                   {/* Numéro géant en arrière-plan */}
                   <span
-                    className="pointer-events-none absolute -right-2 -top-6 select-none font-display text-[4rem] font-extrabold leading-none text-bone opacity-[0.04] transition-opacity duration-500 group-hover:opacity-[0.08]"
+                    className="pointer-events-none absolute -right-2 -top-6 select-none font-display text-[4rem] font-semibold leading-none text-bone opacity-[0.04] transition-opacity duration-500 group-hover:opacity-[0.08]"
                     aria-hidden
                   >
                     {step.number}
                   </span>
-                  <span className="relative font-mono text-xs uppercase tracking-[0.18em] text-crimson-text">
+                  <span className="relative font-mono text-xs tracking-[0.04em] text-bone-muted">
                     {step.number}
                   </span>
                   <h3 className="display relative mt-4 text-2xl">{step.title[lang]}</h3>
@@ -298,7 +266,7 @@ export function HomePage() {
       </section>
 
       {/* ───────────────────────── LOGO BUILD (points construisent le logo au scroll) ───────────────────────── */}
-      <LogoBuildSection />
+      <SignatureSection />
 
       {/* ───────────────────────── FAQ ───────────────────────── */}
       <section className="border-t border-line bg-bg-2 py-8 lg:py-12">
@@ -322,9 +290,9 @@ export function HomePage() {
             ].map((faq, i) => (
               <Reveal key={i} delay={i * 0.05}>
                 <details className="group border border-line">
-                  <summary className="flex cursor-pointer items-center justify-between p-5 font-mono text-sm uppercase tracking-wider text-bone transition-colors hover:text-crimson-text">
+                  <summary className="flex cursor-pointer items-center justify-between p-5 font-mono text-sm tracking-[0.04em] text-bone transition-colors hover:text-bone">
                     {faq.q}
-                    <span className="text-crimson-text transition-transform group-open:rotate-45">+</span>
+                    <span className="text-bone-muted transition-transform group-open:rotate-45">+</span>
                   </summary>
                   <div className="px-5 pb-5 text-sm leading-relaxed text-bone-muted">
                     {faq.a}
@@ -340,9 +308,7 @@ export function HomePage() {
       <section className="section py-8 lg:py-12">
         <div className="container-px">
           <Reveal depth>
-            <div className="sculptural relative overflow-hidden border border-line bg-bg-2 px-6 py-12 text-center md:px-12 md:py-16">
-              {/* Nuage de points 3D avec dissolution (effet escolhadigital) */}
-              <DissolvePoints variant="signature" />
+            <div className="relative overflow-hidden border border-line bg-bg-2 px-6 py-12 text-center md:px-12 md:py-16">
               <div className="relative z-10">
                 <h2 className="display mx-auto max-w-[14ch] text-2xl md:text-3xl lg:text-4xl">
                   {t("cta.title")}
@@ -351,12 +317,10 @@ export function HomePage() {
                   {t("cta.subtitle")}
                 </p>
                 <div className="mt-10 flex justify-center">
-                  <Magnetic strength={0.2}>
-                    <Link href="/contact" className="btn-crimson">
-                      {t("cta.button")}
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </Link>
-                  </Magnetic>
+                  <Link href="/contact" className="btn-crimson">
+                    {t("cta.button")}
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </Link>
                 </div>
               </div>
             </div>
@@ -367,71 +331,17 @@ export function HomePage() {
   );
 }
 
-/** Section dédiée : les petits points construisent le logo PHIKRA au défilement. */
-function LogoBuildSection() {
-  const lang = useApp((s) => s.lang) as Lang;
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-  // Le logo se forme plus tôt (0.05→0.45) pour rester visible avant de quitter la zone
-  const progress = useTransform(scrollYProgress, [0.05, 0.45], [0, 1]);
-  const [p, setP] = useState(0);
-  const lastPercent = useRef(-1);
-
-  // Only re-render when the displayed percentage changes, not on every scroll frame.
-  useEffect(() => {
-    const unsub = progress.on("change", (v) => {
-      const percent = Math.round(v * 100);
-      if (percent !== lastPercent.current) {
-        lastPercent.current = percent;
-        setP(v);
-      }
-    });
-    return () => unsub();
-  }, [progress]);
-
+/** A quiet typographic signature after the work. */
+function SignatureSection() {
   return (
-    <section ref={sectionRef} className="relative flex min-h-[80vh] items-center justify-center overflow-hidden border-t border-line bg-bg-2">
-      {/* Points 3D qui construisent le logo */}
-      <LogoPoints scrollProgress={p} />
-
-      {/* Voile sombre derrière le texte pour garantir la lisibilité */}
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 z-[8] h-[45%]"
-        style={{ background: "linear-gradient(180deg, rgba(5,3,4,0.85) 0%, rgba(5,3,4,0.4) 70%, transparent 100%)" }}
-        aria-hidden
-      />
-
-      {/* Texte explicatif superposé en haut — libère le centre pour le logo */}
-      <div className="container-px absolute inset-x-0 top-0 z-10 flex flex-col items-center pt-20 text-center md:pt-28">
+    <section className="section border-t border-line bg-bg-2">
+      <div className="container-px">
+        <SectionLabel number="05/" label="Signature" />
         <Reveal>
-          <SectionLabel number="05/" label="Signature" />
-        </Reveal>
-        <Reveal delay={0.1}>
-          <h2
-            className="display mt-5 max-w-[12ch] text-xl md:text-2xl lg:text-3xl"
-            style={{ textShadow: "0 2px 30px rgba(0,0,0,0.9)" }}
-          >
+          <h2 className="display mt-8 max-w-[18ch] text-3xl md:text-4xl lg:text-5xl">
             Une idée prend forme.
           </h2>
         </Reveal>
-      </div>
-
-      {/* Indicateur de progression en bas */}
-      <div
-        className="container-px absolute inset-x-0 bottom-0 z-10 flex items-center justify-center gap-3 pb-16 md:pb-20"
-        style={{ textShadow: "0 1px 10px rgba(0,0,0,0.8)" }}
-      >
-        <span className="label-mono text-bone">{lang === "fr" ? "L’IDÉE SE RASSEMBLE" : "THE IDEA GATHERS"}</span>
-        <div className="h-px w-20 overflow-hidden bg-line md:w-32">
-          <motion.div
-            className="h-full bg-crimson"
-            style={{ scaleX: progress, transformOrigin: "left" }}
-          />
-        </div>
-        <span className="label-mono tabular-nums text-bone">{Math.round(p * 100)}%</span>
       </div>
     </section>
   );

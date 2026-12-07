@@ -64,8 +64,6 @@
   --radius-lg: 8px;
   --radius-xl: 14px;
 
-  --animate-marquee: marquee 40s linear infinite;
-  --animate-blink: blink 1.4s steps(2, start) infinite;
   --color-hover: var(--hover);
   --color-active: var(--active);
   --color-selected: var(--selected);
@@ -210,12 +208,10 @@
     outline-color: color-mix(in srgb, var(--crimson) 60%, transparent);
   }
 
-  /* Focus states custom — ring cramoisi glow (accessibilité + design) */
   :focus-visible {
     outline: 2px solid var(--crimson);
     outline-offset: 3px;
     border-radius: 2px;
-    box-shadow: 0 0 12px color-mix(in srgb, var(--crimson) 30%, transparent);
   }
 
   html {
@@ -292,33 +288,25 @@
   .label-mono {
     font-family: var(--font-mono-jb), ui-monospace, monospace;
     font-size: 0.75rem;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.04em;
     line-height: 1.4;
-    text-transform: uppercase;
     color: var(--text-dim);
   }
 
   .display {
     font-family: var(--font-sora), sans-serif;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: -0.015em;
     line-height: 1.1;
   }
 
-  /* Hero-only script: the logo's warm ink, with a restrained crimson halo. */
   .hero-script {
     font-family: var(--font-great-vibes), cursive;
     font-weight: 400;
     letter-spacing: 0;
-    text-transform: none;
     line-height: 1.12;
-    text-shadow:
-      0 0 18px color-mix(in srgb, var(--crimson) 24%, transparent),
-      0 0 48px color-mix(in srgb, var(--crimson) 12%, transparent);
   }
 
-  /* CTA « edge » : outline cramoisi avec slide-fill au hover */
   .btn-crimson {
     display: inline-flex;
     align-items: center;
@@ -326,49 +314,20 @@
     gap: 0.5rem;
     padding: 0.9rem 1.5rem;
     min-height: 44px;
-    background: transparent;
-    color: var(--crimson-text);
+    background: var(--text);
+    color: var(--bg);
     font-family: var(--font-mono-jb), monospace;
     font-size: 0.75rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: 0.04em;
     white-space: nowrap;
-    border: 1px solid var(--crimson);
-    transition: color 0.3s ease, box-shadow 0.3s ease, transform 0.25s ease;
+    border: 1px solid var(--text);
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     cursor: pointer;
-    position: relative;
-    overflow: hidden;
-    z-index: 1;
-  }
-  .btn-crimson::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--crimson);
-    transform: translateX(-101%);
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    z-index: -1;
   }
   .btn-crimson:hover {
+    background: var(--crimson);
+    border-color: var(--crimson);
     color: var(--on-accent);
-    box-shadow: 0 0 30px color-mix(in srgb, var(--crimson) 30%, transparent);
-    transform: translateY(-1px);
-  }
-  .btn-crimson:hover::before {
-    transform: translateX(0);
-  }
-
-  /* Profondeur sculpturale — conteneurs qui semblent posés sur le graphite (charte 700gsm) */
-  .sculptural {
-    box-shadow:
-      0 1px 0 color-mix(in srgb, var(--text) 4%, transparent) inset,
-      0 30px 60px -20px rgba(0, 0, 0, 0.8),
-      0 10px 20px -10px rgba(0, 0, 0, 0.6);
-  }
-
-  /* The approach strip is framed like a length of 35mm film. */
-  .film-strip {
-    box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.35);
   }
 
   .film-perfs {
@@ -401,18 +360,16 @@
     color: var(--text);
     font-family: var(--font-mono-jb), monospace;
     font-size: 0.75rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: 0.04em;
     white-space: nowrap;
     border: 1px solid var(--line-strong);
-    transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
     cursor: pointer;
   }
   .btn-ghost:hover {
-    border-color: var(--crimson);
-    color: var(--crimson-text);
-    background: color-mix(in srgb, var(--crimson) 6%, transparent);
-    transform: translateY(-1px);
+    border-color: var(--text);
+    color: var(--text);
+    background: var(--bg-elevated);
   }
 
   /* Keep the primary label on one line on the narrowest phones. */
@@ -421,7 +378,7 @@
     .btn-ghost {
       padding-left: 1rem;
       padding-right: 1rem;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.04em;
     }
   }
 
@@ -446,26 +403,10 @@
     transform-origin: left;
   }
 
-  /* The logo glow follows the accent token rather than a duplicated rgba. */
-  .logo-glow:hover {
-    filter: drop-shadow(0 0 12px color-mix(in srgb, var(--crimson) 40%, transparent));
-  }
-
   .hairline {
     width: 100%;
     height: 1px;
     background: var(--line);
-  }
-
-  .vignette {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: radial-gradient(
-      ellipse at center,
-      transparent 40%,
-      rgba(0, 0, 0, 0.55) 100%
-    );
   }
 
   .writing-vertical {
@@ -488,42 +429,8 @@ nextjs-portal,
 }
 
 /* ----------------------------------------------------------------------------
-   Grain overlay (apply on body via .grain)
----------------------------------------------------------------------------- */
-.grain::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0.09;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
-}
-
-/* ----------------------------------------------------------------------------
    Keyframes
 ---------------------------------------------------------------------------- */
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes blink {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
-  }
-}
-
 /* ----------------------------------------------------------------------------
    Reduced motion
 ---------------------------------------------------------------------------- */

@@ -49,14 +49,14 @@ export function LanguageSwitcher() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label={`Changer de langue / Change language — ${currentLanguage}`}
-        className="group inline-flex min-h-[44px] items-center gap-1.5 font-mono text-xs uppercase tracking-[0.18em] text-bone-muted transition-colors hover:text-bone"
+        className="group inline-flex min-h-[44px] items-center gap-1.5 font-mono text-xs tracking-[0.04em] text-bone-muted transition-colors hover:text-bone"
       >
-        <Globe className="h-3.5 w-3.5 text-crimson-text" />
+        <Globe className="h-3.5 w-3.5 text-bone-muted" />
         <span
           aria-current={lang === "fr" ? "true" : undefined}
           className={
             lang === "fr"
-              ? "text-bone underline decoration-crimson-text underline-offset-4"
+              ? "text-bone underline decoration-bone underline-offset-4"
               : "text-bone-dim"
           }
         >
@@ -67,7 +67,7 @@ export function LanguageSwitcher() {
           aria-current={lang === "en" ? "true" : undefined}
           className={
             lang === "en"
-              ? "text-bone underline decoration-crimson-text underline-offset-4"
+              ? "text-bone underline decoration-bone underline-offset-4"
               : "text-bone-dim"
           }
         >
@@ -108,14 +108,14 @@ export function LanguageSwitcher() {
                       langs.length;
                     optionRefs.current[next]?.focus();
                   }}
-                  className={`flex w-full items-center justify-between gap-3 px-3 py-2 text-left font-mono text-xs uppercase tracking-[0.18em] transition-colors ${
+                  className={`flex w-full items-center justify-between gap-3 px-3 py-2 text-left font-mono text-xs tracking-[0.04em] transition-colors ${
                     lang === l.code
-                      ? "text-crimson-text"
+                      ? "text-bone"
                       : "text-bone-muted hover:text-bone"
                   }`}
                 >
                   <span>{l.label}</span>
-                  {lang === l.code && <Check className="h-3.5 w-3.5 text-crimson-text" aria-hidden />}
+                  {lang === l.code && <Check className="h-3.5 w-3.5 text-bone" aria-hidden />}
                 </button>
               </li>
             ))}

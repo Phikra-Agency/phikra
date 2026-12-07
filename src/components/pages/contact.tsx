@@ -106,7 +106,7 @@ export function ContactPage({
           </Reveal>
           <Reveal delay={0.1} className="mt-6">
             <p className="flex items-center gap-2 max-w-md text-bone-muted">
-              <Clock className="h-4 w-4 shrink-0 text-crimson-text" />
+              <Clock className="h-4 w-4 shrink-0 text-bone-muted" />
               {t("contact.subtitle")}
             </p>
           </Reveal>
@@ -119,9 +119,9 @@ export function ContactPage({
           {/* Form */}
           <div className="lg:col-span-8">
             {status === "ok" ? (
-              <div className="sculptural flex flex-col items-center border border-crimson/40 bg-bg-2 p-12 text-center">
-                <div className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-crimson">
-                  <Check className="h-8 w-8 text-crimson-text" />
+              <div className="flex flex-col items-center border border-success/40 bg-bg-2 p-12 text-center">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-success">
+                  <Check className="h-8 w-8 text-success" />
                 </div>
                 <p className="display mt-6 text-2xl md:text-3xl">{t("form.success")}</p>
                 <p className="mt-3 max-w-sm text-sm text-bone-muted">
@@ -339,7 +339,7 @@ export function ContactPage({
         <div className="container-px">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-bone-muted hover:text-crimson-text"
+            className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.04em] text-bone-muted hover:text-bone"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             {t("common.back")}

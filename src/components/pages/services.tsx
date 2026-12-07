@@ -6,7 +6,6 @@ import { useApp } from "@/stores/use-app";
 import { useT } from "@/components/site/use-t";
 import { Reveal } from "@/components/site/reveal";
 import { SectionLabel } from "@/components/site/section-label";
-import { Magnetic } from "@/components/site/magnetic";
 import { services, type Lang } from "@/lib/content";
 
 export function ServicesPage() {
@@ -53,7 +52,7 @@ export function ServicesPage() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" />
                     <div className="absolute left-5 top-5">
-                      <span className="font-mono text-xs uppercase tracking-[0.18em] text-bone">
+                      <span className="font-mono text-xs tracking-[0.04em] text-bone">
                         {s.number}
                       </span>
                     </div>
@@ -89,15 +88,13 @@ export function ServicesPage() {
 
                   <Reveal delay={0.24} y={20}>
                     <div className="mt-10">
-                      <Magnetic strength={0.2}>
-                        <Link
-                          href={`/contact?service=${encodeURIComponent(s.id)}`}
-                          className="btn-ghost"
-                        >
-                          {t("services.contact")}
-                          <ArrowUpRight className="h-3.5 w-3.5" />
-                        </Link>
-                      </Magnetic>
+                      <Link
+                        href={`/contact?service=${encodeURIComponent(s.id)}`}
+                        className="btn-ghost"
+                      >
+                        {t("services.contact")}
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </Link>
                     </div>
                   </Reveal>
                 </div>
@@ -118,12 +115,10 @@ export function ServicesPage() {
                 </h2>
                 <p className="mt-4 max-w-md text-bone-muted">{t("cta.subtitle")}</p>
               </div>
-              <Magnetic strength={0.2}>
-                <Link href="/contact" className="btn-crimson">
-                  {t("cta.button")}
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </Link>
-              </Magnetic>
+              <Link href="/contact" className="btn-crimson">
+                {t("cta.button")}
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
           </Reveal>
         </div>

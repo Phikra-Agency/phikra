@@ -1,7 +1,7 @@
 /**
  * JS mirror of the brand primitives in public/logo.svg and globals.css.
- * Canvas/WebGL and the inline SVG copy need concrete values, so update this
- * file whenever the logo or its CSS roles change.
+ * The inline SVG copy needs concrete values, so update this file whenever the
+ * logo or its CSS roles change.
  */
 export const BRAND_COLORS = {
   bone: "#e8ddd8",

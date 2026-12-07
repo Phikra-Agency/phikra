@@ -1,7 +1,5 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { useApp } from "@/stores/use-app";
@@ -9,36 +7,24 @@ import { useT } from "@/components/site/use-t";
 import { Reveal } from "@/components/site/reveal";
 import { SectionLabel } from "@/components/site/section-label";
 import { ScrollIndicator } from "@/components/site/scroll-indicator";
-import { Magnetic } from "@/components/site/magnetic";
 import { type Lang } from "@/lib/content";
 
 export function AgencyPage() {
   const t = useT();
   const lang = useApp((s) => s.lang) as Lang;
 
-  const coverRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: coverRef,
-    offset: ["start start", "end start"],
-  });
-  const coverY = useTransform(scrollYProgress, [0, 1], ["0%", "40%"]);
-
   return (
     <>
       {/* ───────── COVER ───────── */}
-      <section
-        ref={coverRef}
-        className="relative flex min-h-[90svh] items-end overflow-hidden"
-      >
-        <motion.div className="absolute inset-0" style={{ y: coverY }}>
+      <section className="relative flex min-h-[90svh] items-end overflow-hidden">
+        <div className="absolute inset-0">
           <img
             src="/images/hero-stage.png"
             alt=""
             className="h-full w-full object-cover opacity-50"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/30" />
-          <div className="vignette" />
-        </motion.div>
+        </div>
 
         <div className="container-px relative z-10 w-full pb-16 pt-24">
           <SectionLabel number="01/" label={t("agency.label")} />
@@ -81,25 +67,25 @@ export function AgencyPage() {
           <div className="md:col-span-8 space-y-8">
             <Reveal y={20}>
               <div className="grid gap-6 sm:grid-cols-2">
-                <div className="border-l border-crimson pl-5">
+                <div className="border-l border-line-strong pl-5">
                   <h3 className="display text-xl">{lang === "fr" ? "Penser avant de produire" : "Think before producing"}</h3>
                   <p className="mt-2 text-sm text-bone-muted">
                     {lang === "fr" ? "Aucune création sans stratégie." : "No creation without strategy."}
                   </p>
                 </div>
-                <div className="border-l border-crimson pl-5">
+                <div className="border-l border-line-strong pl-5">
                   <h3 className="display text-xl">{lang === "fr" ? "Le détail comme signature" : "Detail as signature"}</h3>
                   <p className="mt-2 text-sm text-bone-muted">
                     {lang === "fr" ? "La différence se joue au bord." : "The difference is at the edge."}
                   </p>
                 </div>
-                <div className="border-l border-crimson pl-5">
+                <div className="border-l border-line-strong pl-5">
                   <h3 className="display text-xl">{lang === "fr" ? "La sobriété comme luxe" : "Sobriety as luxury"}</h3>
                   <p className="mt-2 text-sm text-bone-muted">
                     {lang === "fr" ? "Chaque élément justifie sa place." : "Every element justifies its place."}
                   </p>
                 </div>
-                <div className="border-l border-crimson pl-5">
+                <div className="border-l border-line-strong pl-5">
                   <h3 className="display text-xl">{lang === "fr" ? "La collaboration franche" : "Honest collaboration"}</h3>
                   <p className="mt-2 text-sm text-bone-muted">
                     {lang === "fr" ? "La marque vous appartient." : "The brand belongs to you."}
@@ -122,12 +108,10 @@ export function AgencyPage() {
                 </h2>
                 <p className="mt-4 max-w-md text-bone-muted">{t("cta.subtitle")}</p>
               </div>
-              <Magnetic strength={0.2}>
-                <Link href="/contact" className="btn-crimson">
-                  {t("cta.button")}
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </Link>
-              </Magnetic>
+              <Link href="/contact" className="btn-crimson">
+                {t("cta.button")}
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
           </Reveal>
         </div>

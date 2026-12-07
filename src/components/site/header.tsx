@@ -9,7 +9,6 @@ import { useT } from "@/components/site/use-t";
 import { useLang } from "@/components/site/use-t";
 import { Logo } from "@/components/site/logo";
 import { LanguageSwitcher } from "@/components/site/language-switcher";
-import { Magnetic } from "@/components/site/magnetic";
 import { navItems } from "@/lib/content";
 import { activeView, pathFor } from "@/lib/routes";
 
@@ -71,13 +70,13 @@ export function Header() {
                   key={item.key}
                   href={pathFor(item.view)}
                   aria-current={active ? "page" : undefined}
-                  className={`group relative inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-[0.14em] transition-colors ${
+                  className={`group relative inline-flex min-h-[44px] items-center font-mono text-xs tracking-[0.04em] transition-colors ${
                     active ? "text-bone" : "text-bone-muted hover:text-bone"
                   }`}
                 >
                   {item.label[lang]}
                   {active && (
-                    <span className="absolute -bottom-1.5 left-0 right-0 h-px bg-crimson" />
+                    <span className="absolute -bottom-1.5 left-0 right-0 h-px bg-bone" />
                   )}
                 </Link>
               );
@@ -89,12 +88,10 @@ export function Header() {
             <div className="hidden md:flex md:items-center">
               <LanguageSwitcher />
             </div>
-            <Magnetic strength={0.25} className="hidden md:inline-block">
-              <Link href="/contact" className="btn-crimson whitespace-nowrap">
-                {t("nav.cta")}
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
-            </Magnetic>
+            <Link href="/contact" className="btn-ghost hidden whitespace-nowrap md:inline-flex">
+              {t("nav.cta")}
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
 
             {/* Mobile hamburger */}
             <button
@@ -159,12 +156,12 @@ export function Header() {
                       aria-current={active ? "page" : undefined}
                       className="group flex items-baseline gap-4 border-b border-line py-5 text-left"
                     >
-                      <span className="font-mono text-xs text-crimson-text">
+                      <span className="font-mono text-xs text-bone-muted">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <span
                         className={`display text-2xl transition-colors md:text-3xl lg:text-4xl ${
-                          active ? "text-crimson-text" : "text-bone group-hover:text-crimson-text"
+                          active ? "text-bone" : "text-bone-muted group-hover:text-bone"
                         }`}
                       >
                         {item.label[lang]}
