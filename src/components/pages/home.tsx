@@ -69,11 +69,11 @@ export function HomePage() {
       {/* ───────────────────────── APPROACH STRIP ───────────────────────── */}
       <section className="border-b border-line py-8">
         <div className="container-px">
-          <div className="film-strip relative overflow-hidden border border-line bg-bg-2 py-5">
+          <div className="film-strip">
             <div className="film-perfs film-perfs-top" aria-hidden />
             <div className="film-perfs film-perfs-bottom" aria-hidden />
 
-            <div className="relative mx-3 grid grid-cols-2 gap-px bg-line md:mx-5 md:grid-cols-4">
+            <div className="relative mx-3 grid grid-cols-2 gap-1 md:mx-5 md:grid-cols-4">
               {[
                 { num: "05", label: "Expertises" },
                 { num: "FR·EN", label: "Bilingue" },
@@ -83,16 +83,22 @@ export function HomePage() {
                 <Reveal
                   key={i}
                   delay={i * 0.08}
-                  className="film-frame relative bg-ink px-5 py-7 text-center md:px-6 md:text-left"
+                  className="film-frame px-5 py-7 text-center md:px-6 md:text-left"
                 >
                   <span
-                    className="absolute right-4 top-3 font-mono text-[0.58rem] tracking-[0.04em] text-crimson-text"
+                    className="absolute bottom-2.5 right-3.5 font-mono text-[0.58rem] tracking-[0.12em] text-[#3a250e]/70"
                     aria-hidden
                   >
-                    {String(i + 1).padStart(2, "0")}
+                    {String(i + 1).padStart(2, "0")}A
                   </span>
-                  <p className="display text-xl text-bone md:text-2xl lg:text-3xl">{item.num}</p>
-                  <p className="label-mono mt-1 text-bone-dim">{item.label}</p>
+                  <span
+                    className="absolute bottom-2.5 left-3.5 font-mono text-[0.55rem] uppercase tracking-[0.14em] text-[#3a250e]/55"
+                    aria-hidden
+                  >
+                    PHIKRA
+                  </span>
+                  <p className="display text-xl text-[#241509] md:text-2xl lg:text-3xl">{item.num}</p>
+                  <p className="label-mono mt-1 text-[#3d2911]">{item.label}</p>
                 </Reveal>
               ))}
             </div>
