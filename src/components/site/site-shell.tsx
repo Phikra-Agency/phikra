@@ -4,7 +4,6 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
-import { ScrollProgress } from "@/components/site/scroll-progress";
 import { BackToTop } from "@/components/site/back-to-top";
 import { legacyPathFromHash } from "@/lib/routes";
 
@@ -30,7 +29,6 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         >
           Aller au contenu
         </a>
-        <ScrollProgress />
         <BackToTop />
         <Header />
         <main id="main-content" className="flex-1" role="main">

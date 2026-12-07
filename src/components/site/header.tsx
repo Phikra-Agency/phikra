@@ -2,13 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useT } from "@/components/site/use-t";
 import { useLang } from "@/components/site/use-t";
-import { Logo } from "@/components/site/logo";
-import { LanguageSwitcher } from "@/components/site/language-switcher";
+import { LogoIcon } from "@/components/site/logo-icon";
 import { navItems } from "@/lib/content";
 import { activeView, pathFor } from "@/lib/routes";
 
@@ -59,31 +58,19 @@ export function Header() {
         }`}
       >
         <div className="container-px flex h-16 items-center justify-between md:h-20">
-          <Logo size="md" />
+          <LogoIcon size="md" />
 
-          {/* Right cluster — aligned vertically */}
-          <div className="flex items-center gap-4">
-            <div className="hidden md:flex md:items-center">
-              <LanguageSwitcher />
-            </div>
-            <Link href="/contact" className="btn-ghost hidden whitespace-nowrap md:inline-flex">
-              {t("nav.cta")}
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
-
-            {/* Mobile hamburger */}
-            <button
-              ref={menuButtonRef}
-              type="button"
-              onClick={() => setMenuOpen(true)}
-              className="inline-flex h-11 w-11 items-center justify-center text-bone"
-              aria-label={t("common.menu")}
-              aria-expanded={menuOpen}
-              aria-controls="mobile-menu"
-            >
-              <Menu className="h-5 w-5" />
-            </button>
-          </div>
+          <button
+            ref={menuButtonRef}
+            type="button"
+            onClick={() => setMenuOpen(true)}
+            className="inline-flex h-11 w-11 items-center justify-center text-bone"
+            aria-label={t("common.menu")}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+          >
+            <Menu className="h-5 w-5" />
+          </button>
         </div>
       </header>
 
@@ -102,7 +89,7 @@ export function Header() {
             className="fixed inset-0 z-[70] flex flex-col bg-ink"
           >
             <div className="container-px flex h-16 items-center justify-between md:h-20">
-              <Logo size="md" onClick={() => setMenuOpen(false)} />
+              <LogoIcon size="sm" onClick={() => setMenuOpen(false)} />
               <button
                 ref={closeButtonRef}
                 type="button"
@@ -150,17 +137,7 @@ export function Header() {
               })}
             </nav>
 
-            <div className="container-px flex flex-col items-stretch gap-4 border-t border-line py-6 sm:flex-row sm:items-center sm:justify-between">
-              <LanguageSwitcher />
-              <Link
-                href="/contact"
-                onClick={() => setMenuOpen(false)}
-                className="btn-crimson w-full justify-center sm:w-auto"
-              >
-                {t("nav.cta")}
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
+
           </motion.div>
         )}
       </AnimatePresence>
