@@ -25,7 +25,7 @@ export function HomePage() {
   return (
     <>
       {/* ───────────────────────── HERO ───────────────────────── */}
-      <section className="relative flex min-h-[100svh] items-center justify-center overflow-hidden">
+      <section className="relative isolate flex min-h-[100svh] items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
           <TheaterScene />
         </div>
@@ -39,6 +39,9 @@ export function HomePage() {
           }}
           aria-hidden
         />
+
+        {/* Grain sits above the film and scrim, below the copy. */}
+        <div className="hero-noise" aria-hidden />
 
         <div className="container-px relative z-10 flex w-full flex-col items-center px-6 py-28 text-center">
           <div className="mb-8 flex items-center justify-center gap-4">
