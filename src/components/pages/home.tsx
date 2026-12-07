@@ -44,11 +44,6 @@ export function HomePage() {
         <div className="hero-noise" aria-hidden />
 
         <div className="container-px relative z-10 flex w-full flex-col items-center px-6 py-28 text-center">
-          <div className="mb-8 flex items-center justify-center gap-4">
-            <span className="h-px w-8 bg-bone-dim" />
-            <span className="label-mono text-bone">{t("hero.eyebrow")}</span>
-          </div>
-
           <h1 className="hero-script mx-auto max-w-[22ch] text-[2.5rem] leading-[1.12] min-[360px]:text-[2.85rem] sm:text-5xl md:text-6xl lg:text-7xl xl:text-[6.25rem]">
             <Reveal as="span" className="block" y={18} immediate delay={0.4}>
               {t("hero.title1")}
