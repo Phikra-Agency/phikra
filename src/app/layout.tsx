@@ -155,17 +155,7 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${sora.variable} ${jetbrainsMono.variable} ${greatVibes.variable} grain antialiased bg-background text-foreground`}
       >
-        {/* Hide the intro splash before first paint for repeat visitors (no hydration mismatch). */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "try{if(sessionStorage.getItem('phikra-intro-seen'))document.documentElement.classList.add('phikra-intro-seen')}catch(e){}",
-          }}
-        />
-        {/* Never trap a no-JS visitor behind the curtain. */}
-        <noscript>
-          <style>{`[data-intro]{display:none!important}`}</style>
-        </noscript>
+
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

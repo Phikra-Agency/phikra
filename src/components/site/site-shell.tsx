@@ -6,8 +6,6 @@ import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
 import { ScrollProgress } from "@/components/site/scroll-progress";
 import { Cursor } from "@/components/site/cursor";
-import { PageTransition } from "@/components/site/page-transition";
-import { LoadingScreen } from "@/components/site/loading-screen";
 import { BackToTop } from "@/components/site/back-to-top";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { legacyPathFromHash } from "@/lib/routes";
@@ -27,7 +25,6 @@ function HashRedirect() {
 export function SiteShell({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <LoadingScreen />
       <div className="relative flex min-h-screen flex-col">
         <a
           href="#main-content"
@@ -41,7 +38,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         <SmoothScroll />
         <Header />
         <main id="main-content" className="flex-1" role="main">
-          <PageTransition>{children}</PageTransition>
+          {children}
         </main>
         <Footer />
       </div>

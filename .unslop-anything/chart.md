@@ -21,7 +21,6 @@ They decide in seconds whether the studio is credible, then look for the work an
 ## Accepted
 - `tracked-caps-label`: the mono uppercase label with letter spacing is the studio's editorial system, used consistently across nav, metadata and section markers. Kept as brand, 2026-12-01.
 - `glow-shadow`: the crimson focus glow and button glow come from the "neon crimson edge" brand. Kept as brand, 2026-12-01.
-- Curtain preloader: first visit only, graphite-wine velvet, 1.5s staggered pleat gather. Skipped for repeat sessions and reduced motion, 2026-12-02.
 - `hover-scale` on project imagery: the image zooms inside a fixed frame, a portfolio convention, not a card that changes layout. Kept, 2026-12-01.
 - Demo projects, demo contact details and legal placeholders: the site is explicitly labelled "Site de démonstration" until real content arrives.
 
