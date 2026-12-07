@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, ArrowDown } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { useApp } from "@/stores/use-app";
 import { useT } from "@/components/site/use-t";
@@ -25,28 +25,28 @@ export function HomePage() {
   return (
     <>
       {/* ───────────────────────── HERO ───────────────────────── */}
-      <section className="relative flex min-h-[100svh] items-end overflow-hidden">
+      <section className="relative flex min-h-[100svh] items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
           <TheaterScene />
         </div>
 
-        {/* Voile sombre pour la lisibilité du texte (côté gauche + bas) */}
+        {/* Square-style scrim: light at the edges, deepest behind the type, ink at the fold. */}
         <div
           className="pointer-events-none absolute inset-0 z-[1]"
           style={{
             background:
-              "linear-gradient(105deg, rgba(5,3,4,0.92) 0%, rgba(5,3,4,0.7) 35%, rgba(5,3,4,0.3) 62%, transparent 100%), linear-gradient(180deg, transparent 50%, rgba(5,3,4,0.85) 100%)",
+              "linear-gradient(180deg, rgba(5,3,4,0.62) 0%, rgba(5,3,4,0.22) 12%, transparent 26%), radial-gradient(ellipse 62% 56% at 50% 46%, rgba(5,3,4,0.55) 0%, rgba(5,3,4,0.2) 62%, transparent 100%), linear-gradient(180deg, rgba(5,3,4,0.28) 0%, rgba(5,3,4,0.08) 55%, rgba(5,3,4,0.78) 100%)",
           }}
           aria-hidden
         />
 
-        <div className="container-px relative z-10 w-full pb-16 pt-28 md:pb-20">
-          <div className="mb-8 flex items-center gap-4">
+        <div className="container-px relative z-10 flex w-full flex-col items-center px-6 py-28 text-center">
+          <div className="mb-8 flex items-center justify-center gap-4">
             <span className="h-px w-8 bg-bone-dim" />
-            <span className="label-mono">{t("hero.eyebrow")}</span>
+            <span className="label-mono text-bone">{t("hero.eyebrow")}</span>
           </div>
 
-          <h1 className="hero-script max-w-[22ch] text-[2.5rem] leading-[1.12] min-[360px]:text-[2.85rem] sm:text-5xl md:text-6xl lg:text-7xl xl:text-[6.25rem]">
+          <h1 className="hero-script mx-auto max-w-[22ch] text-[2.5rem] leading-[1.12] min-[360px]:text-[2.85rem] sm:text-5xl md:text-6xl lg:text-7xl xl:text-[6.25rem]">
             <Reveal as="span" className="block" y={18} immediate delay={0.4}>
               {t("hero.title1")}
             </Reveal>
@@ -55,27 +55,30 @@ export function HomePage() {
             </Reveal>
           </h1>
 
-          <div className="mt-10 flex flex-col items-start gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <p className="max-w-md text-bone-muted leading-relaxed">
-              {t("hero.paragraph")}
-            </p>
+          <p className="mx-auto mt-8 max-w-xl text-bone leading-relaxed">
+            {t("hero.paragraph")}
+          </p>
 
-            <div className="flex flex-wrap items-center gap-3">
-              <Link href="/contact" className="btn-crimson">
-                {t("hero.cta1")}
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
-              <Link href="/travaux" className="btn-ghost">
-                {t("hero.cta2")}
-              </Link>
-            </div>
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+            <Link href="/contact" className="btn-crimson rounded-full">
+              {t("hero.cta1")}
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+            <Link href="/travaux" className="btn-ghost rounded-full border-bone/30 bg-ink/80">
+              {t("hero.cta2")}
+            </Link>
           </div>
         </div>
 
-        {/* Scroll hint */}
-        <div className="container-px absolute bottom-6 left-0 hidden items-center gap-2 md:flex">
-          <ArrowDown className="h-3.5 w-3.5 text-bone-muted" />
-          <span className="label-mono">{t("hero.scroll")}</span>
+        {/* A quiet disciplines strip, in the place Square puts its merchant logos. */}
+        <div className="container-px absolute inset-x-0 bottom-7 z-10 hidden items-center justify-between gap-6 md:flex">
+          {categories
+            .filter((category) => category.id !== "all")
+            .map((category) => (
+              <span key={category.id} className="label-mono text-bone">
+                {category.label[lang]}
+              </span>
+            ))}
         </div>
       </section>
 

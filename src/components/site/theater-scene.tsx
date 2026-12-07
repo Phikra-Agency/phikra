@@ -84,16 +84,6 @@ export function TheaterScene() {
         />
       )}
 
-      {/* Darkening gradient for text legibility (left side + bottom) */}
-      <div
-        className="pointer-events-none absolute inset-0 z-[1]"
-        style={{
-          background:
-            "linear-gradient(105deg, rgba(5,3,4,0.92) 0%, rgba(5,3,4,0.65) 35%, rgba(5,3,4,0.2) 62%, transparent 100%), linear-gradient(180deg, transparent 40%, rgba(5,3,4,0.7) 100%)",
-        }}
-        aria-hidden
-      />
-
     </div>
   );
 }

@@ -28,7 +28,7 @@ export function LogoIcon({ onClick, size = "md", className = "" }: LogoIconProps
       href="/"
       onClick={onClick}
       aria-label="PHIKRA — Accueil"
-      className={`inline-flex items-center text-crimson ${className}`}
+      className={`inline-flex items-center text-bone ${className}`}
     >
       <svg
         viewBox="40 200 520 200"
