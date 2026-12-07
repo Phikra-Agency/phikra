@@ -52,20 +52,6 @@ export function HomePage() {
               {t("hero.titleAccent")}
             </Reveal>
           </h1>
-
-          <p className="mx-auto mt-8 max-w-xl text-bone leading-relaxed">
-            {t("hero.paragraph")}
-          </p>
-
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-            <Link href="/contact" className="btn-crimson rounded-full">
-              {t("hero.cta1")}
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
-            <Link href="/travaux" className="btn-ghost rounded-full border-bone/30 bg-ink/80">
-              {t("hero.cta2")}
-            </Link>
-          </div>
         </div>
 
         {/* A quiet disciplines strip, in the place Square puts its merchant logos. */}
