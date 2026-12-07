@@ -7,6 +7,7 @@ import { siteConfig } from "@/lib/site-config";
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
+  axes: ["opsz"],
   display: "swap",
 });
 

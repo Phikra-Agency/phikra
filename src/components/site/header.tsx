@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useT } from "@/components/site/use-t";
 import { useLang } from "@/components/site/use-t";
 import { LogoIcon } from "@/components/site/logo-icon";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { navItems } from "@/lib/content";
 import { activeView, pathFor } from "@/lib/routes";
 
@@ -101,41 +102,49 @@ export function Header() {
               </button>
             </div>
 
-            <nav className="flex flex-1 flex-col justify-center px-6">
-              {navItems.map((item, i) => {
-                const active = view === item.view;
-                return (
-                  <motion.div
-                    key={item.key}
-                    initial={{ opacity: 0, y: 18 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                      duration: 0.4,
-                      delay: 0.06 * i + 0.1,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                  >
-                    <Link
-                      href={pathFor(item.view)}
-                      onClick={() => setMenuOpen(false)}
-                      aria-current={active ? "page" : undefined}
-                      className="group flex items-baseline gap-4 border-b border-line py-5 text-left"
-                    >
-                      <span className="font-mono text-xs text-bone-muted">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <span
-                        className={`display text-2xl transition-colors md:text-3xl lg:text-4xl ${
-                          active ? "text-bone" : "text-bone-muted group-hover:text-bone"
-                        }`}
+            <ScrollArea
+              orientation="vertical"
+              className="min-h-0 flex-1"
+              viewportClassName="container-px"
+            >
+              <div className="flex min-h-full flex-col py-6">
+                <nav className="my-auto flex flex-col">
+                  {navItems.map((item, i) => {
+                    const active = view === item.view;
+                    return (
+                      <motion.div
+                        key={item.key}
+                        initial={{ opacity: 0, y: 18 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                          duration: 0.4,
+                          delay: 0.06 * i + 0.1,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
                       >
-                        {item.label[lang]}
-                      </span>
-                    </Link>
-                  </motion.div>
-                );
-              })}
-            </nav>
+                        <Link
+                          href={pathFor(item.view)}
+                          onClick={() => setMenuOpen(false)}
+                          aria-current={active ? "page" : undefined}
+                          className="group flex items-baseline gap-4 border-b border-line py-5 text-left"
+                        >
+                          <span className="font-mono text-xs text-bone-muted">
+                            {String(i + 1).padStart(2, "0")}
+                          </span>
+                          <span
+                            className={`display text-2xl transition-colors md:text-3xl lg:text-4xl ${
+                              active ? "text-bone" : "text-bone-muted group-hover:text-bone"
+                            }`}
+                          >
+                            {item.label[lang]}
+                          </span>
+                        </Link>
+                      </motion.div>
+                    );
+                  })}
+                </nav>
+              </div>
+            </ScrollArea>
 
 
           </motion.div>

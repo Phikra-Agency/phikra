@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "motion/react";
 
 /**
  * TheaterScene — video hero with premium quality + seamless smooth loop.
@@ -23,31 +23,32 @@ export function TheaterScene() {
   const [loopFade, setLoopFade] = useState(0); // 0 = visible, 1 = black
 
   useEffect(() => {
-    const v = videoRef.current;
-    if (!v) return;
+    const current = videoRef.current;
+    if (!current) return;
+    const video: HTMLVideoElement = current;
 
     function onCanPlay() {
-      v.play?.().catch(() => {});
+      video.play?.().catch(() => {});
     }
 
     function onTimeUpdate() {
       // Crossfade to black in the last 1.5 seconds, then fade back in at loop
-      const remaining = v.duration - v.currentTime;
+      const remaining = video.duration - video.currentTime;
       if (remaining < 1.5) {
         setLoopFade(1 - remaining / 1.5);
-      } else if (v.currentTime < 1.0) {
+      } else if (video.currentTime < 1.0) {
         // Fade in from black at the start (after loop)
-        setLoopFade(1 - v.currentTime / 1.0);
+        setLoopFade(1 - video.currentTime / 1.0);
       } else {
         setLoopFade(0);
       }
     }
 
-    v.addEventListener("canplay", onCanPlay);
-    v.addEventListener("timeupdate", onTimeUpdate);
+    video.addEventListener("canplay", onCanPlay);
+    video.addEventListener("timeupdate", onTimeUpdate);
     return () => {
-      v.removeEventListener("canplay", onCanPlay);
-      v.removeEventListener("timeupdate", onTimeUpdate);
+      video.removeEventListener("canplay", onCanPlay);
+      video.removeEventListener("timeupdate", onTimeUpdate);
     };
   }, []);
 
