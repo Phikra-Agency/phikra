@@ -101,40 +101,6 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* ───────────────────────── APPROACH STRIP ───────────────────────── */}
-      <section className="border-b border-line py-8">
-        <div className="container-px">
-          <div className="film-strip relative overflow-hidden border border-line bg-bg-2 py-5">
-            <div className="film-perfs film-perfs-top" aria-hidden />
-            <div className="film-perfs film-perfs-bottom" aria-hidden />
-
-            <div className="relative mx-3 grid grid-cols-2 gap-px bg-line md:mx-5 md:grid-cols-4">
-              {[
-                { num: "05", label: "Expertises" },
-                { num: "FR·EN", label: "Bilingue" },
-                { num: "CASA", label: "Casablanca" },
-                { num: "48h", label: "Réponse devis" },
-              ].map((item, i) => (
-                <Reveal
-                  key={i}
-                  delay={i * 0.08}
-                  className="film-frame relative bg-ink px-5 py-7 text-center md:px-6 md:text-left"
-                >
-                  <span
-                    className="absolute right-4 top-3 font-mono text-[0.58rem] tracking-[0.04em] text-crimson-text"
-                    aria-hidden
-                  >
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <p className="display text-xl text-bone md:text-2xl lg:text-3xl">{item.num}</p>
-                  <p className="label-mono mt-1 text-bone-dim">{item.label}</p>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* ───────────────────────── INTRO ───────────────────────── */}
       <section className="section py-8 lg:py-12">
         <div className="container-px">
