@@ -419,32 +419,14 @@
     color: var(--on-accent);
   }
 
-  /* Cinematic film strip — the frame geometry and perforation pattern
-     follow the reference: amber leader, bone sprocket holes, sepia frames. */
-  .film-strip {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    padding-block: 26px;
-    border-radius: 2px;
-    background-color: #876135;
-    background-image: url("/noise.svg");
-    background-size: 120px 120px;
-    background-blend-mode: overlay;
-    box-shadow:
-      0 14px 44px rgba(0, 0, 0, 0.42),
-      0 4px 14px rgba(0, 0, 0, 0.22);
-  }
-
   .film-perfs {
     position: absolute;
     left: 0;
     right: 0;
-    height: 22px;
-    z-index: 2;
+    height: 14px;
     pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='22' viewBox='0 0 28 22'%3E%3Crect x='6' y='5.5' width='16' height='11' rx='2.5' fill='%23e8ddd8'/%3E%3C/svg%3E");
-    background-size: 28px 22px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='14' viewBox='0 0 24 14'%3E%3Crect x='4' y='4' width='8' height='6' rx='1.5' fill='%23e8ddd8' fill-opacity='0.16'/%3E%3C/svg%3E");
+    background-size: 24px 14px;
     background-repeat: repeat-x;
     background-position: center;
   }
@@ -457,14 +439,94 @@
     bottom: 0;
   }
 
-  .film-frame {
-    position: relative;
+  /* Services film — a transparent strip cut across the bottom of the hero.
+     A darkroom-developing clip is blurred into a chemical wash; the
+     perforations and frame rules are the only opaque marks. */
+  .services-film {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 10;
+    height: 112px;
     overflow: hidden;
-    border-radius: 3px;
-    background:
-      radial-gradient(ellipse at center, transparent 42%, rgba(45, 22, 0, 0.52) 100%),
-      linear-gradient(180deg, #caa267 0%, #a87e44 100%);
-    box-shadow: inset 0 0 0 1px rgba(58, 34, 8, 0.38);
+    pointer-events: none;
+    border-top: 1px solid rgba(232, 221, 216, 0.14);
+    border-bottom: 1px solid rgba(232, 221, 216, 0.1);
+  }
+
+  .services-film-wash {
+    position: absolute;
+    inset: 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+  }
+
+  /* Keep the 12px labels readable on the brightest chemical bloom without
+     hiding the moving wash underneath. */
+  .services-film::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(5, 3, 4, 0.3) 0%, rgba(5, 3, 4, 0.42) 100%);
+  }
+
+  .services-film-chem {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.12);
+    opacity: 0.85;
+    filter: blur(7px) sepia(1) saturate(2) contrast(1.15) brightness(1.05);
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+  }
+
+  .services-film-perfs {
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    height: 20px;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='23' height='20' viewBox='0 0 23 20'%3E%3Crect x='5' y='5.5' width='13' height='9' rx='2' fill='%23e8ddd8' fill-opacity='0.62'/%3E%3C/svg%3E");
+    background-size: 23px 20px;
+    background-repeat: repeat-x;
+    background-position: center;
+  }
+
+  .services-film-perfs-top {
+    top: 0;
+  }
+
+  .services-film-perfs-bottom {
+    bottom: 0;
+  }
+
+  .services-film-frames {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    height: 100%;
+    align-items: center;
+  }
+
+  .services-film-frame {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    height: calc(100% - 40px);
+    border-left: 1px solid rgba(232, 221, 216, 0.12);
+    color: var(--text);
+    text-align: center;
+  }
+
+  .services-film-frame:first-child {
+    border-left: 0;
   }
 
   .btn-ghost {
