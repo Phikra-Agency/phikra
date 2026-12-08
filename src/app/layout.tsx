@@ -1,32 +1,34 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Sora, JetBrains_Mono, Great_Vibes } from "next/font/google";
+import { DM_Mono, Great_Vibes, Instrument_Sans, Newsreader } from "next/font/google";
 import "./globals.css";
 import { AppProvider } from "@/components/site/app-provider";
 import { siteConfig } from "@/lib/site-config";
 
-const inter = Inter({
-  variable: "--font-inter",
+const instrumentSans = Instrument_Sans({
+  variable: "--font-body-face",
   subsets: ["latin"],
-  axes: ["opsz"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
-const sora = Sora({
-  variable: "--font-sora",
+const newsreader = Newsreader({
+  variable: "--font-display-face",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-mono-jb",
+const dmMono = DM_Mono({
+  variable: "--font-mono-face",
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["300", "400", "500"],
   display: "swap",
 });
 
 // Hero-only script accent. Kept out of the display stack so the rest of the
-// site keeps Sora's editorial voice.
+// site keeps the display face's editorial voice.
 const greatVibes = Great_Vibes({
   variable: "--font-great-vibes",
   subsets: ["latin"],
@@ -154,7 +156,7 @@ export default function RootLayout({
   return (
     <html lang="fr" className="dark" suppressHydrationWarning>
       <body
-        className={`${inter.variable} ${sora.variable} ${jetbrainsMono.variable} ${greatVibes.variable} antialiased bg-background text-foreground`}
+        className={`${instrumentSans.variable} ${newsreader.variable} ${dmMono.variable} ${greatVibes.variable} antialiased bg-background text-foreground`}
       >
 
         <script

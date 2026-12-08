@@ -1,6 +1,6 @@
 # Chart
 
-Stack: Next.js 16 (App Router), React 19, Tailwind CSS 4, shadcn/ui, framer-motion
+Stack: Next.js 16 (App Router), React 19, Tailwind CSS 4, shadcn/ui, motion
 Platforms: web (desktop and mobile browsers)
 Routes: `/`, `/agence`, `/expertise`, `/travaux`, `/travaux/[slug]`, `/notes`, `/notes/[slug]`, `/contact`, `/mentions-legales`, `/confidentialite`
 Visits: on
@@ -15,7 +15,7 @@ They decide in seconds whether the studio is credible, then look for the work an
 
 ## Brand
 - Color: graphite `#0a0a0c`, logo bone `#e8ddd8`, logo crimson `#e50740` and a lighter text step `#ff3d5a`. Crimson is reserved for the logo, film frame numbers, focus, selection and errors. The logo SVG is the source; `src/app/globals.css` holds the roles.
-- Type: Sora for display, Inter for body, JetBrains Mono for labels and metadata, Great Vibes for the hero script. Display is sentence case at 600; labels are sentence case with light tracking.
+- Type: Newsreader for display, Instrument Sans for body, DM Mono for labels and metadata, Great Vibes for the hero script. Display is sentence case at 600; labels are sentence case with light tracking.
 - Keep: the dark-only editorial palette, the film-strip approach section, the Great Vibes hero and the quiet chrome. These are the studio's identity, not template leftovers.
 
 ## Accepted
