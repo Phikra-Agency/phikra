@@ -439,9 +439,10 @@
     bottom: 0;
   }
 
-  /* Services film — a transparent strip cut across the bottom of the hero.
-     A darkroom-developing clip is blurred into a chemical wash; the
-     perforations and frame rules are the only opaque marks. */
+  /* Services film — a physical strip resting across the bottom of the hero.
+     Amber emulsion panels, dark sprocket rails, chemical stains from the
+     darkroom clip, grain and dust. The panels keep a little transparency so
+     the hero film still breathes through them. */
   .services-film {
     position: absolute;
     inset-inline: 0;
@@ -450,26 +451,67 @@
     height: 112px;
     overflow: hidden;
     pointer-events: none;
-    border-top: 1px solid rgba(232, 221, 216, 0.14);
-    border-bottom: 1px solid rgba(232, 221, 216, 0.1);
+    isolation: isolate;
+    box-shadow: 0 -12px 34px rgba(0, 0, 0, 0.32);
+  }
+
+  .services-film-frames {
+    position: absolute;
+    inset: 20px 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 3px;
+    background: rgba(47, 26, 11, 0.95);
+  }
+
+  .services-film-frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 3px;
+    background:
+      radial-gradient(ellipse at center, transparent 46%, rgba(66, 33, 7, 0.38) 100%),
+      linear-gradient(180deg, rgba(216, 178, 122, 0.8) 0%, rgba(196, 154, 97, 0.8) 55%, rgba(171, 122, 66, 0.82) 100%);
+    box-shadow: inset 0 0 0 1px rgba(74, 42, 15, 0.45);
+  }
+
+  .services-film-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("/noise.svg");
+    background-size: 90px 90px;
+    opacity: 0.16;
+    mix-blend-mode: overlay;
+  }
+
+  .services-film-labels {
+    position: absolute;
+    inset: 20px 0;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 3px;
+    pointer-events: none;
+  }
+
+  .services-film-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1f1205;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-align: center;
   }
 
   .services-film-wash {
     position: absolute;
     inset: 0;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
-  }
-
-  /* Keep the 12px labels readable on the brightest chemical bloom without
-     hiding the moving wash underneath. */
-  .services-film::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background: linear-gradient(180deg, rgba(5, 3, 4, 0.3) 0%, rgba(5, 3, 4, 0.42) 100%);
+    z-index: 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
   }
 
   .services-film-chem {
@@ -479,54 +521,32 @@
     height: 100%;
     object-fit: cover;
     transform: scale(1.12);
-    opacity: 0.85;
-    filter: blur(7px) sepia(1) saturate(2) contrast(1.15) brightness(1.05);
+    opacity: 0.9;
+    filter: blur(7px) sepia(1) saturate(2.1) contrast(1.15) brightness(1.02);
     mix-blend-mode: soft-light;
     pointer-events: none;
   }
 
-  .services-film-perfs {
+  .services-film-rails {
     position: absolute;
     left: 0;
     right: 0;
-    z-index: 2;
+    z-index: 4;
     height: 20px;
     pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='23' height='20' viewBox='0 0 23 20'%3E%3Crect x='5' y='5.5' width='13' height='9' rx='2' fill='%23e8ddd8' fill-opacity='0.62'/%3E%3C/svg%3E");
-    background-size: 23px 20px;
+    background-color: #3a210f;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='21' height='20' viewBox='0 0 21 20'%3E%3Crect x='5' y='5.5' width='11' height='8' rx='1.5' fill='%23efe4d2' fill-opacity='0.94'/%3E%3C/svg%3E");
+    background-size: 21px 20px;
     background-repeat: repeat-x;
     background-position: center;
   }
 
-  .services-film-perfs-top {
+  .services-film-rails-top {
     top: 0;
   }
 
-  .services-film-perfs-bottom {
+  .services-film-rails-bottom {
     bottom: 0;
-  }
-
-  .services-film-frames {
-    position: relative;
-    z-index: 3;
-    display: flex;
-    height: 100%;
-    align-items: center;
-  }
-
-  .services-film-frame {
-    display: flex;
-    flex: 1 1 0;
-    align-items: center;
-    justify-content: center;
-    height: calc(100% - 40px);
-    border-left: 1px solid rgba(232, 221, 216, 0.12);
-    color: var(--text);
-    text-align: center;
-  }
-
-  .services-film-frame:first-child {
-    border-left: 0;
   }
 
   .btn-ghost {

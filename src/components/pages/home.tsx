@@ -20,6 +20,7 @@ export function HomePage() {
   const t = useT();
   const lang = useApp((s) => s.lang) as Lang;
   const reduce = useReducedMotion();
+  const disciplines = categories.filter((category) => category.id !== "all");
 
   const featured = projects.slice(0, 4);
   const cat = (id: string) => categories.find((c) => c.id === id)?.label[lang] ?? id;
@@ -56,10 +57,16 @@ export function HomePage() {
           </h1>
         </div>
 
-        {/* Services film — transparent, washed in darkroom chemicals.
+        {/* Services film — amber emulsion panels and sprocket rails, stained
+            by a darkroom-developing clip.
             Source: Pexels, "A photographer getting the photo developed on
             the water" (10276363), used as the chemical texture. */}
         <div className="services-film hidden md:block">
+          <div className="services-film-frames" aria-hidden>
+            {disciplines.map((category) => (
+              <span key={category.id} className="services-film-frame" />
+            ))}
+          </div>
           <div className="services-film-wash" aria-hidden>
             {reduce ? (
               <img
@@ -82,17 +89,15 @@ export function HomePage() {
               </video>
             )}
           </div>
-          <div className="services-film-perfs services-film-perfs-top" aria-hidden />
-          <div className="services-film-perfs services-film-perfs-bottom" aria-hidden />
-          <div className="services-film-frames container-px">
-            {categories
-              .filter((category) => category.id !== "all")
-              .map((category) => (
-                <span key={category.id} className="services-film-frame label-mono">
-                  {category.label[lang]}
-                </span>
-              ))}
+          <div className="services-film-labels">
+            {disciplines.map((category) => (
+              <span key={category.id} className="services-film-label label-mono">
+                {category.label[lang]}
+              </span>
+            ))}
           </div>
+          <div className="services-film-rails services-film-rails-top" aria-hidden />
+          <div className="services-film-rails services-film-rails-bottom" aria-hidden />
         </div>
       </section>
 
